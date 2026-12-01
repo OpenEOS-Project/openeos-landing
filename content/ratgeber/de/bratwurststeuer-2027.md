@@ -68,7 +68,7 @@ Wird ein Fest steuerpflichtig, müssen die Umsätze **getrennt nach Steuersatz**
 
 - Die Kasse braucht eine **zertifizierte technische Sicherheitseinrichtung (TSE)**.
 - Für jeden Verkauf muss ein **Beleg** angeboten werden – auf Papier oder digital.
-- Die Kasse und die TSE müssen dem **Finanzamt gemeldet** werden.
+- Die Kasse und die TSE müssen dem **Finanzamt gemeldet** werden – innerhalb eines Monats nach Beginn und nach dem Ende der Nutzung (§ 146a Abs. 4 AO).
 - Für eine Kassen-Nachschau müssen die Daten im **DSFinV-K-Format** exportierbar sein.
 
 Eine offene Ladenkasse mit Strichliste bleibt erlaubt, ist bei größeren Festen aber mühsam: Jeder Verkauf muss nachvollziehbar aufgezeichnet und am Ende ein Kassenbericht erstellt werden.
@@ -97,15 +97,15 @@ OpenEOS ist für beide Fälle gerüstet – für den Verein, der Kleinunternehme
 
 **Kasse, Belege und TSE:**
 - Jeder Verkauf erzeugt einen Beleg – gedruckt, per QR-Code aufs Handy oder per E-Mail. Für Gäste, die eine Rechnung brauchen, gibt es den **Bewirtungsbeleg**.
-- Die **Cloud-TSE** ist in OpenEOS im Preis enthalten und steht in Kürze zur Verfügung. Sie wird für deine Veranstaltung automatisch eingerichtet – ohne Hardware und ohne eigenen Vertrag mit einem TSE-Anbieter. Die Angaben für die Meldung an das Finanzamt stellt OpenEOS bereit.
+- Die **Cloud-TSE** ist in OpenEOS im Preis enthalten und steht in Kürze zur Verfügung. Sie wird für deine Veranstaltung automatisch eingerichtet – ohne Hardware und ohne eigenen Vertrag mit einem TSE-Anbieter. Auch die **Kassenmeldung ans Finanzamt** übernimmt OpenEOS mit der Cloud-TSE in Kürze automatisch über ELSTER – im Auftrag deines Vereins und ohne Zusatzkosten. Bis dahin stellt OpenEOS alle Angaben bereit, die du selbst in Mein ELSTER einträgst. Mehr in den [FAQ zur Kassenmeldung](/faq#kassenmeldung).
 - Für eine Kassen-Nachschau exportierst du DSFinV-K und TSE-Daten mit einem Klick.
 
-Mehr dazu in der Dokumentation: [Organisation und Steuerangaben](https://docs.openeos.de/organisation#steuerangaben), [Cloud-TSE](https://docs.openeos.de/integrationen/cloud-tse) und [Kassen-Nachschau](https://docs.openeos.de/kassen-nachschau).
+Mehr dazu in der Dokumentation: [Organisation und Steuerangaben](https://docs.openeos.de/organisation#steuerangaben), [Cloud-TSE](https://docs.openeos.de/integrationen/cloud-tse), [Mitteilung ans Finanzamt](https://docs.openeos.de/integrationen/cloud-tse#mitteilung) und [Kassen-Nachschau](https://docs.openeos.de/kassen-nachschau).
 
 ## Fazit
 
 Die „Bratwurststeuer“ ist keine neue Steuer, sondern das Ende einer langen Übergangsfrist. Für die meisten Vereine ändert sich nichts. Gemeinden mit eigenen Festen – oft über ihre Freiwillige Feuerwehr – sollten jetzt klären, wer veranstaltet und ob Umsatzsteuer anfällt. Wer dann eine Kasse mit getrennten Steuersätzen, Belegen und TSE braucht, ist mit OpenEOS vorbereitet.
 
-*Dieser Beitrag gibt den Stand vom 19. November 2026 wieder und ist keine Steuerberatung. Ob und in welcher Höhe für dein Fest Umsatzsteuer anfällt, hängt vom Einzelfall ab – frag im Zweifel deine Steuerberatung oder die Kämmerei.*
+*Dieser Beitrag gibt den Stand vom 19. November 2026 wieder (Kassenmeldung ergänzt am 1. Dezember 2026) und ist keine Steuerberatung. Ob und in welcher Höhe für dein Fest Umsatzsteuer anfällt, hängt vom Einzelfall ab – frag im Zweifel deine Steuerberatung oder die Kämmerei.*
 
 **Quellen:** [Stuttgarter Zeitung, 17.11.2026](https://www.stuttgarter-zeitung.de/wirtschaft/neue-umsatzsteuerregeln-wer-ab-2027-von-der-bratwurststeuer-betroffen-ist-79710553.html) · [Stuttgarter Zeitung zur Regelung in Baden-Württemberg, 17.11.2026](https://www.stuttgarter-zeitung.de/wirtschaft/finanzministerium-aeussert-sich-so-regelt-baden-wuerttemberg-die-bratwurststeuer-79710691.html) · [Dr. Web, 9.11.2026](https://www.drweb.de/gemeindefest-umsatzsteuer-2b-ustg-2027/) · [inFranken.de](https://www.infranken.de/ratgeber/karriere-geld/bratwurststeuer-ab-2027-wer-ist-betroffen-und-was-wird-teurer-art-6411908) · [Euronews, 16.11.2026](https://de.euronews.com/2026/11/16/bratwurst-steuer-warum-es-am-grillstand-beim-gemeindefest-in-deutschland-ab-2027-teurer-we)

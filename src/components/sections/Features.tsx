@@ -17,8 +17,9 @@ import {
   Webhook,
   Github,
 } from "lucide-react";
-import { tseComingSoon } from "@/lib/tse-availability";
+import { kassenmeldungComingSoon, tseComingSoon } from "@/lib/tse-availability";
 import { ComingSoonBadge } from "@/components/ComingSoonBadge";
+import { Link } from "@/i18n/navigation";
 
 const items = [
   { key: "mobile", Icon: Smartphone },
@@ -64,6 +65,25 @@ export function Features() {
               {key === "tse" && tseComingSoon && <ComingSoonBadge />}
             </h3>
             <p>{t(`items.${key}.copy`)}</p>
+            {/* Kassenmeldung ans Finanzamt gehört zur Cloud-TSE (lib/tse-availability). */}
+            {key === "tse" && (
+              <div className="fbox__extra">
+                <h4 className="fbox__extra-title">
+                  {t("items.tse.kassenmeldung.title")}
+                  {kassenmeldungComingSoon && <ComingSoonBadge />}
+                </h4>
+                <p>
+                  {t.rich(
+                    kassenmeldungComingSoon
+                      ? "items.tse.kassenmeldung.copySoon"
+                      : "items.tse.kassenmeldung.copy",
+                    {
+                      faq: (chunks) => <Link href="/faq#kassenmeldung">{chunks}</Link>,
+                    },
+                  )}
+                </p>
+              </div>
+            )}
           </article>
         ))}
       </div>
