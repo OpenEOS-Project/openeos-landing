@@ -150,76 +150,90 @@
     "titleL1": "Everything you",
     "titleL2": "need.",
     "sub": "One system that covers every requirement of your event.",
+    "highlightsLabel": "The essentials",
+    "groups": {
+      "sell": "Sell & get paid",
+      "organize": "Organize",
+      "extend": "Analyze & extend"
+    },
     "items": {
       "mobile": {
         "title": "Mobile POS",
-        "copy": "Run it on phone or tablet — anywhere on the venue."
+        "copy": "Take payments on any phone or tablet – at the bar, at the grill or right at the table, anywhere on the venue."
       },
       "qrOrder": {
         "title": "Self-order (QR)",
-        "copy": "Guests order via QR themselves — less waiting, more revenue."
+        "copy": "Guests scan the QR code at their table and order themselves – shorter lines at the bar, more revenue."
       },
       "kitchen": {
         "title": "Kitchen display",
-        "copy": "Real-time view for kitchen & pickup — no more lost tickets."
+        "copy": "Orders show up in real time in the kitchen and at pickup. Prefer paper? Tickets print automatically on the right printer."
       },
       "payment": {
         "title": "Payments",
-        "copy": "Card payments via SumUp – at the till and for QR orders, including Apple Pay and Google Pay."
-      },
-      "tse": {
-        "title": "Cloud TSE",
-        "copy": "Cash in Germany with a certified cloud TSE – included in the price, with DSFinV-K export and cash book.",
-        "kassenmeldung": {
-          "title": "Tax office notification – automatic",
-          "copy": "OpenEOS registers and deregisters your registers with the tax office via ELSTER – at no extra cost. <faq>Learn more</faq>",
-          "copySoon": "OpenEOS will register and deregister your registers with the tax office via ELSTER. Until then you get all details for Mein ELSTER. <faq>Learn more</faq>"
-        }
+        "copy": "Cards via SumUp, plus Apple Pay and Google Pay."
       },
       "tokens": {
         "title": "Drink tokens",
-        "copy": "Sell tokens, accept them at the bar and buy them back – booked correctly for tax."
+        "copy": "Sell, redeem, buy back – booked right for tax."
       },
       "pfand": {
         "title": "Deposits",
-        "copy": "Deposits on cups and bottles, returns at the till with their own receipt."
+        "copy": "On cups and bottles, returns with their own receipt."
       },
       "receipts": {
         "title": "Digital receipts",
-        "copy": "Receipts by QR code or e-mail instead of paper – as a hospitality receipt on request."
+        "copy": "By QR code or e-mail, also as a hospitality receipt."
       },
       "waiters": {
         "title": "Waiters",
-        "copy": "Waiters sign in at the till with a PIN. Settlement, cash count and tips at the push of a button."
+        "copy": "PIN sign-in, settlement and tips in one click."
       },
       "tables": {
         "title": "Floor plan",
-        "copy": "Set up tables and areas on a floor plan and assign orders straight to the table."
+        "copy": "Draw your floor plan, assign orders to tables."
       },
       "printer": {
         "title": "Receipt printing",
-        "copy": "Automatic via the OpenEOS printer agent — runs on any Windows or Linux PC, finds USB and network printers by itself."
+        "copy": "Printer agent for Windows and Linux finds your printers."
       },
       "shifts": {
         "title": "Shift planning",
-        "copy": "Plan and assign shifts — volunteers sign up online."
+        "copy": "Plan shifts, volunteers sign up online."
       },
       "stats": {
         "title": "Analytics",
-        "copy": "Real-time reports and dashboards — always in the loop."
+        "copy": "Live revenue and best sellers, reports to export."
       },
       "assistant": {
         "title": "AI assistant",
-        "copy": "Upload your menu as a photo or PDF – the assistant suggests categories and items, you confirm. The AI runs in data centres in Germany."
+        "copy": "Upload your menu, AI hosted in Germany suggests items."
       },
       "api": {
         "title": "API & webhooks",
-        "copy": "Connect your own systems and AI agents – via API access, webhooks and MCP."
+        "copy": "Connect your own systems – via API, webhooks and MCP."
       },
       "openSource": {
         "title": "Open Source",
-        "copy": "AGPLv3 license, self-host — full control over your data."
+        "copy": "AGPLv3, self-hostable – your data stays yours."
       }
+    },
+    "legal": {
+      "title": "Compliant in Germany",
+      "sub": "If you take cash, you need a TSE and have to register your tills with the tax office. OpenEOS handles both for you.",
+      "tse": {
+        "title": "Cloud TSE",
+        "copy": "Cash in Germany with a certified cloud TSE – included in the price, with DSFinV-K export and cash book. <faq>Learn more</faq>"
+      },
+      "kassenmeldung": {
+        "title": "Tax office notification – automatic",
+        "copy": "OpenEOS registers and deregisters your registers with the tax office via ELSTER – at no extra cost. <faq>Learn more</faq>",
+        "copySoon": "OpenEOS will register and deregister your registers with the tax office via ELSTER. Until then you get all details for Mein ELSTER. <faq>Learn more</faq>"
+      },
+      "extras": [
+        "DSFinV-K export",
+        "Cash book"
+      ]
     },
     "_legacy": {
       "tabs": {

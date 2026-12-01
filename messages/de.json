@@ -150,76 +150,90 @@
     "titleL1": "Alles was du",
     "titleL2": "brauchst.",
     "sub": "Ein System für alle Anforderungen deiner Veranstaltung.",
+    "highlightsLabel": "Das Wichtigste",
+    "groups": {
+      "sell": "Verkaufen & Bezahlen",
+      "organize": "Organisieren",
+      "extend": "Auswerten & Erweitern"
+    },
     "items": {
       "mobile": {
         "title": "Mobile Kasse",
-        "copy": "Bedienung über Smartphone oder Tablet — überall auf dem Gelände."
+        "copy": "Kassieren auf jedem Smartphone oder Tablet – an der Theke, am Grill oder direkt am Tisch, überall auf dem Gelände."
       },
       "qrOrder": {
         "title": "Online-Bestellung",
-        "copy": "Gäste bestellen per QR-Code selbst — weniger Wartezeit, mehr Umsatz."
+        "copy": "Gäste scannen den QR-Code am Tisch und bestellen selbst – weniger Schlange an der Theke, mehr Umsatz."
       },
       "kitchen": {
         "title": "Küchen-Display",
-        "copy": "Echtzeit-Anzeige für Küche & Ausgabe — keine verlorenen Bons mehr."
+        "copy": "Bestellungen erscheinen in Echtzeit in Küche und Ausgabe. Lieber Papier? Die Bons laufen automatisch am richtigen Drucker aus."
       },
       "payment": {
         "title": "Bezahlen",
-        "copy": "Kartenzahlung über SumUp – an der Kasse und bei QR-Bestellungen, auch mit Apple Pay und Google Pay."
-      },
-      "tse": {
-        "title": "Cloud-TSE",
-        "copy": "Bargeld in Deutschland mit zertifizierter Cloud-TSE – im Preis inklusive, samt DSFinV-K-Export und Kassenbuch.",
-        "kassenmeldung": {
-          "title": "Kassenmeldung ans Finanzamt – automatisch",
-          "copy": "OpenEOS meldet deine Kassen über ELSTER beim Finanzamt an und ab – ohne Zusatzkosten. <faq>Mehr erfahren</faq>",
-          "copySoon": "OpenEOS meldet deine Kassen künftig über ELSTER beim Finanzamt an und ab. Bis dahin bekommst du alle Angaben für Mein ELSTER. <faq>Mehr erfahren</faq>"
-        }
+        "copy": "Karte per SumUp, auch Apple Pay und Google Pay."
       },
       "tokens": {
         "title": "Wertmarken",
-        "copy": "Wertmarken verkaufen, an der Theke annehmen und zurücktauschen – steuerlich richtig gebucht."
+        "copy": "Verkaufen, einlösen, zurücktauschen – steuerlich richtig."
       },
       "pfand": {
         "title": "Pfand",
-        "copy": "Pfand auf Becher und Flaschen, Rückgabe an der Kasse mit eigenem Beleg."
+        "copy": "Auf Becher und Flaschen, Rückgabe mit eigenem Beleg."
       },
       "receipts": {
         "title": "Digitale Belege",
-        "copy": "Beleg per QR-Code oder E-Mail statt Papier – auf Wunsch als Bewirtungsbeleg."
+        "copy": "Per QR-Code oder E-Mail, auch als Bewirtungsbeleg."
       },
       "waiters": {
         "title": "Bedienungen",
-        "copy": "Bedienungen melden sich mit PIN an der Kasse an. Abrechnung, Kassensturz und Trinkgeld per Knopfdruck."
+        "copy": "PIN-Anmeldung, Abrechnung und Trinkgeld per Knopfdruck."
       },
       "tables": {
         "title": "Tischplan",
-        "copy": "Tische und Bereiche im Saalplan anlegen und Bestellungen direkt dem Tisch zuordnen."
+        "copy": "Saalplan anlegen, Bestellungen dem Tisch zuordnen."
       },
       "printer": {
         "title": "Bondruck",
-        "copy": "Automatisch über den OpenEOS Drucker-Agent — läuft auf jedem Windows- oder Linux-PC, findet USB- und Netzwerkdrucker von selbst."
+        "copy": "Drucker-Agent für Windows und Linux findet deine Drucker selbst."
       },
       "shifts": {
         "title": "Schichtplan",
-        "copy": "Schichten planen und einteilen — Mitarbeiter melden sich online an."
+        "copy": "Schichten planen, Helfer melden sich online an."
       },
       "stats": {
         "title": "Statistiken",
-        "copy": "Echtzeit-Auswertungen und Berichte — immer den Überblick."
+        "copy": "Umsatz und Bestseller live, Berichte zum Export."
       },
       "assistant": {
         "title": "KI-Assistent",
-        "copy": "Speisekarte als Foto oder PDF hochladen – der Assistent schlägt Kategorien und Artikel vor, du bestätigst. Die KI läuft in Rechenzentren in Deutschland."
+        "copy": "Speisekarte hochladen, die KI aus Deutschland schlägt Artikel vor."
       },
       "api": {
         "title": "API & Webhooks",
-        "copy": "Eigene Systeme und KI-Agenten anbinden – über API-Zugänge, Webhooks und MCP."
+        "copy": "Eigene Systeme anbinden – per API, Webhooks und MCP."
       },
       "openSource": {
         "title": "Open Source",
-        "copy": "AGPLv3-Lizenz, selbst hosten — volle Kontrolle über deine Daten."
+        "copy": "AGPLv3, selbst hostbar – deine Daten gehören dir."
       }
+    },
+    "legal": {
+      "title": "Rechtssicher in Deutschland",
+      "sub": "Wer bar kassiert, braucht eine TSE und muss seine Kassen beim Finanzamt melden. OpenEOS nimmt dir beides ab.",
+      "tse": {
+        "title": "Cloud-TSE",
+        "copy": "Bargeld in Deutschland mit zertifizierter Cloud-TSE – im Preis inklusive, samt DSFinV-K-Export und Kassenbuch. <faq>Mehr erfahren</faq>"
+      },
+      "kassenmeldung": {
+        "title": "Kassenmeldung ans Finanzamt – automatisch",
+        "copy": "OpenEOS meldet deine Kassen über ELSTER beim Finanzamt an und ab – ohne Zusatzkosten. <faq>Mehr erfahren</faq>",
+        "copySoon": "OpenEOS meldet deine Kassen künftig über ELSTER beim Finanzamt an und ab. Bis dahin bekommst du alle Angaben für Mein ELSTER. <faq>Mehr erfahren</faq>"
+      },
+      "extras": [
+        "DSFinV-K-Export",
+        "Kassenbuch"
+      ]
     },
     "_legacy": {
       "tabs": {
