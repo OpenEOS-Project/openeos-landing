@@ -169,7 +169,12 @@
       },
       "tse": {
         "title": "Cloud-TSE",
-        "copy": "Bargeld in Deutschland mit zertifizierter Cloud-TSE – im Preis inklusive, samt DSFinV-K-Export und Kassenbuch."
+        "copy": "Bargeld in Deutschland mit zertifizierter Cloud-TSE – im Preis inklusive, samt DSFinV-K-Export und Kassenbuch.",
+        "kassenmeldung": {
+          "title": "Kassenmeldung ans Finanzamt – automatisch",
+          "copy": "OpenEOS meldet deine Kassen über ELSTER beim Finanzamt an und ab – ohne Zusatzkosten. <faq>Mehr erfahren</faq>",
+          "copySoon": "Kommt in Kürze: OpenEOS meldet deine Kassen über ELSTER beim Finanzamt an und ab. Bis dahin bekommst du alle Angaben für Mein ELSTER. <faq>Mehr erfahren</faq>"
+        }
       },
       "tokens": {
         "title": "Wertmarken",
@@ -690,7 +695,8 @@
             "q": "Wie bekomme ich die Cloud-TSE?",
             "a": [
               "OpenEOS bindet eine zertifizierte Cloud-TSE an – du brauchst keine zusätzliche Hardware. Wählst du in Deutschland die Betriebsart „Alle Funktionen“ und schaltest eine Veranstaltung frei, richtet OpenEOS die TSE automatisch ein. Alle Geräte arbeiten dann als eine gemeinsame Kasse.",
-              "Die Cloud-TSE ist im Preis deines Event-Tags inklusive. Du brauchst dafür nur die Steuernummer oder USt-IdNr. und die Anschrift deiner Organisation. Mehr zu den Betriebsarten in der <modesdocs>Dokumentation</modesdocs>."
+              "Die Cloud-TSE ist im Preis deines Event-Tags inklusive. Du brauchst dafür nur die Steuernummer oder USt-IdNr. und die Anschrift deiner Organisation. Mehr zu den Betriebsarten in der <modesdocs>Dokumentation</modesdocs>.",
+              "Wie du deine Kassen beim Finanzamt meldest und was OpenEOS dir dabei abnimmt, steht unter <kassenmeldung>Kassenmeldung ans Finanzamt</kassenmeldung>."
             ],
             "soon": {
               "badge": true,
@@ -710,6 +716,71 @@
           }
         },
         "note": "Allgemeine Information, keine Steuer- oder Rechtsberatung. Stand: 9. November 2026. Ob und wie die Regeln für deinen Verein gelten, klärst du am besten mit deiner Steuerberatung."
+      },
+      "kassenmeldung": {
+        "title": "Kassenmeldung ans Finanzamt",
+        "items": {
+          "kasse-melden": {
+            "q": "Muss ich meine Kasse beim Finanzamt melden?",
+            "a": [
+              "Ja, wenn du in Deutschland eine elektronische Kasse mit <tse>TSE</tse> nutzt. Du teilst dem Finanzamt mit, welche Kassen du einsetzt – mit OpenEOS also, sobald du mit der <integration>Cloud-TSE</integration> kassierst. Grundlage sind § 146a Abs. 4 AO und der Anwendungserlass dazu (AEAO zu § 146a Nr. 1.16).",
+              [
+                "<b>Frist:</b> innerhalb eines Monats nach Beginn der Nutzung und innerhalb eines Monats nach dem Ende (Außerbetriebnahme).",
+                "<b>Je Betriebsstätte:</b> eine Meldung mit allen Kassen dieser Betriebsstätte.",
+                "<b>Nur eine Mitteilung:</b> kein Antrag, keine Genehmigung und kein Bescheid. Das Finanzamt nutzt die Angaben zum Beispiel bei einer Kassen-Nachschau."
+              ],
+              "Das ist keine Steuerberatung. Im Einzelfall klärst du Fragen am besten mit deiner Steuerberatung oder deinem Finanzamt."
+            ]
+          },
+          "kassenmeldung-openeos": {
+            "q": "Macht OpenEOS die Kassenmeldung für uns?",
+            "a": [
+              "Ja. OpenEOS übermittelt die Mitteilung automatisch über die offizielle ELSTER-Schnittstelle (ERiC) – im Auftrag deines Vereins. Den Auftrag erteilst du mit einem Häkchen, wenn du eine Veranstaltung mit Cloud-TSE kaufst; widerrufen kannst du ihn jederzeit.",
+              [
+                "<b>Anmeldung</b>, wenn deine Kasse in Betrieb geht,",
+                "<b>Abmeldung</b>, wenn die Nutzung endet,",
+                "<b>Korrektur</b>, wenn sich Angaben ändern."
+              ],
+              "Das kostet nichts extra, und du brauchst kein Zusatzprodukt. Die Verantwortung für die Angaben bleibt beim Verein.",
+              "Betreibst du OpenEOS <selfhost>selbst</selfhost>, geht die automatische Meldung nur mit einer eigenen ELSTER-Registrierung als Softwarehersteller – die ELSTER-Schnittstelle darf nicht weitergegeben werden. Sonst meldest du selbst mit den Angaben aus OpenEOS. Mehr in der <kmdocs>Dokumentation</kmdocs>."
+            ],
+            "soon": {
+              "badge": true,
+              "a": {
+                "0": "Bald. Mit der Cloud-TSE kommt auch die automatische Kassenmeldung: OpenEOS übermittelt die Mitteilung dann über die offizielle ELSTER-Schnittstelle (ERiC) – im Auftrag deines Vereins. Den Auftrag erteilst du mit einem Häkchen, wenn du eine Veranstaltung mit Cloud-TSE kaufst; widerrufen kannst du ihn jederzeit.",
+                "2": "Das kostet nichts extra, und du brauchst kein Zusatzprodukt. Die Verantwortung für die Angaben bleibt beim Verein. Bis es so weit ist, findest du in OpenEOS unter „Angaben für die Finanzamt-Meldung (ELSTER)“ alle Werte, die du selbst in Mein ELSTER einträgst – im Formular „Mitteilung über elektronische Aufzeichnungssysteme (§ 146a Absatz 4 AO)“."
+              }
+            }
+          },
+          "kassenmeldung-bestaetigung": {
+            "q": "Bekommen wir eine Bestätigung vom Finanzamt?",
+            "a": [
+              "Du bekommst eine Eingangsbestätigung: ELSTER bestätigt den Eingang sofort elektronisch mit einem Transferticket. Einen Bescheid gibt es nicht, denn die Kassenmeldung ist eine reine Mitteilung – auf eine Antwort musst du nicht warten.",
+              "Den Eingangsnachweis mit Datum und Transferticket findest du in OpenEOS unter „Angaben für die Finanzamt-Meldung (ELSTER)“."
+            ],
+            "soon": {
+              "a": {
+                "1": "Sobald OpenEOS automatisch meldet, findest du den Eingangsnachweis mit Datum und Transferticket in OpenEOS unter „Angaben für die Finanzamt-Meldung (ELSTER)“. Meldest du bis dahin selbst über Mein ELSTER, zeigt dir ELSTER das Transferticket direkt nach dem Absenden."
+              }
+            }
+          },
+          "kassenmeldung-angaben": {
+            "q": "Was brauchen wir dafür?",
+            "a": [
+              "Nur ein paar Angaben zu deinem Verein – einmalig, im Dialog beim Kauf einer Veranstaltung mit Cloud-TSE:",
+              [
+                "den <b>offiziellen Namen</b>, wie er beim Finanzamt geführt wird,",
+                "die <b>Anschrift</b>,",
+                "die <b>Steuernummer</b> (die USt-IdNr. ersetzt sie nicht) – steht sie im Länderformat da, wie auf dem Steuerbescheid, dazu das <b>Bundesland</b>,",
+                "die <b>W-IdNr.</b> (Wirtschafts-Identifikationsnummer), falls du schon eine hast,",
+                "den <b>Festort</b>, falls du nicht am Vereinssitz feierst,",
+                "deinen <b>Auftrag</b> an OpenEOS (Häkchen)."
+              ],
+              "Alles andere ermittelt OpenEOS selbst: die Seriennummern von Kasse und TSE, die BSI-Zertifizierung der TSE und das Datum."
+            ]
+          }
+        },
+        "note": "Allgemeine Information, keine Steuer- oder Rechtsberatung. Stand: 1. Dezember 2026."
       },
       "allgemein": {
         "title": "Allgemein",

@@ -41,6 +41,8 @@ pnpm dev
 
 `NEXT_PUBLIC_TSE_COMING_SOON=true` (beim Bauen) zeigt die Cloud-TSE für Bargeld in Deutschland auf Preisen, Features und in der FAQ (`/faq#tse`) als „Bald verfügbar“; jeder andere Wert oder keiner zeigt sie als verfügbar. Die CI baut derzeit Produktion (`main`) und Staging (`dev`) mit `true`, damit sich die Texte auf Staging prüfen lassen (`.github/workflows/build-deploy.yaml`); ist die Cloud-TSE live, beide auf `false` stellen. Ausgewertet wird der Schalter nur in `src/lib/tse-availability.ts`.
 
+Die **automatische Kassenmeldung ans Finanzamt** (Mitteilung nach § 146a Abs. 4 AO über ELSTER; Zeile in der Kachel „Cloud-TSE“ und FAQ `/faq#kassenmeldung`) folgt demselben Schalter: Wird `NEXT_PUBLIC_TSE_COMING_SOON` `false`, gilt auch sie als verfügbar. Geht sie später live als die Cloud-TSE, lässt sie sich mit `NEXT_PUBLIC_KASSENMELDUNG_COMING_SOON=true|false` getrennt schalten (Build-Arg im `Dockerfile`, Auswertung ebenfalls in `src/lib/tse-availability.ts`). Der Ratgeber-Artikel `content/ratgeber/de/bratwurststeuer-2027.md` ist statischer Text und sagt „in Kürze“ – beim Umschalten dort von Hand anpassen.
+
 ## Rechtstexte
 
 Impressum, Datenschutzerklärung, AGB und AVV liegen als Markdown im Repo, unverändert so, wie sie freigegeben wurden:

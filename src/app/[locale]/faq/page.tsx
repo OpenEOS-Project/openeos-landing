@@ -7,6 +7,7 @@ import {
   Code,
   Euro,
   Info,
+  Landmark,
   Lock,
   Receipt,
   TabletSmartphone,
@@ -14,7 +15,7 @@ import {
 } from 'lucide-react';
 
 import { docsUrl, pageMetadata } from '@/lib/site';
-import { tseComingSoon } from '@/lib/tse-availability';
+import { kassenmeldungComingSoon, tseComingSoon } from '@/lib/tse-availability';
 import { ComingSoonBadge } from '@/components/ComingSoonBadge';
 import { Link } from '@/i18n/navigation';
 import { Header } from '@/components/layout/Header';
@@ -35,7 +36,9 @@ import { FaqHashOpener } from '@/components/sections/FaqHashOpener';
  *
  * Solange die Cloud-TSE „Bald verfügbar“ ist (lib/tse-availability),
  * ersetzt `soon` die Frage und einzelne Blöcke (Schlüssel = Nummer des
- * Blocks); `badge` setzt das Abzeichen neben die Frage.
+ * Blocks); `badge` setzt das Abzeichen neben die Frage. Im Abschnitt
+ * `kassenmeldung` gilt stattdessen `kassenmeldungComingSoon` (folgt der
+ * Cloud-TSE, lässt sich aber getrennt schalten).
  */
 
 type Block = string | string[];
@@ -43,22 +46,28 @@ type Soon = { q?: string; a?: Record<string, Block>; badge?: boolean };
 type Item = { q: string; a: Block[]; soon?: Soon };
 type Section = { title: string; items: Record<string, Item>; note?: string };
 
+/** Gilt in diesem Abschnitt gerade „Bald verfügbar“? */
+function comingSoon(sectionKey: string) {
+  return sectionKey === 'kassenmeldung' ? kassenmeldungComingSoon : tseComingSoon;
+}
+
 /** Pfad (für t.rich) und Inhalt jedes Blocks — mit `soon`, wenn es gilt. */
-function answerBlocks(base: string, item: Item) {
+function answerBlocks(base: string, item: Item, soonActive: boolean) {
   return item.a.map((block, i) => {
-    const soon = tseComingSoon ? item.soon?.a?.[i] : undefined;
+    const soon = soonActive ? item.soon?.a?.[i] : undefined;
     return soon === undefined
       ? { path: `${base}.a.${i}`, block }
       : { path: `${base}.soon.a.${i}`, block: soon };
   });
 }
 
-function question(item: Item) {
-  return (tseComingSoon && item.soon?.q) || item.q;
+function question(item: Item, soonActive: boolean) {
+  return (soonActive && item.soon?.q) || item.q;
 }
 
 const ICONS: Record<string, LucideIcon> = {
   tse: Receipt,
+  kassenmeldung: Landmark,
   allgemein: CircleHelp,
   kosten: Euro,
   'open-source': Code,
@@ -101,10 +110,14 @@ export default async function FaqPage({
     tse: (chunks: ReactNode) => <a href="#was-ist-eine-tse">{chunks}</a>,
     order: (chunks: ReactNode) => <a href="#nur-bestellen">{chunks}</a>,
     ladenkasse: (chunks: ReactNode) => <a href="#offene-ladenkasse">{chunks}</a>,
+    kassenmeldung: (chunks: ReactNode) => <a href="#kassenmeldung">{chunks}</a>,
     integration: (chunks: ReactNode) => <a href="#tse-integration">{chunks}</a>,
     notse: (chunks: ReactNode) => <a href="#bargeldlos">{chunks}</a>,
     laender: (chunks: ReactNode) => <a href="#laender">{chunks}</a>,
     modesdocs: (chunks: ReactNode) => <a href={docsUrl(locale, 'betriebsarten')}>{chunks}</a>,
+    kmdocs: (chunks: ReactNode) => (
+      <a href={docsUrl(locale, 'integrationen/cloud-tse#mitteilung')}>{chunks}</a>
+    ),
     usp: (chunks: ReactNode) => (
       <a
         href="https://www.usp.gv.at/themen/steuern-finanzen/steuerliche-rechte-und-pflichten/registrierkassen/registrierkassenpflicht.html"
@@ -144,10 +157,12 @@ export default async function FaqPage({
     mainEntity: Object.entries(sections).flatMap(([key, section]) =>
       Object.entries(section.items).map(([id, item]) => ({
         '@type': 'Question',
-        name: plain(question(item)),
+        name: plain(question(item, comingSoon(key))),
         acceptedAnswer: {
           '@type': 'Answer',
-          text: plainAnswer(answerBlocks(itemBase(key, id), item).map(({ block }) => block)),
+          text: plainAnswer(
+            answerBlocks(itemBase(key, id), item, comingSoon(key)).map(({ block }) => block),
+          ),
         },
       })),
     ),
@@ -211,8 +226,8 @@ export default async function FaqPage({
                       <details key={id} id={id} className="faq__item">
                         <summary className="faq__q">
                           <span>
-                            {question(item)}
-                            {tseComingSoon && item.soon?.badge && (
+                            {question(item, comingSoon(key))}
+                            {comingSoon(key) && item.soon?.badge && (
                               <>
                                 {' '}
                                 <ComingSoonBadge />
@@ -222,7 +237,7 @@ export default async function FaqPage({
                           <ChevronDown aria-hidden="true" className="faq__chevron" />
                         </summary>
                         <div className="faq__a">
-                          {answerBlocks(itemBase(key, id), item).map(({ path, block }, i) => {
+                          {answerBlocks(itemBase(key, id), item, comingSoon(key)).map(({ path, block }, i) => {
                             return Array.isArray(block) ? (
                               <ul key={i}>
                                 {block.map((_, j) => (

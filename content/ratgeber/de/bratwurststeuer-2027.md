@@ -68,7 +68,7 @@ Wird ein Fest steuerpflichtig, müssen die Umsätze **getrennt nach Steuersatz**
 
 - Die Kasse braucht eine **zertifizierte technische Sicherheitseinrichtung (TSE)**.
 - Für jeden Verkauf muss ein **Beleg** angeboten werden – auf Papier oder digital.
-- Die Kasse und die TSE müssen dem **Finanzamt gemeldet** werden.
+- Die Kasse und die TSE müssen dem **Finanzamt gemeldet** werden – innerhalb eines Monats nach Beginn und nach dem Ende der Nutzung (§ 146a Abs. 4 AO).
 - Für eine Kassen-Nachschau müssen die Daten im **DSFinV-K-Format** exportierbar sein.
 
 Eine offene Ladenkasse mit Strichliste bleibt erlaubt, ist bei größeren Festen aber mühsam: Jeder Verkauf muss nachvollziehbar aufgezeichnet und am Ende ein Kassenbericht erstellt werden.
@@ -97,10 +97,10 @@ OpenEOS ist für beide Fälle gerüstet – für den Verein, der Kleinunternehme
 
 **Kasse, Belege und TSE:**
 - Jeder Verkauf erzeugt einen Beleg – gedruckt, per QR-Code aufs Handy oder per E-Mail. Für Gäste, die eine Rechnung brauchen, gibt es den **Bewirtungsbeleg**.
-- Die **Cloud-TSE** ist in OpenEOS im Preis enthalten und steht in Kürze zur Verfügung. Sie wird für deine Veranstaltung automatisch eingerichtet – ohne Hardware und ohne eigenen Vertrag mit einem TSE-Anbieter. Die Angaben für die Meldung an das Finanzamt stellt OpenEOS bereit.
+- Die **Cloud-TSE** ist in OpenEOS im Preis enthalten und steht in Kürze zur Verfügung. Sie wird für deine Veranstaltung automatisch eingerichtet – ohne Hardware und ohne eigenen Vertrag mit einem TSE-Anbieter. Auch die **Kassenmeldung ans Finanzamt** übernimmt OpenEOS mit der Cloud-TSE in Kürze automatisch über ELSTER – im Auftrag deines Vereins und ohne Zusatzkosten. Bis dahin stellt OpenEOS alle Angaben bereit, die du selbst in Mein ELSTER einträgst. Mehr in den [FAQ zur Kassenmeldung](/faq#kassenmeldung).
 - Für eine Kassen-Nachschau exportierst du DSFinV-K und TSE-Daten mit einem Klick.
 
-Mehr dazu in der Dokumentation: [Organisation und Steuerangaben](https://docs.openeos.de/organisation#steuerangaben), [Cloud-TSE](https://docs.openeos.de/integrationen/cloud-tse) und [Kassen-Nachschau](https://docs.openeos.de/kassen-nachschau).
+Mehr dazu in der Dokumentation: [Organisation und Steuerangaben](https://docs.openeos.de/organisation#steuerangaben), [Cloud-TSE](https://docs.openeos.de/integrationen/cloud-tse), [Mitteilung ans Finanzamt](https://docs.openeos.de/integrationen/cloud-tse#mitteilung) und [Kassen-Nachschau](https://docs.openeos.de/kassen-nachschau).
 
 ## Fazit
 

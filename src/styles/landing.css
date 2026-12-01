@@ -937,6 +937,22 @@
   font-size: 14px;
   line-height: 1.55;
 }
+/* Kachel Cloud-TSE: Zusatzzeile „Kassenmeldung ans Finanzamt“. */
+.landing .fbox__extra {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed color-mix(in oklab, var(--ink) 14%, transparent);
+}
+.landing .fbox__extra-title {
+  display: flex; flex-wrap: wrap; align-items: center;
+  column-gap: 8px; row-gap: 4px;
+  margin: 0;
+  font-size: 14px; font-weight: 700;
+  line-height: 1.35;
+}
+.landing .fbox__extra a { color: var(--green-ink); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ============================= FLOW ============================= */
 .landing .flow { padding: 0 var(--pad) clamp(60px, 9vw, 120px); max-width: var(--max); margin: 0 auto; }

@@ -169,7 +169,12 @@
       },
       "tse": {
         "title": "Cloud TSE",
-        "copy": "Cash in Germany with a certified cloud TSE – included in the price, with DSFinV-K export and cash book."
+        "copy": "Cash in Germany with a certified cloud TSE – included in the price, with DSFinV-K export and cash book.",
+        "kassenmeldung": {
+          "title": "Tax office notification – automatic",
+          "copy": "OpenEOS registers and deregisters your registers with the tax office via ELSTER – at no extra cost. <faq>Learn more</faq>",
+          "copySoon": "Coming soon: OpenEOS registers and deregisters your registers with the tax office via ELSTER. Until then you get all details for Mein ELSTER. <faq>Learn more</faq>"
+        }
       },
       "tokens": {
         "title": "Drink tokens",
@@ -691,7 +696,8 @@
             "q": "How do I get the cloud TSE?",
             "a": [
               "OpenEOS connects a certified cloud TSE – you don’t need any extra hardware. If you choose the “All features” operating mode in Germany and activate an event, OpenEOS sets up the TSE automatically. All your devices then work as one shared register.",
-              "The cloud TSE is included in the price of your event day. All you need is your organization’s tax number or VAT ID and its address. More about the operating modes in the <modesdocs>documentation</modesdocs>."
+              "The cloud TSE is included in the price of your event day. All you need is your organization’s tax number or VAT ID and its address. More about the operating modes in the <modesdocs>documentation</modesdocs>.",
+              "How you notify the tax office of your registers and what OpenEOS does for you is explained under <kassenmeldung>Notifying the tax office</kassenmeldung>."
             ],
             "soon": {
               "badge": true,
@@ -711,6 +717,71 @@
           }
         },
         "note": "General information, not tax or legal advice. As of 9 November 2026. Whether and how the rules apply to your club is best clarified with your tax advisor."
+      },
+      "kassenmeldung": {
+        "title": "Notifying the tax office",
+        "items": {
+          "kasse-melden": {
+            "q": "Do I have to notify the tax office of my register?",
+            "a": [
+              "Yes, if you use an electronic register with a <tse>TSE</tse> in Germany. You tell the tax office which registers you use – with OpenEOS, that is as soon as you take payments with the <integration>cloud TSE</integration>. The legal basis is section 146a (4) of the German Fiscal Code (AO) and its application decree (AEAO on section 146a no. 1.16).",
+              [
+                "<b>Deadline:</b> within one month after you start using it and within one month after it ends (decommissioning).",
+                "<b>Per business premises:</b> one notification with all registers of those premises.",
+                "<b>Just a notification:</b> no application, no approval and no decision. The tax office uses the details, for example, during a cash register inspection (Kassen-Nachschau)."
+              ],
+              "This is not tax advice. For your individual case, ask your tax advisor or your tax office."
+            ]
+          },
+          "kassenmeldung-openeos": {
+            "q": "Does OpenEOS notify the tax office for us?",
+            "a": [
+              "Yes. OpenEOS submits the notification automatically via the official ELSTER interface (ERiC) – on behalf of your club. You give the mandate with a checkbox when you buy an event with the cloud TSE; you can revoke it at any time.",
+              [
+                "<b>Registration</b> when your register goes into operation,",
+                "<b>Deregistration</b> when you stop using it,",
+                "<b>Correction</b> when details change."
+              ],
+              "There is no extra charge, and you don’t need an add-on. Your club remains responsible for the details.",
+              "If you <selfhost>host OpenEOS yourself</selfhost>, automatic notification only works with your own ELSTER registration as a software manufacturer – the ELSTER interface must not be passed on. Otherwise you notify the tax office yourself using the details from OpenEOS. More in the <kmdocs>documentation</kmdocs>."
+            ],
+            "soon": {
+              "badge": true,
+              "a": {
+                "0": "Soon. Automatic notification comes with the cloud TSE: OpenEOS will then submit the notification via the official ELSTER interface (ERiC) – on behalf of your club. You give the mandate with a checkbox when you buy an event with the cloud TSE; you can revoke it at any time.",
+                "2": "There is no extra charge, and you don’t need an add-on. Your club remains responsible for the details. Until then, OpenEOS shows all values under “Details for the tax office notification (ELSTER)” for you to enter yourself in Mein ELSTER – in the form “Mitteilung über elektronische Aufzeichnungssysteme (§ 146a Absatz 4 AO)”."
+              }
+            }
+          },
+          "kassenmeldung-bestaetigung": {
+            "q": "Do we get a confirmation from the tax office?",
+            "a": [
+              "You get a confirmation of receipt: ELSTER confirms receipt electronically right away with a transfer ticket (Transferticket). There is no formal decision, because it is only a notification – you don’t have to wait for an answer.",
+              "The proof of receipt with date and transfer ticket is in OpenEOS under “Details for the tax office notification (ELSTER)”."
+            ],
+            "soon": {
+              "a": {
+                "1": "As soon as OpenEOS notifies automatically, you find the proof of receipt with date and transfer ticket in OpenEOS under “Details for the tax office notification (ELSTER)”. If you notify yourself via Mein ELSTER until then, ELSTER shows the transfer ticket right after you submit."
+              }
+            }
+          },
+          "kassenmeldung-angaben": {
+            "q": "What do we need for it?",
+            "a": [
+              "Just a few details about your club – once, in the dialog when you buy an event with the cloud TSE:",
+              [
+                "the <b>official name</b> as registered with the tax office,",
+                "the <b>address</b>,",
+                "the German <b>tax number</b> (Steuernummer; the VAT ID does not replace it) – if it is in the regional format as on your tax assessment, also the <b>federal state</b>,",
+                "the <b>W-IdNr.</b> (business identification number), if you already have one,",
+                "the <b>event location</b>, if your event is not at the club’s address,",
+                "your <b>mandate</b> for OpenEOS (checkbox)."
+              ],
+              "OpenEOS determines everything else itself: the serial numbers of register and TSE, the TSE’s BSI certification and the date."
+            ]
+          }
+        },
+        "note": "General information, not tax or legal advice. As of 1 December 2026."
       },
       "allgemein": {
         "title": "General",
