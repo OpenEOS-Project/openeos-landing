@@ -173,7 +173,7 @@
         "kassenmeldung": {
           "title": "Kassenmeldung ans Finanzamt – automatisch",
           "copy": "OpenEOS meldet deine Kassen über ELSTER beim Finanzamt an und ab – ohne Zusatzkosten. <faq>Mehr erfahren</faq>",
-          "copySoon": "Kommt in Kürze: OpenEOS meldet deine Kassen über ELSTER beim Finanzamt an und ab. Bis dahin bekommst du alle Angaben für Mein ELSTER. <faq>Mehr erfahren</faq>"
+          "copySoon": "OpenEOS meldet deine Kassen künftig über ELSTER beim Finanzamt an und ab. Bis dahin bekommst du alle Angaben für Mein ELSTER. <faq>Mehr erfahren</faq>"
         }
       },
       "tokens": {

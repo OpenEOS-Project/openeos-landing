@@ -173,7 +173,7 @@
         "kassenmeldung": {
           "title": "Tax office notification – automatic",
           "copy": "OpenEOS registers and deregisters your registers with the tax office via ELSTER – at no extra cost. <faq>Learn more</faq>",
-          "copySoon": "Coming soon: OpenEOS registers and deregisters your registers with the tax office via ELSTER. Until then you get all details for Mein ELSTER. <faq>Learn more</faq>"
+          "copySoon": "OpenEOS will register and deregister your registers with the tax office via ELSTER. Until then you get all details for Mein ELSTER. <faq>Learn more</faq>"
         }
       },
       "tokens": {
