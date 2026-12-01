@@ -64,6 +64,14 @@ export function Pricing({ pricingData }: { pricingData?: PricingData | null }) {
               <li key={f}>{f}</li>
             ))}
           </ul>
+          {/* Ehrlich: ohne Cloud-TSE und ohne automatische Kassenmeldung. */}
+          <p className="plan__note">
+            {t.rich("selfHosted.note", {
+              compare: (chunks) => (
+                <a href={docsUrl(locale, "selbst-betreiben/gehostet-oder-selbst/")}>{chunks}</a>
+              ),
+            })}
+          </p>
           <a href={docsUrl(locale, "selbst-betreiben/intro/")} className="btn btn--ghost btn--block">
             {t("selfHosted.cta")}
           </a>

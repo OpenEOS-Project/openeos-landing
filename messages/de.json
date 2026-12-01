@@ -324,12 +324,13 @@
       "price": "Kostenlos",
       "unit": "/ für immer",
       "features": [
-        "Alle Features inklusive",
+        "Alle Funktionen der Software – ohne Cloud-TSE und ohne automatische Kassenmeldung ans Finanzamt",
         "Eine Organisation",
         "Unbegrenzte Events",
         "Eigener Server, volle Kontrolle",
         "Community-Support"
       ],
+      "note": "Assistent, SumUp und E-Mail mit eigenen Zugangsdaten. Bargeld in Deutschland nur mit eigener TSE. <compare>Gehostet oder selbst? Der Vergleich</compare>",
       "cta": "Dokumentation →"
     },
     "saas": {
@@ -825,7 +826,7 @@
             "a": [
               "Es gibt zwei Wege:",
               [
-                "<b>Self-Hosted:</b> kostenlos, für immer. Du betreibst OpenEOS auf deinem eigenen Server – mit allen Features, einer Organisation, unbegrenzten Events und Community-Support.",
+                "<b>Self-Hosted:</b> kostenlos, für immer. Du betreibst OpenEOS auf deinem eigenen Server – mit allen Funktionen der Software, aber ohne Cloud-TSE und ohne automatische Kassenmeldung ans Finanzamt; Assistent, SumUp und E-Mail laufen mit eigenen Zugangsdaten. Eine Organisation, unbegrenzte Events, Community-Support. <compare>Gehostet und selbst betrieben im Vergleich</compare>",
                 "<b>SaaS:</b> 25 € pro Event-Tag. Alle Features, Hosting, Backups, automatische Updates, Support und die Cloud-TSE für Bargeld in Deutschland sind inklusive."
               ],
               "Keine Einrichtungsgebühr, keine Mindestlaufzeit, keine versteckten Kosten. Auf deine erste Veranstaltung bekommst du 20 % Starterbonus. Alle Details findest du bei den <pricing>Preisen</pricing>."
@@ -833,7 +834,7 @@
             "soon": {
               "a": {
                 "1": [
-                  "<b>Self-Hosted:</b> kostenlos, für immer. Du betreibst OpenEOS auf deinem eigenen Server – mit allen Features, einer Organisation, unbegrenzten Events und Community-Support.",
+                  "<b>Self-Hosted:</b> kostenlos, für immer. Du betreibst OpenEOS auf deinem eigenen Server – mit allen Funktionen der Software, aber ohne Cloud-TSE und ohne automatische Kassenmeldung ans Finanzamt; Assistent, SumUp und E-Mail laufen mit eigenen Zugangsdaten. Eine Organisation, unbegrenzte Events, Community-Support. <compare>Gehostet und selbst betrieben im Vergleich</compare>",
                   "<b>SaaS:</b> 25 € pro Event-Tag. Alle Features, Hosting, Backups, automatische Updates und Support sind inklusive – ebenso die <integration>Cloud-TSE</integration> für Bargeld in Deutschland, sobald sie verfügbar ist."
                 ]
               }
@@ -859,7 +860,11 @@
           "selbst-hosten": {
             "q": "Kann ich OpenEOS selbst betreiben?",
             "a": [
-              "Ja. Die Self-Hosted-Variante ist kostenlos und enthält alle Features – für eine Organisation mit unbegrenzten Events. Sie läuft auf deinem eigenen Server, du behältst die volle Kontrolle über deine Daten. Hilfe gibt es von der Community, die Anleitung steht in der <selfhost>Dokumentation</selfhost>."
+              "Ja. Die Self-Hosted-Variante ist kostenlos – für eine Organisation mit unbegrenzten Events. Sie läuft auf deinem eigenen Server, du behältst die volle Kontrolle über deine Daten. Hilfe gibt es von der Community, die Anleitung steht in der <selfhost>Dokumentation</selfhost>.",
+              "Du bekommst alle Funktionen der Software – ohne Cloud-TSE und ohne automatische Kassenmeldung ans Finanzamt. Assistent, SumUp und E-Mail laufen mit deinen eigenen Zugangsdaten (KI-Schlüssel, SumUp-Konto, SMTP).",
+              "<b>Cloud-TSE:</b> Die Cloud-TSE gibt es nur in der gehosteten Version über unseren Vertrag mit Swissbit; an eigene Installationen geben wir sie nicht weiter. In Deutschland braucht Bargeld eine zertifizierte TSE (§ 146a AO) – ohne TSE nutzt du „Bargeldlos“ oder „Nur Bons“. Verantwortlich ist der Betreiber bzw. dein Verein.",
+              "<b>Kassenmeldung:</b> Die ELSTER-Schnittstelle (ERiC) darf nicht weitergegeben werden. Automatisch melden geht deshalb nur mit einer eigenen Registrierung als Softwarehersteller bei ELSTER; sonst meldest du von Hand in Mein ELSTER mit der Seite „Angaben für die Finanzamt-Meldung (ELSTER)“.",
+              "Alles im Überblick: <compare>Gehostet oder selbst betreiben</compare>. Das ist keine Steuerberatung."
             ]
           }
         }
