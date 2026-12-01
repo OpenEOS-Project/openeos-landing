@@ -223,7 +223,7 @@
       "sub": "If you take cash, you need a TSE and have to register your tills with the tax office. OpenEOS handles both for you.",
       "tse": {
         "title": "Cloud TSE",
-        "copy": "Cash in Germany with a certified cloud TSE – included in the price, with DSFinV-K export and cash book. <faq>Learn more</faq>"
+        "copy": "Cash in Germany with a certified cloud TSE – included in the price. <faq>Learn more</faq>"
       },
       "kassenmeldung": {
         "title": "Tax office notification – automatic",

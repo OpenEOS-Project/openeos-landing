@@ -148,11 +148,13 @@ export function Features() {
           </div>
 
           <div className="flegal__item">
-            <h4>
+            <div className="flegal__title">
               <ShieldCheck aria-hidden="true" />
-              {t("legal.tse.title")}
-              {tseComingSoon && <ComingSoonBadge />}
-            </h4>
+              <h4>
+                {t("legal.tse.title")}
+                {tseComingSoon && <ComingSoonBadge />}
+              </h4>
+            </div>
             <p>
               {t.rich("legal.tse.copy", {
                 faq: (chunks) => <Link href="/faq#tse">{chunks}</Link>,
@@ -169,11 +171,13 @@ export function Features() {
           </div>
 
           <div className="flegal__item">
-            <h4>
+            <div className="flegal__title">
               <Landmark aria-hidden="true" />
-              {t("legal.kassenmeldung.title")}
-              {kassenmeldungComingSoon && <ComingSoonBadge />}
-            </h4>
+              <h4>
+                {t("legal.kassenmeldung.title")}
+                {kassenmeldungComingSoon && <ComingSoonBadge />}
+              </h4>
+            </div>
             <p>
               {t.rich(
                 kassenmeldungComingSoon

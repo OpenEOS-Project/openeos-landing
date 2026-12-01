@@ -913,11 +913,14 @@
   overflow: hidden;
 }
 .landing .fhl__media {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 16 / 10;
   border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
   background: var(--paper-2);
 }
 .landing .fhl__media img {
+  position: absolute; inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1013,12 +1016,15 @@
   padding-left: clamp(20px, 3vw, 40px);
   border-left: 1px solid color-mix(in oklab, var(--paper) 15%, transparent);
 }
-.landing .flegal__item h4 {
-  display: flex; flex-wrap: wrap; align-items: center;
-  column-gap: 10px; row-gap: 6px;
-  font-size: 17px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3;
+.landing .flegal__title {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
 }
-.landing .flegal__item h4 > svg { width: 20px; height: 20px; stroke-width: 1.75; color: var(--green); flex: none; }
+.landing .flegal__title > svg { width: 20px; height: 20px; margin-top: 1px; stroke-width: 1.75; color: var(--green); }
+.landing .flegal__item h4 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+.landing .flegal__item h4 .soon-badge { margin-left: 8px; }
 .landing .flegal__item p { color: color-mix(in oklab, var(--paper) 78%, var(--ink)); font-size: 14.5px; line-height: 1.55; }
 .landing .flegal a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .landing .flegal .soon-badge {
