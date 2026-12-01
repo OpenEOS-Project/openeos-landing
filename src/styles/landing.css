@@ -1068,7 +1068,7 @@
   .landing .features__body { --f-gap: 12px; }
   .landing .fhl__card { display: flex; }
   .landing .fhl__media {
-    aspect-ratio: 16 / 9; min-height: 0;
+    aspect-ratio: 2 / 1; min-height: 0;
     border-right: 0;
     border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
   }
