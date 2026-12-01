@@ -324,12 +324,13 @@
       "price": "Free",
       "unit": "/ forever",
       "features": [
-        "All features included",
+        "All features of the software – without the cloud TSE and without the automatic till notification to the tax office",
         "One organization",
         "Unlimited events",
         "Your server, your rules",
         "Community support"
       ],
+      "note": "Assistant, SumUp and email with your own credentials. Cash in Germany only with your own TSE. <compare>Hosted or self-hosted? The comparison</compare>",
       "cta": "Docs →"
     },
     "saas": {
@@ -826,7 +827,7 @@
             "a": [
               "There are two ways:",
               [
-                "<b>Self-hosted:</b> free, forever. You run OpenEOS on your own server – with all features, one organization, unlimited events and community support.",
+                "<b>Self-hosted:</b> free, forever. You run OpenEOS on your own server – with all features of the software, but without the cloud TSE and without the automatic till notification to the tax office; the assistant, SumUp and email work with your own credentials. One organization, unlimited events, community support. <compare>Hosted vs. self-hosted compared</compare>",
                 "<b>SaaS:</b> € 25 per event day. All features, hosting, backups, automatic updates, support and the cloud TSE for cash in Germany are included."
               ],
               "No setup fee, no minimum term, no hidden costs. You get a 20% starter bonus on your first event. All details are under <pricing>Pricing</pricing>."
@@ -834,7 +835,7 @@
             "soon": {
               "a": {
                 "1": [
-                  "<b>Self-hosted:</b> free, forever. You run OpenEOS on your own server – with all features, one organization, unlimited events and community support.",
+                  "<b>Self-hosted:</b> free, forever. You run OpenEOS on your own server – with all features of the software, but without the cloud TSE and without the automatic till notification to the tax office; the assistant, SumUp and email work with your own credentials. One organization, unlimited events, community support. <compare>Hosted vs. self-hosted compared</compare>",
                   "<b>SaaS:</b> € 25 per event day. All features, hosting, backups, automatic updates and support are included – as is the <integration>cloud TSE</integration> for cash in Germany, once it is available."
                 ]
               }
@@ -860,7 +861,11 @@
           "selbst-hosten": {
             "q": "Can I run OpenEOS myself?",
             "a": [
-              "Yes. The self-hosted edition is free and includes all features – for one organization with unlimited events. It runs on your own server, and you keep full control over your data. Help comes from the community; the guide is in the <selfhost>documentation</selfhost>."
+              "Yes. The self-hosted edition is free – for one organization with unlimited events. It runs on your own server and you keep full control over your data. Help comes from the community, and the guide is in the <selfhost>documentation</selfhost>.",
+              "You get all features of the software – without the cloud TSE and without the automatic till notification to the tax office. The assistant, SumUp and email work with your own credentials (AI key, SumUp account, SMTP).",
+              "<b>Cloud TSE:</b> the cloud TSE is only available in the hosted version through our contract with Swissbit; we do not pass it on to self-hosted installations. In Germany cash needs a certified TSE (§ 146a AO) – without a TSE you use “Cashless” or “Orders only”. The operator or your club is responsible.",
+              "<b>Till notification:</b> the ELSTER interface (ERiC) may not be passed on. Automatic notification therefore only works with your own registration as a software manufacturer with ELSTER; otherwise you report manually in Mein ELSTER using the page “Details for the tax office notification (ELSTER)”.",
+              "Everything at a glance: <compare>Hosted or self-hosted</compare>. This is not tax advice."
             ]
           }
         }

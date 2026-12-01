@@ -138,6 +138,9 @@ export default async function FaqPage({
     pricing: (chunks: ReactNode) => <Link href="/#pricing">{chunks}</Link>,
     privacy: (chunks: ReactNode) => <Link href="/datenschutz">{chunks}</Link>,
     selfhost: (chunks: ReactNode) => <a href={docsUrl(locale, 'selbst-betreiben/intro/')}>{chunks}</a>,
+    compare: (chunks: ReactNode) => (
+      <a href={docsUrl(locale, 'selbst-betreiben/gehostet-oder-selbst/')}>{chunks}</a>
+    ),
     github: (chunks: ReactNode) => (
       <a href="https://github.com/OpenEOS-Project" target="_blank" rel="noopener noreferrer">
         {chunks}
