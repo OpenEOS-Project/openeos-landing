@@ -695,7 +695,7 @@
             "q": "Wie bekomme ich die Cloud-TSE?",
             "a": [
               "OpenEOS bindet eine zertifizierte Cloud-TSE an – du brauchst keine zusätzliche Hardware. Wählst du in Deutschland die Betriebsart „Alle Funktionen“ und schaltest eine Veranstaltung frei, richtet OpenEOS die TSE automatisch ein. Alle Geräte arbeiten dann als eine gemeinsame Kasse.",
-              "Die Cloud-TSE ist im Preis deines Event-Tags inklusive. Du brauchst dafür nur die Steuernummer oder USt-IdNr. und die Anschrift deiner Organisation. Mehr zu den Betriebsarten in der <modesdocs>Dokumentation</modesdocs>.",
+              "Die Cloud-TSE ist im Preis deines Event-Tags inklusive. Du brauchst dafür nur die Anschrift und die Steuernummer deiner Organisation – die USt-IdNr. allein reicht in Deutschland nicht. Die W-IdNr. kannst du optional ergänzen. Mehr zu den Betriebsarten in der <modesdocs>Dokumentation</modesdocs>.",
               "Wie du deine Kassen beim Finanzamt meldest und was OpenEOS dir dabei abnimmt, steht unter <kassenmeldung>Kassenmeldung ans Finanzamt</kassenmeldung>."
             ],
             "soon": {

@@ -696,7 +696,7 @@
             "q": "How do I get the cloud TSE?",
             "a": [
               "OpenEOS connects a certified cloud TSE – you don’t need any extra hardware. If you choose the “All features” operating mode in Germany and activate an event, OpenEOS sets up the TSE automatically. All your devices then work as one shared register.",
-              "The cloud TSE is included in the price of your event day. All you need is your organization’s tax number or VAT ID and its address. More about the operating modes in the <modesdocs>documentation</modesdocs>.",
+              "The cloud TSE is included in the price of your event day. All you need is your organization’s address and its German tax number (Steuernummer) – the VAT ID alone is not enough in Germany. You can optionally add the W-IdNr. (business identification number). More about the operating modes in the <modesdocs>documentation</modesdocs>.",
               "How you notify the tax office of your registers and what OpenEOS does for you is explained under <kassenmeldung>Notifying the tax office</kassenmeldung>."
             ],
             "soon": {
