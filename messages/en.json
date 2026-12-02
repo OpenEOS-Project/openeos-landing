@@ -863,7 +863,7 @@
             "a": [
               "Yes. The self-hosted edition is free – for one organization with unlimited events. It runs on your own server and you keep full control over your data. Help comes from the community, and the guide is in the <selfhost>documentation</selfhost>.",
               "You get all features of the software – without the cloud TSE and without the automatic till notification to the tax office. The assistant, SumUp and email work with your own credentials (AI key, SumUp account, SMTP).",
-              "<b>Cloud TSE:</b> the cloud TSE is only available in the hosted version through our contract with Swissbit; we do not pass it on to self-hosted installations. In Germany cash needs a certified TSE (§ 146a AO) – without a TSE you use “Cashless” or “Orders only”. The operator or your club is responsible.",
+              "<b>Cloud TSE:</b> the cloud TSE is only available in the hosted version through our contract with the provider of the certified cloud TSE; we do not pass it on to self-hosted installations. In Germany cash needs a certified TSE (§ 146a AO) – without a TSE you use “Cashless” or “Orders only”. The operator or your club is responsible.",
               "<b>Till notification:</b> the ELSTER interface (ERiC) may not be passed on. Automatic notification therefore only works with your own registration as a software manufacturer with ELSTER; otherwise you report manually in Mein ELSTER using the page “Details for the tax office notification (ELSTER)”.",
               "Everything at a glance: <compare>Hosted or self-hosted</compare>. This is not tax advice."
             ]
