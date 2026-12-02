@@ -883,7 +883,7 @@
 .landing .fcard b { font-size: 16px; font-weight: 700; }
 .landing .fcard p { margin: 0; color: var(--mute); font-size: 14px; }
 
-/* Features: drei große Karten, drei Gruppen, eine Karte „Rechtssicher“.
+/* Features: drei große Karten, drei Gruppen, eine Karte „Bereit für die Kassenpflicht“.
    Alles im selben Rahmen (--max, --pad) und mit einem Abstand (--f-gap),
    Karten wie die Preise: Papier, feine Linie, --r-lg. */
 .landing .features__body {
@@ -990,7 +990,7 @@
 .landing .fitem h4 { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
 .landing .fitem p { margin-top: 2px; color: var(--mute); font-size: 14px; line-height: 1.45; }
 
-/* 3 · Rechtssicher in Deutschland — dunkel wie der hervorgehobene Preis. */
+/* 3 · Bereit für die Kassenpflicht — dunkel wie der hervorgehobene Preis. */
 .landing .flegal {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr);

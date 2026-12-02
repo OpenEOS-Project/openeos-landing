@@ -198,7 +198,7 @@
         "copy": "Drucker-Agent für Windows und Linux findet deine Drucker selbst."
       },
       "shifts": {
-        "title": "Schichtplan",
+        "title": "Schichtpläne",
         "copy": "Schichten planen, Helfer melden sich online an."
       },
       "stats": {
@@ -219,8 +219,9 @@
       }
     },
     "legal": {
-      "title": "Rechtssicher in Deutschland",
-      "sub": "Wer bar kassiert, braucht eine TSE und muss seine Kassen beim Finanzamt melden. OpenEOS nimmt dir beides ab.",
+      "title": "Bereit für die Kassenpflicht",
+      "sub": "Wer bar kassiert, braucht eine TSE und muss seine Kassen beim Finanzamt melden. OpenEOS übernimmt beides.",
+      "subSoon": "Wer bar kassiert, braucht eine TSE und muss seine Kassen beim Finanzamt melden. OpenEOS übernimmt beides – in Kürze.",
       "tse": {
         "title": "Cloud-TSE",
         "copy": "Bargeld in Deutschland mit zertifizierter Cloud-TSE – im Preis inklusive. <faq>Mehr erfahren</faq>"

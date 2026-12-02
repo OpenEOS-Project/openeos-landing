@@ -198,7 +198,7 @@
         "copy": "Printer agent for Windows and Linux finds your printers."
       },
       "shifts": {
-        "title": "Shift planning",
+        "title": "Shift plans",
         "copy": "Plan shifts, volunteers sign up online."
       },
       "stats": {
@@ -219,8 +219,9 @@
       }
     },
     "legal": {
-      "title": "Compliant in Germany",
+      "title": "Ready for Germany's cash register rules",
       "sub": "If you take cash, you need a TSE and have to register your tills with the tax office. OpenEOS handles both for you.",
+      "subSoon": "If you take cash, you need a TSE and have to register your tills with the tax office. OpenEOS will handle both for you – coming soon.",
       "tse": {
         "title": "Cloud TSE",
         "copy": "Cash in Germany with a certified cloud TSE – included in the price. <faq>Learn more</faq>"

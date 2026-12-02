@@ -34,7 +34,8 @@ import { Link } from "@/i18n/navigation";
  * 2. Der Rest kompakt in drei Gruppen zu je vier Punkten.
  * 3. Eine eigene Karte für Cloud-TSE und Kassenmeldung. Die Abzeichen
  *    „Bald verfügbar“ hängen an lib/tse-availability; fallen sie weg,
- *    bleibt das Raster, wie es ist.
+ *    bleibt das Raster, wie es ist. Die Einleitung sagt „in Kürze“,
+ *    solange eines von beiden noch aussteht.
  */
 
 const highlights = [
@@ -144,7 +145,13 @@ export function Features() {
               <Scale />
             </span>
             <h3 id="flegal-title">{t("legal.title")}</h3>
-            <p>{t("legal.sub")}</p>
+            <p>
+              {t(
+                tseComingSoon || kassenmeldungComingSoon
+                  ? "legal.subSoon"
+                  : "legal.sub",
+              )}
+            </p>
           </div>
 
           <div className="flegal__item">
