@@ -691,6 +691,7 @@
 .landing .story-chapter__figure {
   position: relative;
   margin: 0 0 22px;
+  max-width: 760px;
 }
 .landing .sframe.story-chapter__extra {
   position: absolute;
