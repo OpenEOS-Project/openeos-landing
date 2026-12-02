@@ -251,7 +251,7 @@ export function Features() {
     <section className="features" id="features" aria-labelledby="features-title">
       <header className="section-head">
         <h2 className="section-title" id="features-title">
-          <span>{t("titleL1")}</span>
+          <span>{t("titleL1")}</span>{" "}
           <span className="u-accent">{t("titleL2")}</span>
         </h2>
         <p className="section-sub">{t("sub")}</p>
