@@ -862,7 +862,7 @@
             "a": [
               "Ja. Die Self-Hosted-Variante ist kostenlos – für eine Organisation mit unbegrenzten Events. Sie läuft auf deinem eigenen Server, du behältst die volle Kontrolle über deine Daten. Hilfe gibt es von der Community, die Anleitung steht in der <selfhost>Dokumentation</selfhost>.",
               "Du bekommst alle Funktionen der Software – ohne Cloud-TSE und ohne automatische Kassenmeldung ans Finanzamt. Assistent, SumUp und E-Mail laufen mit deinen eigenen Zugangsdaten (KI-Schlüssel, SumUp-Konto, SMTP).",
-              "<b>Cloud-TSE:</b> Die Cloud-TSE gibt es nur in der gehosteten Version über unseren Vertrag mit Swissbit; an eigene Installationen geben wir sie nicht weiter. In Deutschland braucht Bargeld eine zertifizierte TSE (§ 146a AO) – ohne TSE nutzt du „Bargeldlos“ oder „Nur Bons“. Verantwortlich ist der Betreiber bzw. dein Verein.",
+              "<b>Cloud-TSE:</b> Die Cloud-TSE gibt es nur in der gehosteten Version über unseren Vertrag mit dem Anbieter der zertifizierten Cloud-TSE; an eigene Installationen geben wir sie nicht weiter. In Deutschland braucht Bargeld eine zertifizierte TSE (§ 146a AO) – ohne TSE nutzt du „Bargeldlos“ oder „Nur Bons“. Verantwortlich ist der Betreiber bzw. dein Verein.",
               "<b>Kassenmeldung:</b> Die ELSTER-Schnittstelle (ERiC) darf nicht weitergegeben werden. Automatisch melden geht deshalb nur mit einer eigenen Registrierung als Softwarehersteller bei ELSTER; sonst meldest du von Hand in Mein ELSTER mit der Seite „Angaben für die Finanzamt-Meldung (ELSTER)“.",
               "Alles im Überblick: <compare>Gehostet oder selbst betreiben</compare>. Das ist keine Steuerberatung."
             ]
