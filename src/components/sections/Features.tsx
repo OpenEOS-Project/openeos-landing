@@ -1,91 +1,279 @@
-import { useTranslations } from "next-intl";
+import type { ComponentType, ReactNode, SVGProps } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import {
-  Smartphone,
-  QrCode,
-  Monitor,
-  CreditCard,
-  ShieldCheck,
-  Ticket,
-  Recycle,
-  ReceiptText,
-  UserCheck,
-  LayoutGrid,
-  Printer,
-  CalendarClock,
   BarChart3,
-  Sparkles,
-  Webhook,
+  BellRing,
+  BookOpen,
+  Calculator,
+  CalendarClock,
+  ChefHat,
+  Clock,
+  CreditCard,
+  FileSpreadsheet,
   Github,
+  HandCoins,
+  KeyRound,
+  Landmark,
+  LayoutGrid,
+  MonitorSmartphone,
+  Package,
+  Printer,
+  QrCode,
+  ReceiptText,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Ticket,
+  TrendingUp,
+  UserCheck,
+  Webhook,
 } from "lucide-react";
 import { kassenmeldungComingSoon, tseComingSoon } from "@/lib/tse-availability";
+import { docsUrl } from "@/lib/site";
 import { ComingSoonBadge } from "@/components/ComingSoonBadge";
 import { Link } from "@/i18n/navigation";
+import { FeatureStory, type StoryChapter, type StoryShot } from "./FeatureStory";
 
-const items = [
-  { key: "mobile", Icon: Smartphone },
-  { key: "qrOrder", Icon: QrCode },
-  { key: "kitchen", Icon: Monitor },
-  { key: "payment", Icon: CreditCard },
-  { key: "tse", Icon: ShieldCheck },
-  { key: "tokens", Icon: Ticket },
-  { key: "pfand", Icon: Recycle },
-  { key: "receipts", Icon: ReceiptText },
-  { key: "waiters", Icon: UserCheck },
-  { key: "tables", Icon: LayoutGrid },
-  { key: "printer", Icon: Printer },
-  { key: "shifts", Icon: CalendarClock },
-  { key: "stats", Icon: BarChart3 },
-  { key: "assistant", Icon: Sparkles },
-  { key: "api", Icon: Webhook },
-  { key: "openSource", Icon: Github },
-] as const;
+/*
+ * „Ein Festabend mit OpenEOS“: Die Funktionen als Ablauf eines Abends,
+ * vom Aufbau am Vortag bis zur Auswertung danach. Die Texte entstehen hier
+ * auf dem Server; FeatureStory (Client) kümmert sich nur um Bühne,
+ * Fortschrittslinie und Bewegung.
+ *
+ * Bildschirmfotos aus /screens/<sprache>/ (siehe Screens.tsx), die
+ * Comic-Panels aus /comic/ liegen nur als Stimmung hinter dem Gerät.
+ */
+
+type Icon = ComponentType<SVGProps<SVGSVGElement>>;
+
+type ShotKey = "editor" | "shifts" | "pos" | "customer" | "station" | "floor" | "dashboard";
+
+const SHOT_FILES: Record<ShotKey, string> = {
+  editor: "tables-editor",
+  shifts: "shifts",
+  pos: "pos-order",
+  customer: "customer",
+  station: "station",
+  floor: "pos-floor",
+  dashboard: "dashboard",
+};
+
+type ChapterDef = {
+  key: "prep" | "open" | "self" | "kitchen" | "close" | "after";
+  shot: ShotKey;
+  frame: StoryShot["frame"];
+  extra?: ShotKey;
+  comic?: number;
+  chips: [string, Icon][];
+};
+
+const CHAPTERS: ChapterDef[] = [
+  {
+    key: "prep",
+    shot: "editor",
+    frame: "browser",
+    extra: "shifts",
+    comic: 4,
+    chips: [
+      ["products", Package],
+      ["tables", LayoutGrid],
+      ["shifts", CalendarClock],
+      ["waiters", KeyRound],
+    ],
+  },
+  {
+    key: "open",
+    shot: "pos",
+    frame: "tablet",
+    comic: 1,
+    chips: [
+      ["mobile", Smartphone],
+      ["tables", LayoutGrid],
+      ["card", CreditCard],
+      ["tokens", Ticket],
+    ],
+  },
+  {
+    key: "self",
+    shot: "customer",
+    frame: "monitor",
+    comic: 3,
+    chips: [
+      ["qr", QrCode],
+      ["display", MonitorSmartphone],
+      ["receipts", ReceiptText],
+    ],
+  },
+  {
+    key: "kitchen",
+    shot: "station",
+    frame: "monitor",
+    comic: 2,
+    chips: [
+      ["station", ChefHat],
+      ["printer", Printer],
+      ["alert", BellRing],
+    ],
+  },
+  {
+    key: "close",
+    shot: "floor",
+    frame: "tablet",
+    comic: 5,
+    chips: [
+      ["waiters", UserCheck],
+      ["count", Calculator],
+      ["tips", HandCoins],
+    ],
+  },
+  {
+    key: "after",
+    shot: "dashboard",
+    frame: "browser",
+    chips: [
+      ["dashboard", BarChart3],
+      ["hours", Clock],
+      ["top", TrendingUp],
+    ],
+  },
+];
+
+function Chips({ items }: { items: [string, Icon, string][] }) {
+  return (
+    <ul className="story-chips">
+      {items.map(([key, Icon, label]) => (
+        <li key={key} className="story-chip">
+          <Icon aria-hidden="true" />
+          {label}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function Features() {
   const t = useTranslations("features");
+  const tScreens = useTranslations("screens");
+  const locale = useLocale();
+  const lang = locale === "en" ? "en" : "de";
+
+  const shot = (key: ShotKey, frame: StoryShot["frame"]): StoryShot => ({
+    src: `/screens/${lang}/${SHOT_FILES[key]}.webp`,
+    alt: tScreens(`items.${key}.alt`),
+    frame,
+  });
+
+  const anySoon = tseComingSoon || kassenmeldungComingSoon;
+
+  const compliance: ReactNode = (
+    <div className="story-compliance">
+      <h4 className="story-compliance__title">{t("compliance.title")}</h4>
+      <p className="story-compliance__intro">
+        {t(anySoon ? "compliance.introSoon" : "compliance.intro")}
+      </p>
+      <ul className="story-compliance__list">
+        <li>
+          <ShieldCheck aria-hidden="true" />
+          <div>
+            <p className="story-compliance__name">
+              <strong>{t("compliance.tse.title")}</strong>
+              {tseComingSoon && <ComingSoonBadge />}
+            </p>
+            <p>
+              {t.rich("compliance.tse.copy", {
+                faq: (chunks) => <Link href="/faq#tse">{chunks}</Link>,
+              })}
+            </p>
+          </div>
+        </li>
+        <li>
+          <Landmark aria-hidden="true" />
+          <div>
+            <p className="story-compliance__name">
+              <strong>{t("compliance.kassenmeldung.title")}</strong>
+              {kassenmeldungComingSoon && <ComingSoonBadge />}
+            </p>
+            <p>
+              {t.rich(
+                kassenmeldungComingSoon
+                  ? "compliance.kassenmeldung.copySoon"
+                  : "compliance.kassenmeldung.copy",
+                {
+                  faq: (chunks) => <Link href="/faq#kassenmeldung">{chunks}</Link>,
+                },
+              )}
+            </p>
+          </div>
+        </li>
+      </ul>
+      <Chips
+        items={[
+          ["dsfinvk", FileSpreadsheet, t("compliance.chips.dsfinvk")],
+          ["cashbook", BookOpen, t("compliance.chips.cashbook")],
+        ]}
+      />
+    </div>
+  );
+
+  const chapters: StoryChapter[] = CHAPTERS.map((c) => ({
+    id: c.key,
+    time: t(`chapters.${c.key}.time`),
+    shot: shot(c.shot, c.frame),
+    extra: c.extra ? shot(c.extra, "browser") : undefined,
+    comic: c.comic ? `/comic/panel-${c.comic}.webp` : undefined,
+    body: (
+      <>
+        <h3 className="story-chapter__title">{t(`chapters.${c.key}.title`)}</h3>
+        <p className="story-chapter__copy">{t(`chapters.${c.key}.copy`)}</p>
+        <Chips
+          items={c.chips.map(([key, Icon]) => [key, Icon, t(`chapters.${c.key}.chips.${key}`)])}
+        />
+        {c.key === "after" && compliance}
+      </>
+    ),
+  }));
+
+  const more: [string, Icon, ReactNode][] = [
+    ["assistant", Sparkles, t("more.assistant.copy")],
+    ["api", Webhook, t("more.api.copy")],
+    [
+      "openSource",
+      Github,
+      t.rich("more.openSource.copy", {
+        compare: (chunks) => (
+          <a href={docsUrl(locale, "selbst-betreiben/gehostet-oder-selbst/")}>{chunks}</a>
+        ),
+      }),
+    ],
+  ];
 
   return (
-    <section className="features" id="features">
+    <section className="features" id="features" aria-labelledby="features-title">
       <header className="section-head">
-        <h2 className="section-title">
+        <h2 className="section-title" id="features-title">
           <span>{t("titleL1")}</span>
           <span className="u-accent">{t("titleL2")}</span>
         </h2>
         <p className="section-sub">{t("sub")}</p>
       </header>
 
-      <div className="features__grid">
-        {items.map(({ key, Icon }) => (
-          <article key={key} className="fbox">
-            <span className="fbox__icon" aria-hidden="true">
-              <Icon />
-            </span>
-            <h3 className="fbox__title">
-              {t(`items.${key}.title`)}
-              {/* Cloud-TSE für Bargeld in Deutschland: eigene Kachel, ggf. „Bald verfügbar“. */}
-              {key === "tse" && tseComingSoon && <ComingSoonBadge />}
-            </h3>
-            <p>{t(`items.${key}.copy`)}</p>
-            {/* Kassenmeldung ans Finanzamt gehört zur Cloud-TSE (lib/tse-availability). */}
-            {key === "tse" && (
-              <div className="fbox__extra">
-                <h4 className="fbox__extra-title">
-                  {t("items.tse.kassenmeldung.title")}
-                  {kassenmeldungComingSoon && <ComingSoonBadge />}
-                </h4>
-                <p>
-                  {t.rich(
-                    kassenmeldungComingSoon
-                      ? "items.tse.kassenmeldung.copySoon"
-                      : "items.tse.kassenmeldung.copy",
-                    {
-                      faq: (chunks) => <Link href="/faq#kassenmeldung">{chunks}</Link>,
-                    },
-                  )}
-                </p>
+      <FeatureStory chapters={chapters} label={t("progressLabel")} />
+
+      <div className="story-more">
+        <h3 className="story-more__title">{t("more.title")}</h3>
+        <ul className="story-more__list">
+          {more.map(([key, Icon, copy]) => (
+            <li key={key} className="story-more__card">
+              <span className="story-more__icon" aria-hidden="true">
+                <Icon />
+              </span>
+              <div>
+                <h4>{t(`more.${key}.title`)}</h4>
+                <p>{copy}</p>
               </div>
-            )}
-          </article>
-        ))}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

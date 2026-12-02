@@ -146,170 +146,105 @@
     "Dorffest Reute"
   ],
   "features": {
-    "eyebrow": "Features",
     "titleL1": "Alles was du",
     "titleL2": "brauchst.",
-    "sub": "Ein System für alle Anforderungen deiner Veranstaltung.",
-    "items": {
-      "mobile": {
-        "title": "Mobile Kasse",
-        "copy": "Bedienung über Smartphone oder Tablet — überall auf dem Gelände."
-      },
-      "qrOrder": {
-        "title": "Online-Bestellung",
-        "copy": "Gäste bestellen per QR-Code selbst — weniger Wartezeit, mehr Umsatz."
-      },
-      "kitchen": {
-        "title": "Küchen-Display",
-        "copy": "Echtzeit-Anzeige für Küche & Ausgabe — keine verlorenen Bons mehr."
-      },
-      "payment": {
-        "title": "Bezahlen",
-        "copy": "Kartenzahlung über SumUp – an der Kasse und bei QR-Bestellungen, auch mit Apple Pay und Google Pay."
-      },
-      "tse": {
-        "title": "Cloud-TSE",
-        "copy": "Bargeld in Deutschland mit zertifizierter Cloud-TSE – im Preis inklusive, samt DSFinV-K-Export und Kassenbuch.",
-        "kassenmeldung": {
-          "title": "Kassenmeldung ans Finanzamt – automatisch",
-          "copy": "OpenEOS meldet deine Kassen über ELSTER beim Finanzamt an und ab – ohne Zusatzkosten. <faq>Mehr erfahren</faq>",
-          "copySoon": "OpenEOS meldet deine Kassen künftig über ELSTER beim Finanzamt an und ab. Bis dahin bekommst du alle Angaben für Mein ELSTER. <faq>Mehr erfahren</faq>"
+    "sub": "Ein Festabend mit OpenEOS – vom Aufbau am Vortag bis zur Abrechnung am Morgen danach.",
+    "progressLabel": "Ablauf des Abends",
+    "chapters": {
+      "prep": {
+        "time": "Am Vortag",
+        "title": "Vorbereiten statt improvisieren",
+        "copy": "Produkte anlegen oder aus dem Vorjahr übernehmen, Tische im Saalplan setzen und Helfer in Schichten einteilen. Jede Bedienung bekommt ihre PIN.",
+        "chips": {
+          "products": "Produkte & Übernahme aus dem Vorjahr",
+          "tables": "Tischplan",
+          "shifts": "Schichtpläne mit Online-Anmeldung",
+          "waiters": "Bedienungen mit PIN"
         }
       },
-      "tokens": {
-        "title": "Wertmarken",
-        "copy": "Wertmarken verkaufen, an der Theke annehmen und zurücktauschen – steuerlich richtig gebucht."
+      "open": {
+        "time": "18:00",
+        "title": "Kasse auf",
+        "copy": "Handy oder Tablet reicht – kassiert wird, wo der Gast steht, direkt auf den Tisch. Bar oder mit Karte; Wertmarken und Pfand bucht die Kasse gleich mit.",
+        "chips": {
+          "mobile": "Kasse auf Handy & Tablet",
+          "tables": "Bestellungen am Tisch",
+          "card": "SumUp, Apple Pay, Google Pay",
+          "tokens": "Wertmarken & Pfand"
+        }
       },
-      "pfand": {
-        "title": "Pfand",
-        "copy": "Pfand auf Becher und Flaschen, Rückgabe an der Kasse mit eigenem Beleg."
+      "self": {
+        "time": "19:00",
+        "title": "Gäste bestellen selbst",
+        "copy": "QR-Code am Tisch scannen, bestellen, bezahlen – die Theke hat Luft. Das Kundendisplay zeigt jede Bestellung mit, der Beleg kommt digital.",
+        "chips": {
+          "qr": "QR- & Online-Bestellung",
+          "display": "Kundendisplay",
+          "receipts": "Digitale Belege, auch als Bewirtungsbeleg"
+        }
       },
-      "receipts": {
-        "title": "Digitale Belege",
-        "copy": "Beleg per QR-Code oder E-Mail statt Papier – auf Wunsch als Bewirtungsbeleg."
+      "kitchen": {
+        "time": "20:00",
+        "title": "Küche & Ausgabe",
+        "copy": "Jede Station sieht ihre Bons mit Wartezeit und Fertig-Knopf. Wo Papier gebraucht wird, druckt der Drucker-Agent – und bleiben Bons hängen, warnt OpenEOS sofort.",
+        "chips": {
+          "station": "Küchen- & Stationsanzeige",
+          "printer": "Bondruck über den Drucker-Agent",
+          "alert": "Warnung, wenn Bons warten"
+        }
       },
-      "waiters": {
-        "title": "Bedienungen",
-        "copy": "Bedienungen melden sich mit PIN an der Kasse an. Abrechnung, Kassensturz und Trinkgeld per Knopfdruck."
+      "close": {
+        "time": "23:30",
+        "title": "Abrechnung",
+        "copy": "Letzte Runde, offene Tische zu. Jede Bedienung rechnet per Knopfdruck ab, Kassensturz und Trinkgeld inklusive – niemand zählt bis drei Uhr nachts.",
+        "chips": {
+          "waiters": "Kellnerabrechnung",
+          "count": "Kassensturz",
+          "tips": "Trinkgeld"
+        }
       },
-      "tables": {
-        "title": "Tischplan",
-        "copy": "Tische und Bereiche im Saalplan anlegen und Bestellungen direkt dem Tisch zuordnen."
+      "after": {
+        "time": "Am Tag danach",
+        "title": "Auswertung",
+        "copy": "Umsatz, Bestseller, Verlauf nach Stunden: Das Dashboard zeigt, wie der Abend lief – und was du nächstes Jahr anders machst.",
+        "chips": {
+          "dashboard": "Dashboard & Berichte",
+          "hours": "Umsatz nach Stunde",
+          "top": "Top-Produkte"
+        }
+      }
+    },
+    "compliance": {
+      "title": "Bereit für die Kassenpflicht",
+      "intro": "Wer Bargeld annimmt, braucht in Deutschland eine TSE und muss seine Kassen beim Finanzamt melden. OpenEOS übernimmt beides.",
+      "introSoon": "Wer Bargeld annimmt, braucht in Deutschland eine TSE und muss seine Kassen beim Finanzamt melden. OpenEOS übernimmt beides – in Kürze.",
+      "tse": {
+        "title": "Zertifizierte Cloud-TSE",
+        "copy": "Im Preis inklusive – keine Hardware, kein eigener Vertrag. <faq>Mehr zur TSE</faq>"
       },
-      "printer": {
-        "title": "Bondruck",
-        "copy": "Automatisch über den OpenEOS Drucker-Agent — läuft auf jedem Windows- oder Linux-PC, findet USB- und Netzwerkdrucker von selbst."
+      "kassenmeldung": {
+        "title": "Kassenmeldung ans Finanzamt",
+        "copy": "OpenEOS meldet deine Kassen über ELSTER an und ab – ohne Zusatzkosten. <faq>Mehr erfahren</faq>",
+        "copySoon": "OpenEOS meldet deine Kassen künftig über ELSTER an und ab. Bis dahin bekommst du alle Angaben für Mein ELSTER. <faq>Mehr erfahren</faq>"
       },
-      "shifts": {
-        "title": "Schichtplan",
-        "copy": "Schichten planen und einteilen — Mitarbeiter melden sich online an."
-      },
-      "stats": {
-        "title": "Statistiken",
-        "copy": "Echtzeit-Auswertungen und Berichte — immer den Überblick."
-      },
+      "chips": {
+        "dsfinvk": "DSFinV-K-Export",
+        "cashbook": "Kassenbuch"
+      }
+    },
+    "more": {
+      "title": "Und außerdem",
       "assistant": {
         "title": "KI-Assistent",
-        "copy": "Speisekarte als Foto oder PDF hochladen – der Assistent schlägt Kategorien und Artikel vor, du bestätigst. Die KI läuft in Rechenzentren in Deutschland."
+        "copy": "Speisekarte als Foto oder PDF hochladen, der Assistent legt Kategorien und Artikel an. Die KI läuft in Deutschland."
       },
       "api": {
-        "title": "API & Webhooks",
+        "title": "API, Webhooks & MCP",
         "copy": "Eigene Systeme und KI-Agenten anbinden – über API-Zugänge, Webhooks und MCP."
       },
       "openSource": {
         "title": "Open Source",
-        "copy": "AGPLv3-Lizenz, selbst hosten — volle Kontrolle über deine Daten."
-      }
-    },
-    "_legacy": {
-      "tabs": {
-        "planning": {
-          "label": "Planung",
-          "title": "Plane dein Event von A bis Z.",
-          "copy": "Events anlegen, Mitglieder & Rollen verwalten, Schichten planen — alles in einem Dashboard.",
-          "checks": [
-            "Events anlegen, aktivieren, abschließen",
-            "Mitglieder, Rollen & Einladungen",
-            "Schichtplan mit Online-Anmeldung",
-            "QR-Codes pro Tisch oder Standort"
-          ],
-          "mockTitle": "Events",
-          "mockChip": "3 aktiv",
-          "shiftsLabel": "Schichtplan"
-        },
-        "pos": {
-          "label": "Mobile Kasse",
-          "title": "Kassieren, wo der Gast steht.",
-          "copy": "Tablet oder Smartphone — überall auf dem Gelände. Artikelgruppen, Modifier, Split-Payment. Bondruck über den OpenEOS Drucker-Agent auf USB- oder Netzwerkdruckern.",
-          "checks": [
-            "Kategorien, Produkte, Modifier",
-            "Barzahlung & SumUp-Kartenzahlung",
-            "Split-Payment, Gutscheine, Rabatte",
-            "Z-Bon & CSV-Export per Knopfdruck"
-          ],
-          "mockLocation": "Zelt A · Theke",
-          "mockPos": "Kasse 03",
-          "mockSum": "Summe",
-          "mockPayCash": "Bar",
-          "mockPayCard": "Karte · SumUp"
-        },
-        "order": {
-          "label": "Online-Bestellung",
-          "title": "QR scannen. Bestellen. Abholen.",
-          "copy": "Gäste bestellen am Tisch oder in der Schlange selbst. Weniger Warten, mehr Umsatz — und deine Theke hat Luft.",
-          "checks": [
-            "QR pro Tisch oder Standort",
-            "Bezahlung per SumUp (inkl. Apple Pay & Google Pay)",
-            "Warenkorb, Bestellstatus, Abholnummer",
-            "Aufruf an der Ausgabe inkl. Bestellnummer"
-          ],
-          "mockTitle": "Tisch 12 · Festzelt",
-          "mockCta": "Jetzt bestellen",
-          "mockHint": "Abholung bei"
-        },
-        "kds": {
-          "label": "Küchen-Display",
-          "title": "Keine verlorenen Bons mehr.",
-          "copy": "Echtzeit-Anzeige für Küche und Ausgabe. Farbige Timer pro Ticket, Routing pro Station, Artikel als fertig oder geliefert markieren.",
-          "checks": [
-            "Routing pro Station (Theke, Küche, Ausgabe)",
-            "Timer pro Ticket mit Eskalation",
-            "Artikel als fertig / geliefert markieren",
-            "WebSocket-Echtzeit-Sync über alle Displays"
-          ]
-        },
-        "stats": {
-          "label": "Statistik",
-          "title": "Weißt du nach 5 Minuten, was läuft.",
-          "copy": "Umsatz live, Bestseller, Stundenbericht, Lagerbewegungen. Export als CSV oder JSON.",
-          "checks": [
-            "Live-Dashboard pro Event",
-            "Bestseller & Renner/Penner",
-            "Stunden- und Inventurberichte",
-            "CSV- und JSON-Export"
-          ],
-          "kpi1": "Umsatz heute",
-          "kpi2": "Bestellungen",
-          "kpi3": "Ø Ticket"
-        }
-      },
-      "cards": {
-        "sumup": {
-          "title": "SumUp-Kartenzahlung",
-          "copy": "SumUp-Gerät vor Ort und SumUp-API online — kontaktlos, Apple Pay, Google Pay."
-        },
-        "shifts": {
-          "title": "Schichtplan & Anmeldung",
-          "copy": "Schichten planen, Mitarbeiter einteilen, Online-Anmeldung mit Bestätigung."
-        },
-        "printer": {
-          "title": "Bondruck per Drucker-Agent",
-          "copy": "Läuft auf einem Windows- oder Linux-PC (auch Raspberry Pi), findet USB- und Netzwerkdrucker automatisch – eingerichtet wird in der Web-App. ESC/POS, kein Lizenz-Zoo."
-        },
-        "realtime": {
-          "title": "Echtzeit-Sync",
-          "copy": "WebSocket-Gateway hält Kassen, Küche, Ausgabe und Drucker im Gleichschritt."
-        }
+        "copy": "AGPLv3 und selbst hostbar – volle Kontrolle über deine Daten. <compare>Gehostet oder selbst betreiben?</compare>"
       }
     }
   },

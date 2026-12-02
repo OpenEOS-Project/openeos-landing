@@ -146,170 +146,105 @@
     "Dorffest Reute"
   ],
   "features": {
-    "eyebrow": "Features",
     "titleL1": "Everything you",
     "titleL2": "need.",
-    "sub": "One system that covers every requirement of your event.",
-    "items": {
-      "mobile": {
-        "title": "Mobile POS",
-        "copy": "Run it on phone or tablet — anywhere on the venue."
-      },
-      "qrOrder": {
-        "title": "Self-order (QR)",
-        "copy": "Guests order via QR themselves — less waiting, more revenue."
-      },
-      "kitchen": {
-        "title": "Kitchen display",
-        "copy": "Real-time view for kitchen & pickup — no more lost tickets."
-      },
-      "payment": {
-        "title": "Payments",
-        "copy": "Card payments via SumUp – at the till and for QR orders, including Apple Pay and Google Pay."
-      },
-      "tse": {
-        "title": "Cloud TSE",
-        "copy": "Cash in Germany with a certified cloud TSE – included in the price, with DSFinV-K export and cash book.",
-        "kassenmeldung": {
-          "title": "Tax office notification – automatic",
-          "copy": "OpenEOS registers and deregisters your registers with the tax office via ELSTER – at no extra cost. <faq>Learn more</faq>",
-          "copySoon": "OpenEOS will register and deregister your registers with the tax office via ELSTER. Until then you get all details for Mein ELSTER. <faq>Learn more</faq>"
+    "sub": "A festival night with OpenEOS – from setting up the day before to closing the books the morning after.",
+    "progressLabel": "Timeline of the night",
+    "chapters": {
+      "prep": {
+        "time": "The day before",
+        "title": "Prepare, don't improvise",
+        "copy": "Add products or carry them over from last year, place tables on the floor plan and put helpers into shifts. Every waiter gets a PIN.",
+        "chips": {
+          "products": "Products & carry-over from last year",
+          "tables": "Floor plan",
+          "shifts": "Shift plans with online sign-up",
+          "waiters": "Waiters with PIN"
         }
       },
-      "tokens": {
-        "title": "Drink tokens",
-        "copy": "Sell tokens, accept them at the bar and buy them back – booked correctly for tax."
+      "open": {
+        "time": "18:00",
+        "title": "Tills open",
+        "copy": "A phone or tablet is all you need – take orders where the guest is, straight to the table. Cash or card; drink tokens and deposits are booked along the way.",
+        "chips": {
+          "mobile": "POS on phone & tablet",
+          "tables": "Orders by table",
+          "card": "SumUp, Apple Pay, Google Pay",
+          "tokens": "Drink tokens & deposits"
+        }
       },
-      "pfand": {
-        "title": "Deposits",
-        "copy": "Deposits on cups and bottles, returns at the till with their own receipt."
+      "self": {
+        "time": "19:00",
+        "title": "Guests order themselves",
+        "copy": "Scan the QR code at the table, order, pay – and the bar can breathe. The customer display follows every order, the receipt is digital.",
+        "chips": {
+          "qr": "QR & online ordering",
+          "display": "Customer display",
+          "receipts": "Digital receipts, also for business meals"
+        }
       },
-      "receipts": {
-        "title": "Digital receipts",
-        "copy": "Receipts by QR code or e-mail instead of paper – as a hospitality receipt on request."
+      "kitchen": {
+        "time": "20:00",
+        "title": "Kitchen & pickup",
+        "copy": "Every station sees its tickets with waiting time and a ready button. Where paper is needed, the printer agent prints – and if tickets get stuck, OpenEOS warns you right away.",
+        "chips": {
+          "station": "Kitchen & station display",
+          "printer": "Printing via the printer agent",
+          "alert": "Alert when tickets are waiting"
+        }
       },
-      "waiters": {
-        "title": "Waiters",
-        "copy": "Waiters sign in at the till with a PIN. Settlement, cash count and tips at the push of a button."
+      "close": {
+        "time": "23:30",
+        "title": "Cashing up",
+        "copy": "Last round, open tables closed. Every waiter settles at the push of a button, cash count and tips included – nobody counts coins until 3 a.m.",
+        "chips": {
+          "waiters": "Waiter settlement",
+          "count": "Cash count",
+          "tips": "Tips"
+        }
       },
-      "tables": {
-        "title": "Floor plan",
-        "copy": "Set up tables and areas on a floor plan and assign orders straight to the table."
+      "after": {
+        "time": "The day after",
+        "title": "Insights",
+        "copy": "Revenue, best sellers, hour by hour: the dashboard shows how the night went – and what you'll do differently next year.",
+        "chips": {
+          "dashboard": "Dashboard & reports",
+          "hours": "Revenue by hour",
+          "top": "Top products"
+        }
+      }
+    },
+    "compliance": {
+      "title": "Ready for German cash register rules",
+      "intro": "If you take cash in Germany, you need a TSE and have to notify the tax office of your registers. OpenEOS handles both.",
+      "introSoon": "If you take cash in Germany, you need a TSE and have to notify the tax office of your registers. OpenEOS handles both – soon.",
+      "tse": {
+        "title": "Certified cloud TSE",
+        "copy": "Included in the price – no hardware, no separate contract. <faq>More about the TSE</faq>"
       },
-      "printer": {
-        "title": "Receipt printing",
-        "copy": "Automatic via the OpenEOS printer agent — runs on any Windows or Linux PC, finds USB and network printers by itself."
+      "kassenmeldung": {
+        "title": "Tax office notification",
+        "copy": "OpenEOS registers and deregisters your registers via ELSTER – at no extra cost. <faq>Learn more</faq>",
+        "copySoon": "OpenEOS will register and deregister your registers via ELSTER. Until then you get all details for Mein ELSTER. <faq>Learn more</faq>"
       },
-      "shifts": {
-        "title": "Shift planning",
-        "copy": "Plan and assign shifts — volunteers sign up online."
-      },
-      "stats": {
-        "title": "Analytics",
-        "copy": "Real-time reports and dashboards — always in the loop."
-      },
+      "chips": {
+        "dsfinvk": "DSFinV-K export",
+        "cashbook": "Cash book"
+      }
+    },
+    "more": {
+      "title": "And also",
       "assistant": {
         "title": "AI assistant",
-        "copy": "Upload your menu as a photo or PDF – the assistant suggests categories and items, you confirm. The AI runs in data centres in Germany."
+        "copy": "Upload your menu as a photo or PDF and the assistant creates categories and items. The AI runs in Germany."
       },
       "api": {
-        "title": "API & webhooks",
+        "title": "API, webhooks & MCP",
         "copy": "Connect your own systems and AI agents – via API access, webhooks and MCP."
       },
       "openSource": {
         "title": "Open Source",
-        "copy": "AGPLv3 license, self-host — full control over your data."
-      }
-    },
-    "_legacy": {
-      "tabs": {
-        "planning": {
-          "label": "Planning",
-          "title": "Plan your event end-to-end.",
-          "copy": "Create events, manage members & roles, plan shifts — all in one dashboard.",
-          "checks": [
-            "Create, activate, close events",
-            "Members, roles & invitations",
-            "Shift planning with online sign-up",
-            "QR codes per table or location"
-          ],
-          "mockTitle": "Events",
-          "mockChip": "3 active",
-          "shiftsLabel": "Shift plan"
-        },
-        "pos": {
-          "label": "Mobile POS",
-          "title": "Ring up where the guest is.",
-          "copy": "Tablet or phone — anywhere on site. Categories, modifiers, split-payment. Receipt printing via the OpenEOS printer agent on USB or network printers.",
-          "checks": [
-            "Categories, products, modifiers",
-            "Cash & SumUp card payments",
-            "Split-payment, vouchers, discounts",
-            "Z-report & CSV export in one click"
-          ],
-          "mockLocation": "Tent A · Counter",
-          "mockPos": "POS 03",
-          "mockSum": "Total",
-          "mockPayCash": "Cash",
-          "mockPayCard": "Card · SumUp"
-        },
-        "order": {
-          "label": "Self-order (QR)",
-          "title": "Scan. Order. Pick up.",
-          "copy": "Guests order at the table or in line themselves. Less waiting, more revenue — and your bar has breathing room.",
-          "checks": [
-            "QR per table or location",
-            "Payment via SumUp (incl. Apple Pay & Google Pay)",
-            "Cart, order status, pickup number",
-            "Pickup call-out with order number"
-          ],
-          "mockTitle": "Table 12 · Tent",
-          "mockCta": "Place order",
-          "mockHint": "Pickup at"
-        },
-        "kds": {
-          "label": "Kitchen Display",
-          "title": "No more lost tickets.",
-          "copy": "Real-time display for kitchen and pickup. Color-coded timers per ticket, routing per station, mark items ready or delivered.",
-          "checks": [
-            "Routing per station (bar, kitchen, pickup)",
-            "Per-ticket timer with escalation",
-            "Mark items ready / delivered",
-            "WebSocket real-time sync across all displays"
-          ]
-        },
-        "stats": {
-          "label": "Analytics",
-          "title": "Know what's happening in 5 minutes.",
-          "copy": "Live revenue, best sellers, hourly reports, stock movements. Export as CSV or JSON.",
-          "checks": [
-            "Live dashboard per event",
-            "Best sellers & slow movers",
-            "Hourly and inventory reports",
-            "CSV and JSON export"
-          ],
-          "kpi1": "Revenue today",
-          "kpi2": "Orders",
-          "kpi3": "Avg. ticket"
-        }
-      },
-      "cards": {
-        "sumup": {
-          "title": "SumUp card payments",
-          "copy": "SumUp terminal on site and SumUp API online — contactless, Apple Pay, Google Pay."
-        },
-        "shifts": {
-          "title": "Shift planning & sign-up",
-          "copy": "Plan shifts, assign volunteers, online sign-up with confirmation."
-        },
-        "printer": {
-          "title": "Receipt printing via printer agent",
-          "copy": "Runs on a Windows or Linux PC (Raspberry Pi included), finds USB and network printers automatically – set up in the web app. ESC/POS, no license zoo."
-        },
-        "realtime": {
-          "title": "Real-time sync",
-          "copy": "WebSocket gateway keeps POS, kitchen, pickup and printers in lockstep."
-        }
+        "copy": "AGPLv3 and self-hostable – full control over your data. <compare>Hosted or self-hosted?</compare>"
       }
     }
   },
