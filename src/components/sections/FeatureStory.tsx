@@ -40,7 +40,10 @@ export type StoryChapter = {
 /* Bildgrößen: Die Bühne gibt es nur breit und mit Bewegung, die Bilder
    in den Kapiteln nur sonst. Die jeweils unsichtbare Variante fragt per
    sizes nur das kleinste Bild an (und lädt dank loading=lazy in einem
-   ausgeblendeten Block gar nicht erst). */
+   ausgeblendeten Block gar nicht erst). Alle Bilder bleiben lazy: Der
+   Abschnitt liegt unter dem Hero, und ein „eager“-Bild würde React als
+   Preload in den Kopf schreiben — auch für die gerade ausgeblendete
+   Variante. */
 const PINNED = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 const SIZES_STAGE = `${PINNED} min(56vw, 720px), 16px`;
 const SIZES_STAGE_EXTRA = `${PINNED} min(26vw, 320px), 16px`;
@@ -54,32 +57,30 @@ const FADE = 0.14;
 function Device({
   shot,
   sizes,
-  eager,
   className,
 }: {
   shot: StoryShot;
   sizes: string;
-  eager?: boolean;
   className?: string;
 }) {
   return (
-    <div className={`device device--${shot.frame}${className ? ` ${className}` : ""}`}>
+    <div className={`sframe sframe--${shot.frame}${className ? ` ${className}` : ""}`}>
       {shot.frame === "browser" && (
-        <div className="device__bar" aria-hidden="true">
+        <div className="sframe__bar" aria-hidden="true">
           <i />
           <i />
           <i />
           <span>app.openeos.de</span>
         </div>
       )}
-      <div className="device__screen">
+      <div className="sframe__screen">
         <Image
           src={shot.src}
           alt={shot.alt}
           width={2400}
           height={1500}
           sizes={sizes}
-          loading={eager ? "eager" : "lazy"}
+          loading="lazy"
         />
       </div>
     </div>
@@ -127,7 +128,7 @@ function StageSlide({
         </motion.div>
       )}
       <motion.div className="stage__device" style={{ y, scale }}>
-        <Device shot={chapter.shot} sizes={SIZES_STAGE} eager={index === 0} />
+        <Device shot={chapter.shot} sizes={SIZES_STAGE} />
         {chapter.extra && (
           <motion.div className="stage__extra" style={{ y: extraY }}>
             <Device shot={chapter.extra} sizes={SIZES_STAGE_EXTRA} />
@@ -174,7 +175,7 @@ export function FeatureStory({ chapters, label }: { chapters: StoryChapter[]; la
     if (!list) return;
     const measure = () => {
       const h = list.offsetHeight || 1;
-      const items = Array.from(list.children) as HTMLElement[];
+      const items = Array.from(list.querySelectorAll<HTMLElement>(":scope > li"));
       starts.current = items.map((el) => el.offsetTop / h);
       update(scrollYProgress.get());
     };
@@ -200,12 +201,14 @@ export function FeatureStory({ chapters, label }: { chapters: StoryChapter[]; la
             className="story-chapter"
             data-state={i < active ? "past" : i === active ? "current" : "next"}
           >
-            <span className="story-chapter__marker" aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <p className="story-chapter__time">{chapter.time}</p>
+            <p className="story-chapter__time">
+              <span className="story-chapter__marker" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {chapter.time}
+            </p>
             <figure className="story-chapter__figure">
-              <Device shot={chapter.shot} sizes={SIZES_INLINE} eager={i === 0} />
+              <Device shot={chapter.shot} sizes={SIZES_INLINE} />
               {chapter.extra && (
                 <Device
                   shot={chapter.extra}

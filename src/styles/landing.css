@@ -660,7 +660,9 @@
 .landing .story-chapter:last-child { padding-bottom: 8px; }
 .landing .story-chapter__marker {
   position: absolute;
-  left: -48px; top: 0;
+  left: -48px; top: 50%;
+  transform: translateY(-50%);
+  letter-spacing: 0;
   width: 28px; height: 28px;
   display: grid; place-items: center;
   border-radius: 50%;
@@ -678,6 +680,7 @@
   color: var(--ink);
 }
 .landing .story-chapter__time {
+  position: relative;
   margin: 4px 0 14px;
   font-family: var(--f-mono);
   font-size: 12.5px; font-weight: 600;
@@ -689,7 +692,7 @@
   position: relative;
   margin: 0 0 22px;
 }
-.landing .story-chapter__extra {
+.landing .sframe.story-chapter__extra {
   position: absolute;
   right: -4px; bottom: -14px;
   width: 46%;
@@ -805,20 +808,20 @@
 }
 .landing .story-compliance .story-chip svg { color: var(--green); }
 
-/* Geräterahmen um die Bildschirmfotos (16:10). */
-.landing .device {
+/* Geräterahmen (.sframe; .device gehört dem Hero) um die Bildschirmfotos (16:10). */
+.landing .sframe {
   position: relative;
   width: 100%;
 }
-.landing .device__screen {
+.landing .sframe__screen {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
   background: #fff;
 }
-.landing .device__screen img { width: 100%; height: 100%; object-fit: cover; }
+.landing .sframe__screen img { width: 100%; height: 100%; object-fit: cover; }
 
-.landing .device--tablet {
+.landing .sframe--tablet {
   padding: 2.6%;
   border-radius: clamp(16px, 2.6vw, 28px);
   background: linear-gradient(160deg, #2a302c, var(--ink) 60%);
@@ -827,7 +830,7 @@
     0 40px 70px -40px rgba(12, 15, 13, .6),
     0 12px 24px -16px rgba(12, 15, 13, .35);
 }
-.landing .device--tablet::before {
+.landing .sframe--tablet::before {
   content: "";
   position: absolute;
   left: 1.1%; top: 50%;
@@ -836,9 +839,9 @@
   border-radius: 50%;
   background: #3a413c;
 }
-.landing .device--tablet .device__screen { border-radius: clamp(6px, .8vw, 10px); }
+.landing .sframe--tablet .sframe__screen { border-radius: clamp(6px, .8vw, 10px); }
 
-.landing .device--monitor {
+.landing .sframe--monitor {
   padding: 1.4%;
   margin-bottom: 7%;
   border-radius: clamp(8px, 1vw, 12px);
@@ -847,7 +850,7 @@
     inset 0 0 0 1px rgba(255, 255, 255, .06),
     0 40px 70px -40px rgba(12, 15, 13, .6);
 }
-.landing .device--monitor::after {
+.landing .sframe--monitor::after {
   content: "";
   position: absolute;
   top: 100%; left: 50%;
@@ -857,9 +860,9 @@
   background: linear-gradient(180deg, #2a302c, var(--ink-2));
   clip-path: polygon(40% 0, 60% 0, 62% 72%, 100% 84%, 100% 100%, 0 100%, 0 84%, 38% 72%);
 }
-.landing .device--monitor .device__screen { border-radius: 3px; }
+.landing .sframe--monitor .sframe__screen { border-radius: 3px; }
 
-.landing .device--browser {
+.landing .sframe--browser {
   border-radius: clamp(8px, 1vw, 12px);
   overflow: hidden;
   background: var(--paper);
@@ -868,18 +871,18 @@
     0 40px 70px -40px rgba(12, 15, 13, .5),
     0 10px 24px -18px rgba(12, 15, 13, .3);
 }
-.landing .device__bar {
+.landing .sframe__bar {
   display: flex; align-items: center; gap: 5px;
   height: 26px;
   padding: 0 10px;
   background: color-mix(in oklab, var(--ink) 5%, var(--paper));
   border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
 }
-.landing .device__bar i {
+.landing .sframe__bar i {
   width: 8px; height: 8px; border-radius: 50%;
   background: color-mix(in oklab, var(--ink) 18%, transparent);
 }
-.landing .device__bar span {
+.landing .sframe__bar span {
   margin: 0 auto;
   padding: 2px 14px;
   border-radius: 99px;
@@ -892,12 +895,12 @@
   text-overflow: ellipsis;
   max-width: 60%;
 }
-.landing .story-chapter__extra .device__bar,
-.landing .stage__extra .device__bar { height: 18px; padding: 0 7px; gap: 4px; }
-.landing .story-chapter__extra .device__bar i,
-.landing .stage__extra .device__bar i { width: 6px; height: 6px; }
-.landing .story-chapter__extra .device__bar span,
-.landing .stage__extra .device__bar span { display: none; }
+.landing .story-chapter__extra .sframe__bar,
+.landing .stage__extra .sframe__bar { height: 18px; padding: 0 7px; gap: 4px; }
+.landing .story-chapter__extra .sframe__bar i,
+.landing .stage__extra .sframe__bar i { width: 6px; height: 6px; }
+.landing .story-chapter__extra .sframe__bar span,
+.landing .stage__extra .sframe__bar span { display: none; }
 
 /* Bühne: nur im breiten Layout mit Bewegung. */
 .landing .stage { display: none; }
@@ -926,8 +929,8 @@
   .landing .story-chapter__marker { left: -38px; width: 24px; height: 24px; font-size: 10px; }
   .landing .story-chapter__copy { font-size: 15.5px; }
   .landing .story-chip { font-size: 13px; padding: 6px 11px 6px 9px; }
-  .landing .device__bar { height: 20px; }
-  .landing .device__bar span { font-size: 9px; }
+  .landing .sframe__bar { height: 20px; }
+  .landing .sframe__bar span { font-size: 9px; }
   .landing .story-compliance__list > li { grid-template-columns: 1fr; gap: 10px; }
 }
 
@@ -949,7 +952,7 @@
   }
   .landing .story-chapter:first-child { min-height: 64vh; justify-content: flex-start; padding-top: 8vh; }
   .landing .story-chapter:last-child { min-height: 0; padding: 16vh 0 4vh; }
-  .landing .story-chapter__marker { left: -56px; top: auto; }
+  .landing .story-chapter__marker { left: -56px; }
   .landing .story-chapter__figure { display: none; }
   .landing .story-chapter__body,
   .landing .story-chapter__time { transition: opacity .4s ease; }
@@ -974,6 +977,8 @@
     gap: 22px;
   }
   .landing .stage__clock {
+    position: relative;
+    z-index: 3;
     display: flex; align-items: center; gap: 12px;
     margin: 0;
     font-family: var(--f-mono);
@@ -988,7 +993,8 @@
     box-shadow: 0 0 0 4px color-mix(in oklab, var(--green-2) 25%, transparent);
   }
   .landing .stage__time { animation: story-tick .45s ease both; }
-  .landing .stage__count { margin-left: auto; color: var(--story-text); font-weight: 500; }
+  .landing .stage__count { color: var(--story-text); font-weight: 500; }
+  .landing .stage__count::before { content: "·"; margin-right: 12px; }
   .landing .stage__canvas {
     position: relative;
     width: 100%;
@@ -1012,10 +1018,10 @@
   .landing .stage__slide[data-frame="monitor"] .stage__device { width: 92%; }
   .landing .stage__comic {
     position: absolute;
-    top: -6%; right: -3%;
-    width: 38%;
+    top: -16%; right: -5%;
+    width: 44%;
     z-index: 0;
-    opacity: .26;
+    opacity: .3;
     filter: saturate(.75);
     border-radius: 14px;
     overflow: hidden;
