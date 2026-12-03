@@ -28,6 +28,20 @@ export interface ContactFailure {
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3010";
 
+/**
+ * Where the form was sent from — context for the support team (the request
+ * becomes a ticket). Only origin and path: query strings may carry tokens.
+ */
+function pageContext(): { pageUrl?: string; locale?: string } {
+  if (typeof window === "undefined") return {};
+  const { origin, pathname } = window.location;
+  const locale = document.documentElement.lang || undefined;
+  return {
+    pageUrl: `${origin}${pathname}`.slice(0, 500),
+    locale: locale?.slice(0, 10),
+  };
+}
+
 export async function submitContact(
   payload: ContactPayload,
 ): Promise<ContactSuccess | ContactFailure> {
@@ -36,7 +50,7 @@ export async function submitContact(
     res = await fetch(`${API_URL}/api/public/contact`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ ...payload, ...pageContext() }),
     });
   } catch {
     return { ok: false, status: 0 };
