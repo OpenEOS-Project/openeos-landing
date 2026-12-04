@@ -1217,6 +1217,15 @@
   color: var(--mute-2);
 }
 .landing .plan__note a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+/* Monatsdeckel direkt am Preis: eigene Zeile unter „25 € / Event-Tag“. */
+.landing .plan__price--capped { flex-wrap: wrap; row-gap: 6px; }
+.landing .plan__price .plan__cap {
+  flex-basis: 100%;
+  font-family: var(--f-sans, inherit);
+  font-size: 15px; font-weight: 700;
+  color: var(--paper);
+}
+.landing .plan:not(.plan--featured) .plan__price .plan__cap { color: var(--ink); }
 /* Heller Self-Hosted-Plan: dunklere Schrift und Link fuer genug Kontrast. */
 .landing .plan:not(.plan--featured) .plan__note { color: var(--mute); }
 .landing .plan:not(.plan--featured) .plan__note a { color: var(--green-ink); }

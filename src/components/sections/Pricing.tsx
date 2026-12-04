@@ -83,9 +83,11 @@ export function Pricing({ pricingData }: { pricingData?: PricingData | null }) {
             <h3>{t("saas.title")}</h3>
             <span className="plan__tag plan__tag--hot">{t("saas.tag")}</span>
           </header>
-          <div className="plan__price">
+          <div className="plan__price plan__price--capped">
             <b>{saasPrice}</b>
             <span>{t("saas.unit")}</span>
+            {/* Monatsdeckel (API: BILLING_MONTHLY_CAP_EUR) — gleich beim Preis. */}
+            <span className="plan__cap">{t("saas.cap")}</span>
           </div>
           <span className="plan__bonus">★ {t("saas.bonus")}</span>
           <ul>
@@ -102,6 +104,11 @@ export function Pricing({ pricingData }: { pricingData?: PricingData | null }) {
               </Fragment>
             ))}
           </ul>
+          <p className="plan__note plan__note--cap">
+            {t.rich("saas.capNote", {
+              faq: (chunks) => <Link href="/faq#monatsdeckel">{chunks}</Link>,
+            })}
+          </p>
           {tseComingSoon && (
             <p className="plan__note">
               {t.rich("saas.tseSoonNote", {
