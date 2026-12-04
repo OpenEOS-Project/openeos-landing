@@ -273,6 +273,7 @@
       "tag": "Recommended",
       "price": "€ 25",
       "unit": "/ event day",
+      "cap": "at most € 149 per month",
       "bonus": "20% starter bonus on your first event",
       "features": [
         "All features included",
@@ -284,7 +285,8 @@
       ],
       "tse": "Cloud TSE for cash in Germany included",
       "tseSoonNote": "The cloud TSE for cash payments in Germany is coming soon. Until then you can use “Orders only” or “Cashless”. <faq>More in the FAQ</faq>",
-      "cta": "Get started →"
+      "cta": "Get started →",
+      "capNote": "Beer garden or Christmas market? From the sixth event day in a calendar month on, you pay nothing extra: 12 days in December cost € 149 instead of € 300. <faq>How the monthly cap works</faq>"
     }
   },
   "tse": {
@@ -763,7 +765,7 @@
               "There are two ways:",
               [
                 "<b>Self-hosted:</b> free, forever. You run OpenEOS on your own server – with all features of the software, but without the cloud TSE and without the automatic till notification to the tax office; the assistant, SumUp and email work with your own credentials. One organization, unlimited events, community support. <compare>Hosted vs. self-hosted compared</compare>",
-                "<b>SaaS:</b> € 25 per event day. All features, hosting, backups, automatic updates, support and the cloud TSE for cash in Germany are included."
+                "<b>SaaS:</b> € 25 per event day – at most € 149 per month. All features, hosting, backups, automatic updates, support and the cloud TSE for cash in Germany are included."
               ],
               "No setup fee, no minimum term, no hidden costs. You get a 20% starter bonus on your first event. All details are under <pricing>Pricing</pricing>."
             ],
@@ -771,10 +773,23 @@
               "a": {
                 "1": [
                   "<b>Self-hosted:</b> free, forever. You run OpenEOS on your own server – with all features of the software, but without the cloud TSE and without the automatic till notification to the tax office; the assistant, SumUp and email work with your own credentials. One organization, unlimited events, community support. <compare>Hosted vs. self-hosted compared</compare>",
-                  "<b>SaaS:</b> € 25 per event day. All features, hosting, backups, automatic updates and support are included – as is the <integration>cloud TSE</integration> for cash in Germany, once it is available."
+                  "<b>SaaS:</b> € 25 per event day – at most € 149 per month. All features, hosting, backups, automatic updates and support are included – as is the <integration>cloud TSE</integration> for cash in Germany, once it is available."
                 ]
               }
             }
+          },
+          "monatsdeckel": {
+            "q": "What does a long event such as a Christmas market or a beer garden cost?",
+            "a": [
+              "€ 25 per event day – at most € 149 per month. The monthly cap applies per organization and calendar month to all events together. From the sixth event day in a month on, you pay nothing extra.",
+              [
+                "3-day village fair: € 75",
+                "5-day funfair: € 125",
+                "Christmas market with 30 days in December: € 149",
+                "Beer garden from May to September: at most 5 × € 149 = € 745"
+              ],
+              "If an event spans the turn of a month, each month counts on its own. If you already booked another event in the same month, we credit what you paid for it – the checkout dialog shows the split per month. The starter bonus applies to the capped amount."
+            ]
           },
           "event-tag": {
             "q": "What counts as an event day, and when do I pay?",

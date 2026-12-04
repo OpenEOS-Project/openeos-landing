@@ -273,6 +273,7 @@
       "tag": "Empfohlen",
       "price": "25 €",
       "unit": "/ Event-Tag",
+      "cap": "höchstens 149 € im Monat",
       "bonus": "20% Starterbonus auf deine erste Veranstaltung",
       "features": [
         "Alle Features inklusive",
@@ -284,7 +285,8 @@
       ],
       "tse": "Cloud-TSE für Bargeld in Deutschland inklusive",
       "tseSoonNote": "Die Cloud-TSE für Barzahlungen in Deutschland kommt in Kürze. Bis dahin kannst du „Nur Bons“ oder „Bargeldlos“ nutzen. <faq>Mehr in den FAQ</faq>",
-      "cta": "Jetzt starten →"
+      "cta": "Jetzt starten →",
+      "capNote": "Biergarten oder Weihnachtsmarkt? Ab dem sechsten Event-Tag im Kalendermonat zahlst du nichts mehr dazu: 12 Tage im Dezember kosten 149 € statt 300 €. <faq>So rechnet der Monatsdeckel</faq>"
     }
   },
   "tse": {
@@ -762,7 +764,7 @@
               "Es gibt zwei Wege:",
               [
                 "<b>Self-Hosted:</b> kostenlos, für immer. Du betreibst OpenEOS auf deinem eigenen Server – mit allen Funktionen der Software, aber ohne Cloud-TSE und ohne automatische Kassenmeldung ans Finanzamt; Assistent, SumUp und E-Mail laufen mit eigenen Zugangsdaten. Eine Organisation, unbegrenzte Events, Community-Support. <compare>Gehostet und selbst betrieben im Vergleich</compare>",
-                "<b>SaaS:</b> 25 € pro Event-Tag. Alle Features, Hosting, Backups, automatische Updates, Support und die Cloud-TSE für Bargeld in Deutschland sind inklusive."
+                "<b>SaaS:</b> 25 € pro Event-Tag – höchstens 149 € im Monat. Alle Features, Hosting, Backups, automatische Updates, Support und die Cloud-TSE für Bargeld in Deutschland sind inklusive."
               ],
               "Keine Einrichtungsgebühr, keine Mindestlaufzeit, keine versteckten Kosten. Auf deine erste Veranstaltung bekommst du 20 % Starterbonus. Alle Details findest du bei den <pricing>Preisen</pricing>."
             ],
@@ -770,10 +772,23 @@
               "a": {
                 "1": [
                   "<b>Self-Hosted:</b> kostenlos, für immer. Du betreibst OpenEOS auf deinem eigenen Server – mit allen Funktionen der Software, aber ohne Cloud-TSE und ohne automatische Kassenmeldung ans Finanzamt; Assistent, SumUp und E-Mail laufen mit eigenen Zugangsdaten. Eine Organisation, unbegrenzte Events, Community-Support. <compare>Gehostet und selbst betrieben im Vergleich</compare>",
-                  "<b>SaaS:</b> 25 € pro Event-Tag. Alle Features, Hosting, Backups, automatische Updates und Support sind inklusive – ebenso die <integration>Cloud-TSE</integration> für Bargeld in Deutschland, sobald sie verfügbar ist."
+                  "<b>SaaS:</b> 25 € pro Event-Tag – höchstens 149 € im Monat. Alle Features, Hosting, Backups, automatische Updates und Support sind inklusive – ebenso die <integration>Cloud-TSE</integration> für Bargeld in Deutschland, sobald sie verfügbar ist."
                 ]
               }
             }
+          },
+          "monatsdeckel": {
+            "q": "Was kostet eine lange Veranstaltung wie ein Weihnachtsmarkt oder ein Biergarten?",
+            "a": [
+              "25 € pro Event-Tag – höchstens 149 € im Monat. Der Monatsdeckel gilt je Organisation und Kalendermonat für alle Veranstaltungen zusammen. Ab dem sechsten Event-Tag in einem Monat zahlst du also nichts mehr dazu.",
+              [
+                "3 Tage Dorffest: 75 €",
+                "5 Tage Kirmes: 125 €",
+                "Weihnachtsmarkt mit 30 Tagen im Dezember: 149 €",
+                "Biergarten von Mai bis September: höchstens 5 × 149 € = 745 €"
+              ],
+              "Geht eine Veranstaltung über einen Monatswechsel, zählt jeder Monat für sich. Hast du im selben Monat schon eine andere Veranstaltung gebucht, rechnen wir an, was du dort bezahlt hast – im Kaufdialog siehst du die Aufteilung je Monat. Der Starterbonus kommt auf den gedeckelten Betrag."
+            ]
           },
           "event-tag": {
             "q": "Was zählt als Event-Tag, und wann zahle ich?",
