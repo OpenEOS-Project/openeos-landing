@@ -2,6 +2,8 @@ import { useTranslations } from "next-intl";
 import { HeroDemo } from "./HeroDemo";
 import { ContactTrigger } from "@/components/ContactTrigger";
 import { ArrowIcon } from "@/components/ArrowIcon";
+import { Link } from "@/i18n/navigation";
+import { tseLaunchSpotlight } from "@/lib/tse-availability";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
 
@@ -17,12 +19,22 @@ export function Hero({ version }: { version: string | null }) {
     <section className="hero" id="top">
       <div className="hero__inner">
         <div className="hero__copy">
-          <div className="pill">
-            <span className="pill__dot" />
-            {/* Ohne erreichbare API lieber der Satz ohne Nummer als eine
-                veraltete Nummer. */}
-            <span>{version ? t("pillVersion", { version }) : t("pill")}</span>
-          </div>
+          {/* Zum Start der Cloud-TSE führt die Pille auf /tse statt die
+              Version zu nennen (lib/tse-availability). */}
+          {tseLaunchSpotlight ? (
+            <Link href="/tse" className="pill pill--link">
+              <span className="pill__dot" />
+              <span>{t("pillTse")}</span>
+              <ArrowIcon />
+            </Link>
+          ) : (
+            <div className="pill">
+              <span className="pill__dot" />
+              {/* Ohne erreichbare API lieber der Satz ohne Nummer als eine
+                  veraltete Nummer. */}
+              <span>{version ? t("pillVersion", { version }) : t("pill")}</span>
+            </div>
+          )}
 
           <h1 className="hero__title">
             <span>{t("titleL1")}</span>

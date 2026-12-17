@@ -28,10 +28,15 @@ import {
   UserCheck,
   Webhook,
 } from "lucide-react";
-import { kassenmeldungComingSoon, tseComingSoon } from "@/lib/tse-availability";
+import {
+  kassenmeldungComingSoon,
+  tseComingSoon,
+  tsePageAvailable,
+} from "@/lib/tse-availability";
 import { docsUrl } from "@/lib/site";
 import { ComingSoonBadge } from "@/components/ComingSoonBadge";
 import { Link } from "@/i18n/navigation";
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { FeatureStory, type StoryChapter, type StoryShot } from "./FeatureStory";
 
 /*
@@ -212,6 +217,12 @@ export function Features() {
           ["cashbook", BookOpen, t("compliance.chips.cashbook")],
         ]}
       />
+      {tsePageAvailable && (
+        <Link href="/tse" className="btn btn--light story-compliance__more">
+          <span>{t("compliance.more")}</span>
+          <ArrowIcon />
+        </Link>
+      )}
     </div>
   );
 

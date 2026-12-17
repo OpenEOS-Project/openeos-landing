@@ -36,13 +36,14 @@ import { FaqHashOpener } from '@/components/sections/FaqHashOpener';
  *
  * Solange die Cloud-TSE „Bald verfügbar“ ist (lib/tse-availability),
  * ersetzt `soon` die Frage und einzelne Blöcke (Schlüssel = Nummer des
- * Blocks); `badge` setzt das Abzeichen neben die Frage. Im Abschnitt
- * `kassenmeldung` gilt stattdessen `kassenmeldungComingSoon` (folgt der
- * Cloud-TSE, lässt sich aber getrennt schalten).
+ * Blocks; `null` blendet den Block aus); `badge` setzt das Abzeichen neben
+ * die Frage. Im Abschnitt `kassenmeldung` gilt stattdessen
+ * `kassenmeldungComingSoon` (folgt der Cloud-TSE, lässt sich aber getrennt
+ * schalten).
  */
 
 type Block = string | string[];
-type Soon = { q?: string; a?: Record<string, Block>; badge?: boolean };
+type Soon = { q?: string; a?: Record<string, Block | null>; badge?: boolean };
 type Item = { q: string; a: Block[]; soon?: Soon };
 type Section = { title: string; items: Record<string, Item>; note?: string };
 
@@ -53,11 +54,12 @@ function comingSoon(sectionKey: string) {
 
 /** Pfad (für t.rich) und Inhalt jedes Blocks — mit `soon`, wenn es gilt. */
 function answerBlocks(base: string, item: Item, soonActive: boolean) {
-  return item.a.map((block, i) => {
+  return item.a.flatMap((block, i) => {
     const soon = soonActive ? item.soon?.a?.[i] : undefined;
+    if (soon === null) return [];
     return soon === undefined
-      ? { path: `${base}.a.${i}`, block }
-      : { path: `${base}.soon.a.${i}`, block: soon };
+      ? [{ path: `${base}.a.${i}`, block }]
+      : [{ path: `${base}.soon.a.${i}`, block: soon }];
   });
 }
 
@@ -133,6 +135,7 @@ export default async function FaqPage({
       </ContactTrigger>
     ),
     changelog: (chunks: ReactNode) => <Link href="/changelog">{chunks}</Link>,
+    launch: (chunks: ReactNode) => <Link href="/tse">{chunks}</Link>,
     ratgeber: (chunks: ReactNode) => <Link href="/ratgeber/bratwurststeuer-2027">{chunks}</Link>,
     screens: (chunks: ReactNode) => <Link href="/screens">{chunks}</Link>,
     pricing: (chunks: ReactNode) => <Link href="/#pricing">{chunks}</Link>,

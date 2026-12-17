@@ -1,11 +1,11 @@
 /*
  * Cloud-TSE (Bargeld in Deutschland): schon buchbar oder „Bald verfügbar“?
  *
- * Kommt beim Bauen ins Image (NEXT_PUBLIC_*), wie SITE_ENV in site.ts:
- * Produktion (main) und derzeit auch Staging (dev) bauen mit "true" — gesetzt
- * in .github/workflows/build-deploy.yaml. Nur "true" schaltet auf „Bald
- * verfügbar“; fehlt die Angabe (lokal, CI), gilt die Cloud-TSE als
- * verfügbar.
+ * Kommt beim Bauen ins Image (NEXT_PUBLIC_*), wie SITE_ENV in site.ts —
+ * gesetzt in .github/workflows/build-deploy.yaml. Seit dem Start am
+ * 18.12.2026 bauen Produktion und Staging mit "false". Nur "true" schaltet
+ * zurück auf „Bald verfügbar“; fehlt die Angabe (lokal, CI), gilt die
+ * Cloud-TSE als verfügbar.
  *
  * Betroffen sind Preise, die Kachel „Cloud-TSE“ und die FAQ (#tse). Die
  * Rechtstexte bleiben, wie sie sind.
@@ -28,3 +28,16 @@ const kassenmeldungOverride = process.env.NEXT_PUBLIC_KASSENMELDUNG_COMING_SOON;
 export const kassenmeldungComingSoon = kassenmeldungOverride
   ? kassenmeldungOverride === "true"
   : tseComingSoon;
+
+/*
+ * Start-Aktion für Cloud-TSE und Kassenmeldung: Hinweis im Hero, Band auf
+ * der Startseite, Seite /tse und Menüpunkt. Nur, wenn beides verfügbar ist —
+ * wer auf „Bald verfügbar“ zurückschaltet, blendet damit auch die Aktion aus.
+ * Das Band und den Hero-Hinweis nach ein paar Wochen hier abschalten; die
+ * Seite /tse bleibt.
+ */
+/** Hero-Hinweis und Band auf der Startseite (zeitlich begrenzt). */
+export const tseLaunchSpotlight = !tseComingSoon && !kassenmeldungComingSoon;
+
+/** Seite /tse, Menüpunkt, Footer-Link (dauerhaft, solange verfügbar). */
+export const tsePageAvailable = !tseComingSoon;

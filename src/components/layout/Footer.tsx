@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { ContactTrigger } from "@/components/ContactTrigger";
 import { docsUrl } from "@/lib/site";
 import { hasLegalDoc } from "@/lib/legal";
+import { tsePageAvailable } from "@/lib/tse-availability";
 
 export function Footer() {
   const t = useTranslations("footer");
@@ -26,6 +27,7 @@ export function Footer() {
             <Link href="/#features">{t("features")}</Link>
             <Link href="/screens">{t("screens")}</Link>
             <Link href="/#pricing">{t("pricing")}</Link>
+            {tsePageAvailable && <Link href="/tse">{t("tse")}</Link>}
             <ContactTrigger type="demo">{t("demo")}</ContactTrigger>
           </div>
           <div>
