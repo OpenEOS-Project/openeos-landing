@@ -866,7 +866,7 @@
       "colLocation": "Standort",
       "rows": {
         "hosting": [
-          "Betrieb der Software (Server, Datenbank, Dateien)",
+          "Betrieb der Software (Server, Datenbank, Dateien) und unveränderbares Langzeitarchiv des Steuerarchivs (S3 Object Storage)",
           "IONOS SE, Montabaur (Deutschland)",
           "Rechenzentren in Deutschland"
         ],

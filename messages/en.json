@@ -867,7 +867,7 @@
       "colLocation": "Location",
       "rows": {
         "hosting": [
-          "Running the software (servers, database, files)",
+          "Running the software (servers, database, files) and write-protected long-term archive of the tax archive (S3 object storage)",
           "IONOS SE, Montabaur (Germany)",
           "Data centers in Germany"
         ],
