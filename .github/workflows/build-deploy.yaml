@@ -116,11 +116,18 @@ jobs:
           # fine. To override per environment, switch to ${{ vars.* }}.
           # Pull requests against dev build like dev (staging): the legal
           # placeholder check only blocks production builds (main, PRs to main).
-          # NEXT_PUBLIC_TSE_COMING_SOON: the cloud TSE and the automatic
-          # Kassenmeldung are live (launch 2026-12-18), so production and
-          # staging show them as available, including the launch spotlight
-          # (hero pill, home band, /tse). Set 'true' to roll back to
-          # "Bald verfügbar"; that also hides the launch elements again.
+          # NEXT_PUBLIC_TSE_COMING_SOON: the cloud TSE is live (launch
+          # 2026-12-18), so production and staging show it as available,
+          # including the launch spotlight (hero pill, home band, /tse). Set
+          # 'true' to roll back to "Bald verfügbar"; that also hides the
+          # launch elements again.
+          # NEXT_PUBLIC_KASSENMELDUNG_COMING_SOON: automatic notification to
+          # the tax office via ELSTER (§ 146a Abs. 4 AO). Driven by the
+          # repository variable KASSENMELDUNG_COMING_SOON; unset means 'true'
+          # (safe: every Kassenmeldung claim says "folgt in Kürze"). Set the
+          # variable to 'false' once ELSTER production is live, then re-run
+          # this workflow for main (and the last dev run for staging) — the
+          # value is baked in at build time. See README.
           build-args: |
             NEXT_PUBLIC_APP_URL=${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'https://app.staging.openeos.de' || 'https://app.openeos.de' }}
             NEXT_PUBLIC_API_URL=${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'https://api.staging.openeos.de' || 'https://api.openeos.de' }}
@@ -130,6 +137,7 @@ jobs:
             NEXT_PUBLIC_SITE_URL=${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'https://staging.openeos.de' || 'https://openeos.de' }}
             NEXT_PUBLIC_SITE_ENV=${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'staging' || 'production' }}
             NEXT_PUBLIC_TSE_COMING_SOON=false
+            NEXT_PUBLIC_KASSENMELDUNG_COMING_SOON=${{ vars.KASSENMELDUNG_COMING_SOON || 'true' }}
 
   deploy:
     name: Deploy to production

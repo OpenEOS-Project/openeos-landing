@@ -24,7 +24,7 @@ import { ArrowIcon } from "@/components/ArrowIcon";
 import { ContactTrigger } from "@/components/ContactTrigger";
 import { Link } from "@/i18n/navigation";
 import { docsUrl, pageMetadata } from "@/lib/site";
-import { tsePageAvailable } from "@/lib/tse-availability";
+import { kassenmeldungComingSoon, kmKey, tsePageAvailable } from "@/lib/tse-availability";
 
 /*
  * Cloud-TSE und Kassenmeldung auf einer Seite: warum (Pflicht, Bußgeld,
@@ -34,7 +34,10 @@ import { tsePageAvailable } from "@/lib/tse-availability";
  * Rechtliche Aussagen nur wie in der FAQ (#tse, #kassenmeldung) und im
  * Anwendungserlass zu § 146a AO; keine Preise außer dem öffentlichen Preis
  * pro Event-Tag, kein TSE-Anbieter. Solange die Cloud-TSE „Bald verfügbar“
- * ist (lib/tse-availability), gibt es die Seite nicht.
+ * ist (lib/tse-availability), gibt es die Seite nicht. Solange nur die
+ * Kassenmeldung „Bald verfügbar“ ist, gelten die Texte unter
+ * `tsePage.kmSoon` (über `k()`), und die ELSTER-Bestätigung am Beispiel-Beleg
+ * fällt weg.
  */
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
@@ -76,8 +79,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: "/tse",
-    title: t("metaTitle"),
-    description: t("metaDescription"),
+    title: t(kmKey("metaTitle", t.has)),
+    description: t(kmKey("metaDescription", t.has)),
   });
 }
 
@@ -86,8 +89,10 @@ export default async function TsePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("tsePage");
+  /** Schlüssel mit Rücksicht auf die Kassenmeldung (`kmSoon.<key>`). */
+  const k = (key: string) => kmKey(key, t.has);
 
-  const summary = t.raw("summary") as { value: string; label: string }[];
+  const summary = t.raw(k("summary")) as { value: string; label: string }[];
   const receiptItems = t.raw("receipt.items") as { qty: string; name: string; price: string }[];
   const docsLink = (path: string) => {
     const DocsLink = (chunks: ReactNode) => <a href={docsUrl(locale, path)}>{chunks}</a>;
@@ -110,7 +115,7 @@ export default async function TsePage({ params }: Props) {
               <span className="u-stroke">{t("titleL2")}</span>
               <span className="u-accent">{t("titleL3")}</span>
             </h1>
-            <p className="hero__sub">{t("sub")}</p>
+            <p className="hero__sub">{t(k("sub"))}</p>
             <div className="hero__cta">
               <a href={`${APP_URL}/register`} className="btn btn--primary btn--lg">
                 <span>{t("ctaStart")}</span>
@@ -173,15 +178,17 @@ export default async function TsePage({ params }: Props) {
                 <dd className="tse-receipt__sig">MEUCIQDx4f…9a2Kw=</dd>
               </dl>
             </div>
-            <div className="tse-elster" aria-hidden="true">
-              <span className="tse-elster__icon">
-                <Check />
-              </span>
-              <span>
-                <b>{t("receipt.elster")}</b>
-                <small>{t("receipt.elsterSub")}</small>
-              </span>
-            </div>
+            {!kassenmeldungComingSoon && (
+              <div className="tse-elster" aria-hidden="true">
+                <span className="tse-elster__icon">
+                  <Check />
+                </span>
+                <span>
+                  <b>{t("receipt.elster")}</b>
+                  <small>{t("receipt.elsterSub")}</small>
+                </span>
+              </div>
+            )}
           </figure>
         </section>
 
@@ -213,7 +220,7 @@ export default async function TsePage({ params }: Props) {
               <span>{t("steps.titleL1")}</span>
               <span className="u-accent">{t("steps.titleL2")}</span>
             </h2>
-            <p className="section-sub">{t("steps.sub")}</p>
+            <p className="section-sub">{t(k("steps.sub"))}</p>
           </header>
           <ol className="tse-steps">
             {STEPS.map(([key, Icon], i) => (
@@ -221,7 +228,7 @@ export default async function TsePage({ params }: Props) {
                 <span className="tse-step__n">{String(i + 1).padStart(2, "0")}</span>
                 <Icon aria-hidden="true" className="tse-step__icon" />
                 <h3 className="tse-step__title">{t(`steps.items.${key}.title`)}</h3>
-                <p>{t(`steps.items.${key}.copy`)}</p>
+                <p>{t(k(`steps.items.${key}.copy`))}</p>
               </li>
             ))}
           </ol>
@@ -257,7 +264,7 @@ export default async function TsePage({ params }: Props) {
                     </td>
                     <td data-label={t("compare.with")} className="tse-compare__with">
                       <Check aria-hidden="true" />
-                      <span>{t(`compare.rows.${row}.with`)}</span>
+                      <span>{t(k(`compare.rows.${row}.with`))}</span>
                     </td>
                   </tr>
                 ))}
@@ -283,7 +290,7 @@ export default async function TsePage({ params }: Props) {
                   <span className="tse-mode__tag">{t(`modes.items.${key}.tag`)}</span>
                 </header>
                 <h3>{t(`modes.items.${key}.title`)}</h3>
-                <p>{t(`modes.items.${key}.copy`)}</p>
+                <p>{t(k(`modes.items.${key}.copy`))}</p>
               </li>
             ))}
           </ul>

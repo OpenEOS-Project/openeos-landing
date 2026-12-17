@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import {
   kassenmeldungComingSoon,
+  kmKey,
   tseComingSoon,
   tsePageAvailable,
 } from "@/lib/tse-availability";
@@ -168,13 +169,15 @@ export function Features() {
     frame,
   });
 
-  const anySoon = tseComingSoon || kassenmeldungComingSoon;
+  // Cloud-TSE noch nicht da: „beides in Kürze“; nur die Kassenmeldung
+  // fehlt: `kmSoon.intro` (TSE jetzt, Meldung folgt).
+  const intro = tseComingSoon ? "compliance.introSoon" : kmKey("compliance.intro", t.has);
 
   const compliance: ReactNode = (
     <div className="story-compliance">
       <h4 className="story-compliance__title">{t("compliance.title")}</h4>
       <p className="story-compliance__intro">
-        {t(anySoon ? "compliance.introSoon" : "compliance.intro")}
+        {t(intro)}
       </p>
       <ul className="story-compliance__list">
         <li>

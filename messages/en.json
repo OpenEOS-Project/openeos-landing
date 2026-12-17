@@ -137,7 +137,10 @@
     "receiptPaid": "✓ PAID · SumUp",
     "receiptPending": "— SumUp · Contactless —",
     "receiptThanks": "openeos.de · thank you! 🍻",
-    "pillTse": "New: cloud TSE & tax office notification"
+    "pillTse": "New: cloud TSE & tax office notification",
+    "kmSoon": {
+      "pillTse": "New: cloud TSE – notification to follow"
+    }
   },
   "marquee": [
     "Schützenfest Oberried",
@@ -249,6 +252,11 @@
         "title": "Open Source",
         "copy": "AGPLv3 and self-hostable – full control over your data. <compare>Hosted or self-hosted?</compare>"
       }
+    },
+    "kmSoon": {
+      "compliance": {
+        "intro": "If you take cash in Germany, you need a TSE and have to notify the tax office of your registers. OpenEOS already comes with the cloud TSE; automatic notification is coming soon."
+      }
     }
   },
   "pricing": {
@@ -307,7 +315,16 @@
     ],
     "cta": "How it works",
     "ctaStart": "Start for free",
-    "label": "New: cloud TSE and tax office notification"
+    "label": "New: cloud TSE and tax office notification",
+    "kmSoon": {
+      "copy": "From now on you can take cash with OpenEOS in Germany too. The certified cloud TSE is included in the price. Automatic tax office notification via ELSTER is coming soon – until then OpenEOS gives you all details for Mein ELSTER.",
+      "points": [
+        "Certified TSE included – no hardware, no separate contract",
+        "Tax office notification via ELSTER coming soon – until then all details for Mein ELSTER",
+        "DSFinV-K and TSE export for cash audits in one click"
+      ],
+      "label": "New: cloud TSE"
+    }
   },
   "tsePage": {
     "metaTitle": "Cloud TSE & tax office notification for club events — OpenEOS",
@@ -481,7 +498,53 @@
       "docs": "Cloud TSE in the documentation",
       "all": "All FAQ"
     },
-    "disclaimer": "General information, not tax or legal advice. As of 18 December 2026. Legal basis: § 146a and § 379 AO, the Cash Register Security Ordinance (KassenSichV) and the administrative guidance on § 146a AO. In individual cases your tax office decides – if in doubt, ask your tax advisor."
+    "disclaimer": "General information, not tax or legal advice. As of 18 December 2026. Legal basis: § 146a and § 379 AO, the Cash Register Security Ordinance (KassenSichV) and the administrative guidance on § 146a AO. In individual cases your tax office decides – if in doubt, ask your tax advisor.",
+    "kmSoon": {
+      "metaTitle": "Cloud TSE for club events — OpenEOS",
+      "metaDescription": "Take cash at your club event with a certified cloud TSE under the German KassenSichV – no hardware, included in the price. Automatic tax office notification via ELSTER is coming soon.",
+      "sub": "OpenEOS comes with a certified cloud TSE – no hardware, no separate contract, included in the price. Automatic tax office notification via ELSTER is coming soon; until then OpenEOS gives you all details for Mein ELSTER.",
+      "summary": [
+        {
+          "value": "0",
+          "label": "extra devices for the TSE"
+        },
+        {
+          "value": "included",
+          "label": "cloud TSE in the price"
+        },
+        {
+          "value": "1 click",
+          "label": "DSFinV-K and TSE export"
+        }
+      ],
+      "steps": {
+        "items": {
+          "activate": {
+            "copy": "When you activate the event, you add the cloud TSE and enter your club's name, address and tax number once. OpenEOS sets up the TSE. Notifying the tax office via ELSTER is coming soon – until then OpenEOS shows you all details for Mein ELSTER."
+          },
+          "sell": {
+            "copy": "Every sale is secured by the TSE, receipts are printed, sent via QR code or by email. After the event, DSFinV-K and TSE exports are ready."
+          }
+        }
+      },
+      "compare": {
+        "rows": {
+          "report": {
+            "with": "Automatic via ELSTER coming soon – until then all details for Mein ELSTER ready in OpenEOS"
+          },
+          "cost": {
+            "with": "€25 per event day – cloud TSE included"
+          }
+        }
+      },
+      "modes": {
+        "items": {
+          "full": {
+            "copy": "Cash, card and online payment – with a certified cloud TSE. Automatic tax office notification is coming soon."
+          }
+        }
+      }
+    }
   },
   "openSource": {
     "eyebrow": "Open Source",
@@ -554,7 +617,10 @@
     "faq": "FAQ",
     "dataAct": "Data Act",
     "serviceDescription": "Service description",
-    "tse": "Cloud TSE & notification"
+    "tse": "Cloud TSE & notification",
+    "kmSoon": {
+      "tse": "Cloud TSE"
+    }
   },
   "legal": {
     "docs": {
@@ -765,6 +831,11 @@
               "a": {
                 "1": "The law sets no separate fine for the <kassenmeldung>tax office notification</kassenmeldung> itself, but the tax office can enforce it with coercive measures. Without a TSE you use <notse>“Orders only” or “Cashless”</notse>."
               }
+            },
+            "kmSoon": {
+              "a": {
+                "1": "The law sets no separate fine for the <kassenmeldung>tax office notification</kassenmeldung> itself, but the tax office can enforce it with coercive measures. With the <integration>cloud TSE</integration>, OpenEOS already handles the TSE; automatic notification is coming soon – <launch>here's how</launch>."
+              }
             }
           },
           "bargeldlos": {
@@ -850,6 +921,11 @@
                 "1": "Until then you can use <notse>“Orders only” or “Cashless”</notse>. As soon as the cloud TSE is available, we’ll announce it under <changelog>What’s new</changelog>.",
                 "3": null
               }
+            },
+            "kmSoon": {
+              "a": {
+                "3": "The page <launch>Cloud TSE</launch> shows how it works in three steps."
+              }
             }
           },
           "bratwurststeuer": {
@@ -892,7 +968,7 @@
             "soon": {
               "badge": true,
               "a": {
-                "0": "Soon. Automatic notification comes with the cloud TSE: OpenEOS will then submit the notification via the official ELSTER interface (ERiC) – on behalf of your club. You give the mandate with a checkbox when you buy an event with the cloud TSE; you can revoke it at any time.",
+                "0": "Soon. Automatic notification is coming shortly: OpenEOS will then submit the notification via the official ELSTER interface (ERiC) – on behalf of your club. You will give the mandate with a checkbox when you buy an event with the cloud TSE; you can revoke it at any time.",
                 "2": "There is no extra charge, and you don’t need an add-on. Your club remains responsible for the details. Until then, OpenEOS shows all values under “Details for the tax office notification (ELSTER)” for you to enter yourself in Mein ELSTER – in the form “Mitteilung über elektronische Aufzeichnungssysteme (§ 146a Absatz 4 AO)”."
               }
             }

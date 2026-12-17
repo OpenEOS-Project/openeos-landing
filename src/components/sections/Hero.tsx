@@ -3,7 +3,7 @@ import { HeroDemo } from "./HeroDemo";
 import { ContactTrigger } from "@/components/ContactTrigger";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Link } from "@/i18n/navigation";
-import { tseLaunchSpotlight } from "@/lib/tse-availability";
+import { kmKey, tseLaunchSpotlight } from "@/lib/tse-availability";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
 
@@ -20,11 +20,12 @@ export function Hero({ version }: { version: string | null }) {
       <div className="hero__inner">
         <div className="hero__copy">
           {/* Zum Start der Cloud-TSE führt die Pille auf /tse statt die
-              Version zu nennen (lib/tse-availability). */}
+              Version zu nennen (lib/tse-availability); die Kassenmeldung
+              nennt sie erst, wenn sie live ist (kmSoon). */}
           {tseLaunchSpotlight ? (
             <Link href="/tse" className="pill pill--link">
               <span className="pill__dot" />
-              <span>{t("pillTse")}</span>
+              <span>{t(kmKey("pillTse", t.has))}</span>
               <ArrowIcon />
             </Link>
           ) : (

@@ -3,22 +3,25 @@ import { FileSpreadsheet, Landmark, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { NewBadge } from "@/components/NewBadge";
+import { kmKey } from "@/lib/tse-availability";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
 
 const ICONS = [ShieldCheck, Landmark, FileSpreadsheet];
 
 /**
- * Band zum Start von Cloud-TSE und Kassenmeldung, direkt unter dem Hero.
- * Dunkel wie die Kassenpflicht-Karte in den Features; führt auf /tse.
- * Sichtbar nur, solange `tseLaunchSpotlight` gilt (lib/tse-availability).
+ * Band zum Start der Cloud-TSE, direkt unter dem Hero. Dunkel wie die
+ * Kassenpflicht-Karte in den Features; führt auf /tse. Sichtbar nur, solange
+ * `tseLaunchSpotlight` gilt (lib/tse-availability). Solange die
+ * Kassenmeldung „Bald verfügbar“ ist, gelten die Texte unter `kmSoon`.
  */
 export function TseSpotlight() {
   const t = useTranslations("tseSpotlight");
-  const points = t.raw("points") as string[];
+  const k = (key: string) => kmKey(key, t.has);
+  const points = t.raw(k("points")) as string[];
 
   return (
-    <section className="tse-spot" aria-label={t("label")}>
+    <section className="tse-spot" aria-label={t(k("label"))}>
       <div className="tse-spot__inner">
         <div className="tse-spot__copy">
           <NewBadge />
@@ -26,7 +29,7 @@ export function TseSpotlight() {
             <span>{t("titleL1")}</span>
             <span className="u-accent-light">{t("titleL2")}</span>
           </h2>
-          <p className="tse-spot__text">{t("copy")}</p>
+          <p className="tse-spot__text">{t(k("copy"))}</p>
           <div className="tse-spot__cta">
             <Link href="/tse" className="btn btn--light btn--lg">
               <span>{t("cta")}</span>

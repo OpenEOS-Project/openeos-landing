@@ -137,7 +137,10 @@
     "receiptPaid": "✓ BEZAHLT · SumUp",
     "receiptPending": "— SumUp · Kontaktlos —",
     "receiptThanks": "openeos.de · danke! 🍻",
-    "pillTse": "Neu: Cloud-TSE & Kassenmeldung ans Finanzamt"
+    "pillTse": "Neu: Cloud-TSE & Kassenmeldung ans Finanzamt",
+    "kmSoon": {
+      "pillTse": "Neu: Cloud-TSE – Kassenmeldung folgt"
+    }
   },
   "marquee": [
     "Schützenfest Oberried",
@@ -249,6 +252,11 @@
         "title": "Open Source",
         "copy": "AGPLv3 und selbst hostbar – volle Kontrolle über deine Daten. <compare>Gehostet oder selbst betreiben?</compare>"
       }
+    },
+    "kmSoon": {
+      "compliance": {
+        "intro": "Wer Bargeld annimmt, braucht in Deutschland eine TSE und muss seine Kassen beim Finanzamt melden. Die Cloud-TSE bringt OpenEOS schon mit, die automatische Kassenmeldung folgt in Kürze."
+      }
     }
   },
   "pricing": {
@@ -307,7 +315,16 @@
     ],
     "cta": "So funktioniert's",
     "ctaStart": "Kostenlos starten",
-    "label": "Neu: Cloud-TSE und Kassenmeldung"
+    "label": "Neu: Cloud-TSE und Kassenmeldung",
+    "kmSoon": {
+      "copy": "Ab sofort nimmst du mit OpenEOS auch in Deutschland Bargeld an. Die zertifizierte Cloud-TSE ist im Preis inklusive. Die automatische Kassenmeldung ans Finanzamt über ELSTER folgt in Kürze – bis dahin bekommst du in OpenEOS alle Angaben für Mein ELSTER.",
+      "points": [
+        "Zertifizierte TSE inklusive – keine Hardware, kein eigener Vertrag",
+        "Kassenmeldung über ELSTER folgt in Kürze – bis dahin alle Angaben für Mein ELSTER",
+        "DSFinV-K- und TSE-Export für die Kassen-Nachschau per Klick"
+      ],
+      "label": "Neu: Cloud-TSE"
+    }
   },
   "tsePage": {
     "metaTitle": "Cloud-TSE & Kassenmeldung fürs Vereinsfest — OpenEOS",
@@ -481,7 +498,53 @@
       "docs": "Cloud-TSE in der Dokumentation",
       "all": "Alle FAQ"
     },
-    "disclaimer": "Allgemeine Information, keine Steuer- oder Rechtsberatung. Stand: 18. Dezember 2026. Grundlagen sind § 146a und § 379 AO, die Kassensicherungsverordnung (KassenSichV) und der Anwendungserlass zu § 146a AO. Im Einzelfall entscheidet dein Finanzamt – frag im Zweifel deine Steuerberatung."
+    "disclaimer": "Allgemeine Information, keine Steuer- oder Rechtsberatung. Stand: 18. Dezember 2026. Grundlagen sind § 146a und § 379 AO, die Kassensicherungsverordnung (KassenSichV) und der Anwendungserlass zu § 146a AO. Im Einzelfall entscheidet dein Finanzamt – frag im Zweifel deine Steuerberatung.",
+    "kmSoon": {
+      "metaTitle": "Cloud-TSE fürs Vereinsfest — OpenEOS",
+      "metaDescription": "Bargeld am Vereinsfest mit zertifizierter Cloud-TSE nach KassenSichV – ohne Hardware, im Preis inklusive. Die automatische Kassenmeldung ans Finanzamt über ELSTER folgt in Kürze.",
+      "sub": "OpenEOS bringt die zertifizierte Cloud-TSE gleich mit – keine Hardware, kein eigener Vertrag, im Preis inklusive. Die automatische Kassenmeldung ans Finanzamt über ELSTER folgt in Kürze; bis dahin bekommst du in OpenEOS alle Angaben für Mein ELSTER.",
+      "summary": [
+        {
+          "value": "0",
+          "label": "Zusatzgeräte für die TSE"
+        },
+        {
+          "value": "inklusive",
+          "label": "Cloud-TSE im Preis"
+        },
+        {
+          "value": "1 Klick",
+          "label": "DSFinV-K- und TSE-Export"
+        }
+      ],
+      "steps": {
+        "items": {
+          "activate": {
+            "copy": "Beim Freischalten wählst du die Cloud-TSE dazu und trägst einmalig Namen, Anschrift und Steuernummer deines Vereins ein. OpenEOS richtet die TSE ein. Die Kassenmeldung über ELSTER übernimmt OpenEOS in Kürze – bis dahin findest du in OpenEOS alle Angaben für Mein ELSTER."
+          },
+          "sell": {
+            "copy": "Jeder Verkauf wird von der TSE abgesichert, den Beleg gibt es gedruckt, per QR-Code oder per E-Mail. Nach dem Fest liegen DSFinV-K- und TSE-Export bereit."
+          }
+        }
+      },
+      "compare": {
+        "rows": {
+          "report": {
+            "with": "Automatisch über ELSTER folgt in Kürze – bis dahin alle Angaben für Mein ELSTER fertig in OpenEOS"
+          },
+          "cost": {
+            "with": "25 € pro Event-Tag – Cloud-TSE inklusive"
+          }
+        }
+      },
+      "modes": {
+        "items": {
+          "full": {
+            "copy": "Bargeld, Karte und Online-Zahlung – mit zertifizierter Cloud-TSE. Die automatische Kassenmeldung ans Finanzamt folgt in Kürze."
+          }
+        }
+      }
+    }
   },
   "openSource": {
     "eyebrow": "Open Source",
@@ -554,7 +617,10 @@
     "faq": "Häufige Fragen",
     "dataAct": "Data Act",
     "serviceDescription": "Leistungsbeschreibung",
-    "tse": "Cloud-TSE & Kassenmeldung"
+    "tse": "Cloud-TSE & Kassenmeldung",
+    "kmSoon": {
+      "tse": "Cloud-TSE"
+    }
   },
   "legal": {
     "docs": {
@@ -764,6 +830,11 @@
               "a": {
                 "1": "Für die <kassenmeldung>Kassenmeldung</kassenmeldung> selbst sieht das Gesetz kein eigenes Bußgeld vor; das Finanzamt kann sie aber mit Zwangsmitteln durchsetzen. Ohne TSE nutzt du <notse>„Nur Bons“ oder „Bargeldlos“</notse>."
               }
+            },
+            "kmSoon": {
+              "a": {
+                "1": "Für die <kassenmeldung>Kassenmeldung</kassenmeldung> selbst sieht das Gesetz kein eigenes Bußgeld vor; das Finanzamt kann sie aber mit Zwangsmitteln durchsetzen. Die TSE übernimmt OpenEOS mit der <integration>Cloud-TSE</integration> schon heute, die automatische Kassenmeldung folgt in Kürze – <launch>so funktioniert's</launch>."
+              }
             }
           },
           "bargeldlos": {
@@ -849,6 +920,11 @@
                 "1": "Bis dahin kannst du <notse>„Nur Bons“ oder „Bargeldlos“</notse> nutzen. Sobald die Cloud-TSE verfügbar ist, kündigen wir das in den <changelog>Neuerungen</changelog> an.",
                 "3": null
               }
+            },
+            "kmSoon": {
+              "a": {
+                "3": "Wie das in drei Schritten abläuft, zeigt die Seite <launch>Cloud-TSE</launch>."
+              }
             }
           },
           "bratwurststeuer": {
@@ -891,7 +967,7 @@
             "soon": {
               "badge": true,
               "a": {
-                "0": "Bald. Mit der Cloud-TSE kommt auch die automatische Kassenmeldung: OpenEOS übermittelt die Mitteilung dann über die offizielle ELSTER-Schnittstelle (ERiC) – im Auftrag deines Vereins. Den Auftrag erteilst du mit einem Häkchen, wenn du eine Veranstaltung mit Cloud-TSE kaufst; widerrufen kannst du ihn jederzeit.",
+                "0": "Bald. Die automatische Kassenmeldung folgt in Kürze: OpenEOS übermittelt die Mitteilung dann über die offizielle ELSTER-Schnittstelle (ERiC) – im Auftrag deines Vereins. Den Auftrag erteilst du dann mit einem Häkchen, wenn du eine Veranstaltung mit Cloud-TSE kaufst; widerrufen kannst du ihn jederzeit.",
                 "2": "Das kostet nichts extra, und du brauchst kein Zusatzprodukt. Die Verantwortung für die Angaben bleibt beim Verein. Bis es so weit ist, findest du in OpenEOS unter „Angaben für die Finanzamt-Meldung (ELSTER)“ alle Werte, die du selbst in Mein ELSTER einträgst – im Formular „Mitteilung über elektronische Aufzeichnungssysteme (§ 146a Absatz 4 AO)“."
               }
             }

@@ -40,11 +40,16 @@ import { FaqHashOpener } from '@/components/sections/FaqHashOpener';
  * die Frage. Im Abschnitt `kassenmeldung` gilt stattdessen
  * `kassenmeldungComingSoon` (folgt der Cloud-TSE, lässt sich aber getrennt
  * schalten).
+ *
+ * `kmSoon` (gleich aufgebaut) gilt in jedem Abschnitt, solange nur die
+ * Kassenmeldung „Bald verfügbar“ ist — für Fragen, die die automatische
+ * Kassenmeldung versprechen. Gilt zugleich `soon`, hat `soon` Vorrang.
  */
 
 type Block = string | string[];
 type Soon = { q?: string; a?: Record<string, Block | null>; badge?: boolean };
-type Item = { q: string; a: Block[]; soon?: Soon };
+type Item = { q: string; a: Block[]; soon?: Soon; kmSoon?: Soon };
+type Variant = 'soon' | 'kmSoon' | null;
 type Section = { title: string; items: Record<string, Item>; note?: string };
 
 /** Gilt in diesem Abschnitt gerade „Bald verfügbar“? */
@@ -52,19 +57,26 @@ function comingSoon(sectionKey: string) {
   return sectionKey === 'kassenmeldung' ? kassenmeldungComingSoon : tseComingSoon;
 }
 
-/** Pfad (für t.rich) und Inhalt jedes Blocks — mit `soon`, wenn es gilt. */
-function answerBlocks(base: string, item: Item, soonActive: boolean) {
+/** Welche Ersatztexte gelten für diese Frage gerade: `soon`, `kmSoon` oder keine? */
+function variant(sectionKey: string, item: Item): Variant {
+  if (comingSoon(sectionKey) && item.soon) return 'soon';
+  if (kassenmeldungComingSoon && item.kmSoon) return 'kmSoon';
+  return null;
+}
+
+/** Pfad (für t.rich) und Inhalt jedes Blocks — mit `soon`/`kmSoon`, wenn es gilt. */
+function answerBlocks(base: string, item: Item, v: Variant) {
   return item.a.flatMap((block, i) => {
-    const soon = soonActive ? item.soon?.a?.[i] : undefined;
-    if (soon === null) return [];
-    return soon === undefined
+    const alt = v ? item[v]?.a?.[i] : undefined;
+    if (alt === null) return [];
+    return alt === undefined
       ? [{ path: `${base}.a.${i}`, block }]
-      : [{ path: `${base}.soon.a.${i}`, block: soon }];
+      : [{ path: `${base}.${v}.a.${i}`, block: alt }];
   });
 }
 
-function question(item: Item, soonActive: boolean) {
-  return (soonActive && item.soon?.q) || item.q;
+function question(item: Item, v: Variant) {
+  return (v && item[v]?.q) || item.q;
 }
 
 const ICONS: Record<string, LucideIcon> = {
@@ -163,11 +175,11 @@ export default async function FaqPage({
     mainEntity: Object.entries(sections).flatMap(([key, section]) =>
       Object.entries(section.items).map(([id, item]) => ({
         '@type': 'Question',
-        name: plain(question(item, comingSoon(key))),
+        name: plain(question(item, variant(key, item))),
         acceptedAnswer: {
           '@type': 'Answer',
           text: plainAnswer(
-            answerBlocks(itemBase(key, id), item, comingSoon(key)).map(({ block }) => block),
+            answerBlocks(itemBase(key, id), item, variant(key, item)).map(({ block }) => block),
           ),
         },
       })),
@@ -228,35 +240,38 @@ export default async function FaqPage({
                         <span>{t.rich('tseSoon', tags)}</span>
                       </p>
                     )}
-                    {Object.entries(section.items).map(([id, item]) => (
-                      <details key={id} id={id} className="faq__item">
-                        <summary className="faq__q">
-                          <span>
-                            {question(item, comingSoon(key))}
-                            {comingSoon(key) && item.soon?.badge && (
-                              <>
-                                {' '}
-                                <ComingSoonBadge />
-                              </>
-                            )}
-                          </span>
-                          <ChevronDown aria-hidden="true" className="faq__chevron" />
-                        </summary>
-                        <div className="faq__a">
-                          {answerBlocks(itemBase(key, id), item, comingSoon(key)).map(({ path, block }, i) => {
-                            return Array.isArray(block) ? (
-                              <ul key={i}>
-                                {block.map((_, j) => (
-                                  <li key={j}>{t.rich(`${path}.${j}`, tags)}</li>
-                                ))}
-                              </ul>
-                            ) : (
-                              <p key={i}>{t.rich(path, tags)}</p>
-                            );
-                          })}
-                        </div>
-                      </details>
-                    ))}
+                    {Object.entries(section.items).map(([id, item]) => {
+                      const v = variant(key, item);
+                      return (
+                        <details key={id} id={id} className="faq__item">
+                          <summary className="faq__q">
+                            <span>
+                              {question(item, v)}
+                              {v && item[v]?.badge && (
+                                <>
+                                  {' '}
+                                  <ComingSoonBadge />
+                                </>
+                              )}
+                            </span>
+                            <ChevronDown aria-hidden="true" className="faq__chevron" />
+                          </summary>
+                          <div className="faq__a">
+                            {answerBlocks(itemBase(key, id), item, v).map(({ path, block }, i) => {
+                              return Array.isArray(block) ? (
+                                <ul key={i}>
+                                  {block.map((_, j) => (
+                                    <li key={j}>{t.rich(`${path}.${j}`, tags)}</li>
+                                  ))}
+                                </ul>
+                              ) : (
+                                <p key={i}>{t.rich(path, tags)}</p>
+                              );
+                            })}
+                          </div>
+                        </details>
+                      );
+                    })}
 
                     {section.note && (
                       <p className="faq__note">
