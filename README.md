@@ -37,11 +37,16 @@ pnpm install
 pnpm dev
 ```
 
-### Cloud-TSE „Bald verfügbar“
+### Cloud-TSE und Kassenmeldung: „Bald verfügbar“ oder live
 
-`NEXT_PUBLIC_TSE_COMING_SOON=true` (beim Bauen) zeigt die Cloud-TSE für Bargeld in Deutschland auf Preisen, Features und in der FAQ (`/faq#tse`) als „Bald verfügbar“; jeder andere Wert oder keiner zeigt sie als verfügbar. Die CI baut derzeit Produktion (`main`) und Staging (`dev`) mit `true`, damit sich die Texte auf Staging prüfen lassen (`.github/workflows/build-deploy.yaml`); ist die Cloud-TSE live, beide auf `false` stellen. Ausgewertet wird der Schalter nur in `src/lib/tse-availability.ts`.
+Zwei Schalter beim Bauen (`NEXT_PUBLIC_*`, Build-Args im `Dockerfile`), ausgewertet nur in `src/lib/tse-availability.ts` (Logik und Tests in `src/lib/tse-flags.mjs`):
 
-Die **automatische Kassenmeldung ans Finanzamt** (Mitteilung nach § 146a Abs. 4 AO über ELSTER; Zeile in der Kachel „Cloud-TSE“ und FAQ `/faq#kassenmeldung`) folgt demselben Schalter: Wird `NEXT_PUBLIC_TSE_COMING_SOON` `false`, gilt auch sie als verfügbar. Geht sie später live als die Cloud-TSE, lässt sie sich mit `NEXT_PUBLIC_KASSENMELDUNG_COMING_SOON=true|false` getrennt schalten (Build-Arg im `Dockerfile`, Auswertung ebenfalls in `src/lib/tse-availability.ts`). Der Ratgeber-Artikel `content/ratgeber/de/bratwurststeuer-2027.md` ist statischer Text und sagt „in Kürze“ – beim Umschalten dort von Hand anpassen.
+- **`NEXT_PUBLIC_TSE_COMING_SOON`** – Cloud-TSE für Bargeld in Deutschland. `true` zeigt sie auf Preisen, Features und in der FAQ (`/faq#tse`) als „Bald verfügbar“ und blendet die Start-Aktion (Hinweis im Hero, Band auf der Startseite, Seite `/tse`, Menüpunkt) aus; jeder andere Wert oder keiner zeigt sie als verfügbar. Seit dem Start am 18.12.2026 baut die CI Produktion und Staging mit `false` (`.github/workflows/build-deploy.yaml`).
+- **`NEXT_PUBLIC_KASSENMELDUNG_COMING_SOON`** – automatische Kassenmeldung ans Finanzamt (Mitteilung nach § 146a Abs. 4 AO über ELSTER). Bei `true` bleibt die Cloud-TSE-Aktion sichtbar, aber jeder Satz über die Kassenmeldung sagt „folgt in Kürze“ (Hero-Hinweis, Band, `/tse`, Kachel „Cloud-TSE“, Footer, FAQ `/faq#kassenmeldung`); die Texte dafür stehen in `messages/*.json` unter `kmSoon`. Bei `false` gilt sie als live. Fehlt der Wert (lokal), folgt er `NEXT_PUBLIC_TSE_COMING_SOON`.
+
+Die CI setzt `NEXT_PUBLIC_KASSENMELDUNG_COMING_SOON` aus der **Repository-Variable `KASSENMELDUNG_COMING_SOON`** (GitHub → Settings → Secrets and variables → Actions → Variables), für Produktion und Staging gleich. Ist sie nicht gesetzt, gilt `true` (sicher: keine Zusage, die noch nicht stimmt). Ist die ELSTER-Meldung in Produktion live, die Variable auf `false` setzen. **Danach den Deploy-Workflow für `main` neu starten** (Actions → „Build and Push“ → „Run workflow“ auf `main`, oder den letzten Lauf auf `main` mit „Re-run all jobs“; der Deploy-Schutz während eines Festes gilt auch hier). Staging rollt nur bei einem Push aus: dort den letzten Lauf auf `dev` mit „Re-run all jobs“ neu starten. Die Werte werden beim Bauen eingebacken – eine Änderung der Variable allein ändert die Seite nicht.
+
+Der Ratgeber-Artikel `content/ratgeber/de/bratwurststeuer-2027.md` ist statischer Text und so formuliert, dass er in beiden Zuständen stimmt („sobald sie freigeschaltet ist“, Verweis auf `/tse`).
 
 ## Rechtstexte
 

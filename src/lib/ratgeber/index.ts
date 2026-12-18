@@ -1,5 +1,5 @@
-export { getArticle, listArticles, type Article } from "./core.mjs";
-export { renderArticle, type ArticleTocEntry } from "./render.mjs";
+export { articleSeoTitle, getArticle, listArticles, type Article } from "./core.mjs";
+export { extractFaq, renderArticle, type ArticleFaqItem, type ArticleTocEntry } from "./render.mjs";
 
 /*
  * Die Artikel gibt es nur auf Deutsch. /en/ratgeber/<slug> zeigt denselben

@@ -4,6 +4,7 @@ import { docsUrl } from "@/lib/site";
 import { tseComingSoon } from "@/lib/tse-availability";
 import { Link } from "@/i18n/navigation";
 import { ComingSoonBadge } from "@/components/ComingSoonBadge";
+import { NewBadge } from "@/components/NewBadge";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
 
@@ -98,7 +99,16 @@ export function Pricing({ pricingData }: { pricingData?: PricingData | null }) {
                 {i === 0 && (
                   <li className="plan__tse">
                     {t("saas.tse")}
-                    {tseComingSoon && <ComingSoonBadge />}
+                    {tseComingSoon ? (
+                      <ComingSoonBadge />
+                    ) : (
+                      <>
+                        <NewBadge />
+                        <Link href="/tse" className="plan__tse-link">
+                          {t("saas.tseMore")}
+                        </Link>
+                      </>
+                    )}
                   </li>
                 )}
               </Fragment>

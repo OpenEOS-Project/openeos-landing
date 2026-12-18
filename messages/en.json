@@ -112,7 +112,8 @@
     "menu": "Menu",
     "closeMenu": "Close menu",
     "language": "Language",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "tse": "Cloud TSE"
   },
   "hero": {
     "pill": "New version available now",
@@ -135,7 +136,11 @@
     "pillVersion": "Version {version} out now",
     "receiptPaid": "✓ PAID · SumUp",
     "receiptPending": "— SumUp · Contactless —",
-    "receiptThanks": "openeos.de · thank you! 🍻"
+    "receiptThanks": "openeos.de · thank you! 🍻",
+    "pillTse": "New: cloud TSE & tax office notification",
+    "kmSoon": {
+      "pillTse": "New: cloud TSE – notification to follow"
+    }
   },
   "marquee": [
     "Schützenfest Oberried",
@@ -230,7 +235,8 @@
       "chips": {
         "dsfinvk": "DSFinV-K export",
         "cashbook": "Cash book"
-      }
+      },
+      "more": "All about the cloud TSE"
     },
     "more": {
       "title": "And also",
@@ -245,6 +251,11 @@
       "openSource": {
         "title": "Open Source",
         "copy": "AGPLv3 and self-hostable – full control over your data. <compare>Hosted or self-hosted?</compare>"
+      }
+    },
+    "kmSoon": {
+      "compliance": {
+        "intro": "If you take cash in Germany, you need a TSE and have to notify the tax office of your registers. OpenEOS already comes with the cloud TSE; automatic notification is coming soon."
       }
     }
   },
@@ -286,11 +297,256 @@
       "tse": "Cloud TSE for cash in Germany included",
       "tseSoonNote": "The cloud TSE for cash payments in Germany is coming soon. Until then you can use “Orders only” or “Cashless”. <faq>More in the FAQ</faq>",
       "cta": "Get started →",
-      "capNote": "Beer garden or Christmas market? From the sixth event day in a calendar month on, you pay nothing extra: 12 days in December cost € 149 instead of € 300. <faq>How the monthly cap works</faq>"
+      "capNote": "Beer garden or Christmas market? From the sixth event day in a calendar month on, you pay nothing extra: 12 days in December cost € 149 instead of € 300. <faq>How the monthly cap works</faq>",
+      "tseMore": "How it works"
     }
   },
   "tse": {
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "new": "New"
+  },
+  "tseSpotlight": {
+    "badge": "New",
+    "titleL1": "Cash? Now possible.",
+    "titleL2": "With cloud TSE.",
+    "copy": "From now on you can take cash with OpenEOS in Germany too. The certified cloud TSE is included in the price, and OpenEOS notifies the tax office of your registers automatically via ELSTER.",
+    "points": [
+      "Certified TSE included – no hardware, no separate contract",
+      "Tax office notification via ELSTER – on behalf of your club",
+      "DSFinV-K and TSE export for cash audits in one click"
+    ],
+    "cta": "How it works",
+    "ctaStart": "Start for free",
+    "label": "New: cloud TSE and tax office notification",
+    "kmSoon": {
+      "copy": "From now on you can take cash with OpenEOS in Germany too. The certified cloud TSE is included in the price. Automatic tax office notification via ELSTER is coming soon – until then OpenEOS gives you all details for Mein ELSTER.",
+      "points": [
+        "Certified TSE included – no hardware, no separate contract",
+        "Tax office notification via ELSTER coming soon – until then all details for Mein ELSTER",
+        "DSFinV-K and TSE export for cash audits in one click"
+      ],
+      "label": "New: cloud TSE"
+    }
+  },
+  "tsePage": {
+    "metaTitle": "Cloud TSE & tax office notification for club events — OpenEOS",
+    "metaDescription": "Take cash at your club event with a certified cloud TSE under the German KassenSichV – OpenEOS notifies the tax office automatically via ELSTER. Included in the price.",
+    "pill": "New · Available now",
+    "titleL1": "Cash at your event?",
+    "titleL2": "Now possible.",
+    "titleL3": "With cloud TSE.",
+    "sub": "OpenEOS comes with a certified cloud TSE and notifies the tax office of your registers automatically – via ELSTER, on behalf of your club. No hardware, no separate contract, included in the price.",
+    "ctaStart": "Start for free",
+    "ctaDemo": "Request a demo",
+    "summary": [
+      {
+        "value": "0",
+        "label": "extra devices for the TSE"
+      },
+      {
+        "value": "included",
+        "label": "cloud TSE and notification"
+      },
+      {
+        "value": "1 click",
+        "label": "DSFinV-K and TSE export"
+      }
+    ],
+    "receipt": {
+      "event": "Summer party · Beer stand",
+      "items": [
+        {
+          "qty": "2×",
+          "name": "Bratwurst",
+          "price": "€7.00"
+        },
+        {
+          "qty": "3×",
+          "name": "Lager 0.5 l",
+          "price": "€10.50"
+        }
+      ],
+      "total": "Total",
+      "totalValue": "€17.50",
+      "paid": "Cash",
+      "tse": "TSE data",
+      "start": "Start",
+      "startValue": "19:42:07",
+      "end": "End",
+      "endValue": "19:42:09",
+      "tx": "Transaction",
+      "txValue": "1042",
+      "counter": "Signature counter",
+      "counterValue": "2087",
+      "signature": "Signature",
+      "elster": "Notification sent",
+      "elsterSub": "ELSTER · receipt confirmed",
+      "label": "Sample receipt with TSE data"
+    },
+    "why": {
+      "titleL1": "Why it",
+      "titleL2": "matters.",
+      "sub": "The rules for the supermarket checkout also apply to the beer stand at your summer party.",
+      "items": {
+        "duty": {
+          "value": "Required",
+          "title": "Clubs too",
+          "copy": "If your electronic register can take cash, it needs a certified TSE – at the summer party just like in the clubhouse. There is no exception for occasional use."
+        },
+        "fine": {
+          "value": "€25,000",
+          "title": "Fine without a TSE",
+          "copy": "A register without a TSE is an administrative offence. It can be fined up to €25,000 – even if no taxes were evaded (§ 379 AO)."
+        },
+        "report": {
+          "value": "1 month",
+          "title": "Tax office notification",
+          "copy": "Since 2025 you notify the tax office electronically of every register with a TSE – within one month after you start and stop using it, per business premises with all registers."
+        }
+      }
+    },
+    "steps": {
+      "titleL1": "How it works.",
+      "titleL2": "In three steps.",
+      "sub": "Set up your event as usual. OpenEOS handles the rest in the background.",
+      "items": {
+        "setup": {
+          "title": "Create your event",
+          "copy": "Products, prices, tables and devices as usual. As operating mode you choose “All features” – with cash, card and online payment."
+        },
+        "activate": {
+          "title": "Activate with cloud TSE",
+          "copy": "When you activate the event, you add the cloud TSE, enter your club's name, address and tax number once and tick the box for the tax office notification. OpenEOS sets up the TSE and registers your registers via ELSTER."
+        },
+        "sell": {
+          "title": "Sell – cash too",
+          "copy": "Every sale is secured by the TSE, receipts are printed, sent via QR code or by email. After the event OpenEOS deregisters the registers, and DSFinV-K and TSE exports are ready."
+        }
+      }
+    },
+    "compare": {
+      "titleL1": "Less paperwork.",
+      "titleL2": "More party.",
+      "caption": "Register with TSE: on your own or with OpenEOS",
+      "topic": "Topic",
+      "without": "On your own",
+      "with": "With OpenEOS",
+      "rows": {
+        "tse": {
+          "topic": "TSE",
+          "without": "Buy a TSE stick or cloud TSE, set it up and connect it to the register",
+          "with": "Certified cloud TSE, set up automatically – no hardware"
+        },
+        "contract": {
+          "topic": "Contract",
+          "without": "Separate contract with a TSE provider, separate terms",
+          "with": "No separate contract – everything through your OpenEOS account"
+        },
+        "report": {
+          "topic": "Notification",
+          "without": "Enter every register in Mein ELSTER yourself – serial numbers, certification and deadlines included",
+          "with": "Automatic via ELSTER: registration, deregistration and corrections, receipt of submission in OpenEOS"
+        },
+        "receipts": {
+          "topic": "Receipts",
+          "without": "Receipt printer at every register",
+          "with": "Printed, via QR code to the phone or by email"
+        },
+        "audit": {
+          "topic": "Cash audit",
+          "without": "Collect data from register and TSE",
+          "with": "DSFinV-K and TSE export in one click"
+        },
+        "cost": {
+          "topic": "Cost",
+          "without": "Organize and pay for TSE, register software and notification separately",
+          "with": "€25 per event day – cloud TSE and notification included"
+        }
+      }
+    },
+    "modes": {
+      "titleL1": "Not every event",
+      "titleL2": "needs a TSE.",
+      "sub": "Three operating modes – you decide how your club takes payments.",
+      "items": {
+        "orders": {
+          "title": "Orders only",
+          "tag": "no TSE",
+          "copy": "Orders, kitchen, pickup and tickets – without prices or payments. Payment happens outside OpenEOS, for example with tokens."
+        },
+        "cashless": {
+          "title": "Cashless",
+          "tag": "no TSE",
+          "copy": "All features with card payment (SumUp) and online prepayment. There is no cash in OpenEOS."
+        },
+        "full": {
+          "title": "All features",
+          "tag": "New: with cloud TSE",
+          "copy": "Cash, card and online payment – with a certified cloud TSE and automatic tax office notification."
+        }
+      },
+      "note": "For “Orders only” and “Cashless” you download a manufacturer's statement for your process documentation. More about all three modes in the <modesdocs>documentation</modesdocs>."
+    },
+    "faq": {
+      "title": "Questions?",
+      "links": {
+        "was-ist-eine-tse": "What is a TSE and when do I need one?",
+        "ohne-tse": "What happens if we take cash without a TSE?",
+        "kassenmeldung-openeos": "Does OpenEOS notify the tax office for us?",
+        "kassenmeldung-angaben": "What do we need for the notification?",
+        "bargeldlos": "Can I use OpenEOS without a TSE?",
+        "laender": "Does this also apply in Austria and Switzerland?"
+      },
+      "docs": "Cloud TSE in the documentation",
+      "all": "All FAQ"
+    },
+    "disclaimer": "General information, not tax or legal advice. As of 18 December 2026. Legal basis: § 146a and § 379 AO, the Cash Register Security Ordinance (KassenSichV) and the administrative guidance on § 146a AO. In individual cases your tax office decides – if in doubt, ask your tax advisor.",
+    "kmSoon": {
+      "metaTitle": "Cloud TSE for club events — OpenEOS",
+      "metaDescription": "Take cash at your club event with a certified cloud TSE under the German KassenSichV – no hardware, included in the price. Automatic tax office notification via ELSTER is coming soon.",
+      "sub": "OpenEOS comes with a certified cloud TSE – no hardware, no separate contract, included in the price. Automatic tax office notification via ELSTER is coming soon; until then OpenEOS gives you all details for Mein ELSTER.",
+      "summary": [
+        {
+          "value": "0",
+          "label": "extra devices for the TSE"
+        },
+        {
+          "value": "included",
+          "label": "cloud TSE in the price"
+        },
+        {
+          "value": "1 click",
+          "label": "DSFinV-K and TSE export"
+        }
+      ],
+      "steps": {
+        "items": {
+          "activate": {
+            "copy": "When you activate the event, you add the cloud TSE and enter your club's name, address and tax number once. OpenEOS sets up the TSE. Notifying the tax office via ELSTER is coming soon – until then OpenEOS shows you all details for Mein ELSTER."
+          },
+          "sell": {
+            "copy": "Every sale is secured by the TSE, receipts are printed, sent via QR code or by email. After the event, DSFinV-K and TSE exports are ready."
+          }
+        }
+      },
+      "compare": {
+        "rows": {
+          "report": {
+            "with": "Soon automatic via ELSTER – until then all details for Mein ELSTER ready in OpenEOS"
+          },
+          "cost": {
+            "with": "€25 per event day – cloud TSE included"
+          }
+        }
+      },
+      "modes": {
+        "items": {
+          "full": {
+            "copy": "Cash, card and online payment – with a certified cloud TSE. Automatic tax office notification is coming soon."
+          }
+        }
+      }
+    }
   },
   "openSource": {
     "eyebrow": "Open Source",
@@ -362,7 +618,11 @@
     "screens": "A look inside",
     "faq": "FAQ",
     "dataAct": "Data Act",
-    "serviceDescription": "Service description"
+    "serviceDescription": "Service description",
+    "tse": "Cloud TSE & notification",
+    "kmSoon": {
+      "tse": "Cloud TSE"
+    }
   },
   "legal": {
     "docs": {
@@ -563,6 +823,23 @@
               "Violations are administrative offences and can be fined up to € 25,000."
             ]
           },
+          "ohne-tse": {
+            "q": "What happens if we take cash without a TSE?",
+            "a": [
+              "Using an electronic register with cash function without a certified TSE is an administrative offence. It can be fined up to €25,000 – regardless of whether any taxes were actually evaded (§ 379 (1) AO, AEAO on § 146a no. 1.19).",
+              "The law sets no separate fine for the <kassenmeldung>tax office notification</kassenmeldung> itself, but the tax office can enforce it with coercive measures. With the <integration>cloud TSE</integration>, OpenEOS handles both for you – <launch>here's how</launch>."
+            ],
+            "soon": {
+              "a": {
+                "1": "The law sets no separate fine for the <kassenmeldung>tax office notification</kassenmeldung> itself, but the tax office can enforce it with coercive measures. Without a TSE you use <notse>“Orders only” or “Cashless”</notse>."
+              }
+            },
+            "kmSoon": {
+              "a": {
+                "1": "The law sets no separate fine for the <kassenmeldung>tax office notification</kassenmeldung> itself, but the tax office can enforce it with coercive measures. With the <integration>cloud TSE</integration>, OpenEOS already handles the TSE; automatic notification is coming soon – <launch>here's how</launch>."
+              }
+            }
+          },
           "bargeldlos": {
             "q": "Can I use OpenEOS without a TSE?",
             "a": [
@@ -635,14 +912,21 @@
             "a": [
               "OpenEOS connects a certified cloud TSE – you don’t need any extra hardware. If you choose the “All features” operating mode in Germany and activate an event, OpenEOS sets up the TSE automatically. All your devices then work as one shared register.",
               "The cloud TSE is included in the price of your event day. All you need is your organization’s address and its German tax number (Steuernummer) – the VAT ID alone is not enough in Germany. You can optionally add the W-IdNr. (business identification number). More about the operating modes in the <modesdocs>documentation</modesdocs>.",
-              "How you notify the tax office of your registers and what OpenEOS does for you is explained under <kassenmeldung>Notifying the tax office</kassenmeldung>."
+              "How you notify the tax office of your registers and what OpenEOS does for you is explained under <kassenmeldung>Notifying the tax office</kassenmeldung>.",
+              "The page <launch>Cloud TSE & notification</launch> shows how it works in three steps."
             ],
             "soon": {
               "badge": true,
               "q": "When is the cloud TSE coming?",
               "a": {
                 "0": "The cloud TSE for cash payments in Germany is coming soon. It will let you choose the “All features” operating mode in Germany and accept cash with OpenEOS – without extra hardware, included in the price of your event day.",
-                "1": "Until then you can use <notse>“Orders only” or “Cashless”</notse>. As soon as the cloud TSE is available, we’ll announce it under <changelog>What’s new</changelog>."
+                "1": "Until then you can use <notse>“Orders only” or “Cashless”</notse>. As soon as the cloud TSE is available, we’ll announce it under <changelog>What’s new</changelog>.",
+                "3": null
+              }
+            },
+            "kmSoon": {
+              "a": {
+                "3": "The page <launch>Cloud TSE</launch> shows how it works in three steps."
               }
             }
           },
@@ -654,7 +938,7 @@
             ]
           }
         },
-        "note": "General information, not tax or legal advice. As of 9 November 2026. Whether and how the rules apply to your club is best clarified with your tax advisor."
+        "note": "General information, not tax or legal advice. As of 18 December 2026. Whether and how the rules apply to your club is best clarified with your tax advisor."
       },
       "kassenmeldung": {
         "title": "Notifying the tax office",
@@ -686,7 +970,7 @@
             "soon": {
               "badge": true,
               "a": {
-                "0": "Soon. Automatic notification comes with the cloud TSE: OpenEOS will then submit the notification via the official ELSTER interface (ERiC) – on behalf of your club. You give the mandate with a checkbox when you buy an event with the cloud TSE; you can revoke it at any time.",
+                "0": "Soon. Automatic notification is coming shortly: OpenEOS will then submit the notification via the official ELSTER interface (ERiC) – on behalf of your club. You will give the mandate with a checkbox when you buy an event with the cloud TSE; you can revoke it at any time.",
                 "2": "There is no extra charge, and you don’t need an add-on. Your club remains responsible for the details. Until then, OpenEOS shows all values under “Details for the tax office notification (ELSTER)” for you to enter yourself in Mein ELSTER – in the form “Mitteilung über elektronische Aufzeichnungssysteme (§ 146a Absatz 4 AO)”."
               }
             }
@@ -871,8 +1155,8 @@
     "toc": "On this page",
     "provider": {
       "title": "Provider and jurisdiction",
-      "p1": "OpenEOS is a product of LUXCODE by Lukas Lukic-Spitznagel, based in St. Georgen im Schwarzwald, Germany. Your contract is with LUXCODE and governed by German law (terms, clause 14.2).",
-      "p2": "LUXCODE's support work takes place at its registered office in Germany. No customer data is stored there permanently – it stays in the data centers listed below."
+      "p1": "OpenEOS is a product of LUXCODE by Lukas Lukic-Spitznagel, based in St. Georgen im Schwarzwald, Germany. Your contract is with this provider and governed by German law (terms, clause 14.2).",
+      "p2": "The support work of LUXCODE by Lukas Lukic-Spitznagel takes place at its registered office in Germany. No customer data is stored there permanently – it stays in the data centers listed below."
     },
     "locations": {
       "title": "Where your data is processed",
@@ -892,7 +1176,7 @@
           "Data center in Germany"
         ],
         "mail": [
-          "Sending e-mails (LUXCODE's own mail server)",
+          "Sending e-mails (own mail server of LUXCODE by Lukas Lukic-Spitznagel)",
           "Hetzner Online GmbH, Gunzenhausen (Germany)",
           "Data center in Finland"
         ],
@@ -926,7 +1210,7 @@
         "<b>Storage in Germany</b> with German companies (IONOS, Hetzner). Error diagnostics with Sentry run in the EU data region.",
         "<b>Encryption in transit:</b> every connection between devices, software, TSE and interfaces uses TLS 1.2 or higher; unencrypted connections are rejected.",
         "<b>Encryption at rest:</b> encrypted storage; backups are encrypted with AES-256 before they are transferred to Hetzner. Credentials (e.g. for the Cloud TSE and your payment providers) and two-factor secrets are stored encrypted; passwords, POS PINs and API tokens only as hashes.",
-        "<b>The keys of the backups stay with LUXCODE</b> – Hetzner only stores the backups encrypted and does not get the keys. As an upstream service, Cloudflare decrypts the connections to the website, web app, online shop and documentation and processes the transmitted content without storing it beyond delivery; requests to the API (api.openeos.de) do not go through Cloudflare (privacy policy section 3.6).",
+        "<b>The keys of the backups stay with LUXCODE by Lukas Lukic-Spitznagel</b> – Hetzner only stores the backups encrypted and does not get the keys. As an upstream service, Cloudflare decrypts the connections to the website, web app, online shop and documentation and processes the transmitted content without storing it beyond delivery; requests to the API (api.openeos.de) do not go through Cloudflare (privacy policy section 3.6).",
         "<b>Review of disclosure requests:</b> if an authority asks for your data, we check the legal basis of the request before any disclosure and only disclose what we are legally required to. We inform you beforehand where legally permitted (DPA clause 4.3)."
       ]
     },
@@ -941,7 +1225,7 @@
         "<b>PDF</b> for reports, shift plans, cash book and invoices."
       ],
       "outro": "After your contract ends you can still export everything for 30 days. The fiscal archive (with the Cloud TSE) remains available for ten years. More under <deletion>account and deletion</deletion>.",
-      "limits": "<b>Known limitations:</b> There is currently no complete export of all data in one step – you export via the individual exports above. The API returns administrative data (e.g. events, items, tables, shift plans, reports). Data you cannot retrieve this way we provide on request via support in one of the formats listed when you switch (annex 1, section 10). The only data that cannot be exported are password and PIN hashes, security and system logs of LUXCODE and trade secrets of LUXCODE such as internal infrastructure configuration (terms, section 10.10)."
+      "limits": "<b>Known limitations:</b> There is currently no complete export of all data in one step – you export via the individual exports above. The API returns administrative data (e.g. events, items, tables, shift plans, reports). Data you cannot retrieve this way we provide on request via support in one of the formats listed when you switch (annex 1, section 10). The only data that cannot be exported are password and PIN hashes, security and system logs and trade secrets of LUXCODE by Lukas Lukic-Spitznagel such as internal infrastructure configuration (terms, section 10.10)."
     },
     "switching": {
       "title": "Switching providers",
@@ -967,6 +1251,7 @@
     "readingTime": "{minutes} min read",
     "tags": "Topics",
     "author": "By {author}",
+    "updated": "Updated <date></date>",
     "toc": "Contents",
     "table": "Table (scrolls sideways)",
     "newTab": "opens in a new tab",

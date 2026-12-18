@@ -3,6 +3,7 @@ import { locales } from "@/i18n/config";
 import { SITE_URL, localePath } from "@/lib/site";
 import { hasLegalDoc } from "@/lib/legal";
 import { articlePath, listArticles } from "@/lib/ratgeber";
+import { tsePageAvailable } from "@/lib/tse-availability";
 
 /* Alle oeffentlichen Seiten. Kommt eine dazu, gehoert sie hier hinein. */
 const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
@@ -25,9 +26,13 @@ export const revalidate = 3600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   /* Anlage 1 nur, wenn es eine geltende Fassung gibt (lib/legal). */
-  const optionalPages: typeof PAGES = hasLegalDoc("leistungsbeschreibung")
-    ? [{ path: "/leistungsbeschreibung", priority: 0.2, changeFrequency: "yearly" }]
-    : [];
+  const optionalPages: typeof PAGES = [
+    ...(hasLegalDoc("leistungsbeschreibung")
+      ? [{ path: "/leistungsbeschreibung", priority: 0.2, changeFrequency: "yearly" as const }]
+      : []),
+    /* Seite zur Cloud-TSE nur, solange sie verfügbar ist (lib/tse-availability). */
+    ...(tsePageAvailable ? [{ path: "/tse", priority: 0.8, changeFrequency: "monthly" as const }] : []),
+  ];
   const pages = [...PAGES, ...optionalPages].flatMap(({ path, priority, changeFrequency }) =>
     locales.map((locale) => ({
       url: `${SITE_URL}${localePath(locale, path)}`,
@@ -44,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
      verweist kanonisch auf die deutsche). */
   const articles: MetadataRoute.Sitemap = listArticles().map((article) => ({
     url: `${SITE_URL}${articlePath(article.slug)}`,
-    lastModified: article.date,
+    lastModified: article.updated ?? article.date,
     changeFrequency: "monthly",
     priority: 0.5,
   }));

@@ -9,6 +9,8 @@ import { Pricing, type PricingData } from "@/components/sections/Pricing";
 import { holeAktuelleVersion } from "@/lib/changelog-api";
 import { OpenSource } from "@/components/sections/OpenSource";
 import { CTA } from "@/components/sections/CTA";
+import { TseSpotlight } from "@/components/sections/TseSpotlight";
+import { tseLaunchSpotlight } from "@/lib/tse-availability";
 
 async function fetchPricingData(): Promise<PricingData | null> {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -56,6 +58,7 @@ export default async function HomePage({
       <Header />
       <main>
         <Hero version={version} />
+        {tseLaunchSpotlight && <TseSpotlight />}
         <Features />
         <Pricing pricingData={pricingData} />
         <OpenSource />
