@@ -748,6 +748,15 @@
         "text": "Your guests see live what you type into the till, including deposit and total.",
         "alt": "Customer display during an order: lager, bratwurst, fries and apple spritzer with deposit and total"
       },
+      "guest": {
+        "alt": "A guest’s phone in the online shop after scanning the table QR code: “Du bestellst für Tisch D5” (you are ordering for table D5), the menu and four items in the cart"
+      },
+      "settle": {
+        "alt": "Till settling up Anna: cash and card collected, tips, orders taken and the expected cash in the drawer"
+      },
+      "audit": {
+        "alt": "Live cash audit on the till: expected cash, card sales and tips for each of the four waiters"
+      },
       "dashboard": {
         "title": "The overview",
         "text": "Revenue, orders, devices and your best-selling products, updated as you go.",
