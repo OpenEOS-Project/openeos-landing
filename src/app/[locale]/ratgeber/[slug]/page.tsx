@@ -11,6 +11,7 @@ import { SITE_URL, docsUrl, pageMetadata } from "@/lib/site";
 import {
   RSS_PATH,
   articlePath,
+  articleSeoTitle,
   extractFaq,
   formatArticleDate,
   getArticle,
@@ -46,8 +47,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const meta = await pageMetadata({
     locale: "de",
     path,
-    /* Kurztitel fuer Suchergebnisse, falls gesetzt (lib/ratgeber/core.mjs). */
-    title: article.seoTitle ?? `${article.title} — OpenEOS`,
+    /* Hoechstens 60 Zeichen: seoTitle, sonst Titel mit oder ohne
+       „— OpenEOS“ (lib/ratgeber/core.mjs). */
+    title: articleSeoTitle(article),
     description: article.description,
   });
   meta.alternates = {

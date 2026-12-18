@@ -19,7 +19,8 @@
  *                           strukturierten Daten und in der Sitemap.
  *   seoTitle: "…"           kuerzerer Titel fuer Suchergebnisse und
  *                           Browser-Tab (hoechstens 60 Zeichen, ohne
- *                           „— OpenEOS“). Fehlt er, gilt „title — OpenEOS“.
+ *                           „— OpenEOS“). Fehlt er, gilt „title — OpenEOS“,
+ *                           bei langen Titeln nur „title“ (articleSeoTitle).
  *
  * Ein Abschnitt „## Häufige Fragen“ (oder „## FAQ“) mit je einer Frage
  * als „### …“ wird zusaetzlich als FAQPage ausgezeichnet (render.mjs).
@@ -41,6 +42,19 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Hoechstlaenge von „seoTitle“ (Zeichen), damit Google ihn nicht kuerzt. */
 export const SEO_TITLE_MAX = 60;
+
+/** Anhang an den Titel im Browser-Tab, solange er in SEO_TITLE_MAX passt. */
+export const SEO_TITLE_SUFFIX = " — OpenEOS";
+
+/**
+ * Titel fuer <title> und Suchergebnisse: „seoTitle“, sonst
+ * „title — OpenEOS“, und wenn das zu lang wird, nur „title“.
+ */
+export function articleSeoTitle({ title, seoTitle }) {
+  if (seoTitle) return seoTitle;
+  const withSuffix = `${title}${SEO_TITLE_SUFFIX}`;
+  return [...withSuffix].length <= SEO_TITLE_MAX ? withSuffix : title;
+}
 
 /** Woerter pro Minute fuer die Lesezeit (Sachtext, Deutsch). */
 export const WORDS_PER_MINUTE = 200;

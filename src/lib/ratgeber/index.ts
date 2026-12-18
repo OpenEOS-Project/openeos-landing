@@ -1,4 +1,4 @@
-export { getArticle, listArticles, type Article } from "./core.mjs";
+export { articleSeoTitle, getArticle, listArticles, type Article } from "./core.mjs";
 export { extractFaq, renderArticle, type ArticleFaqItem, type ArticleTocEntry } from "./render.mjs";
 
 /*

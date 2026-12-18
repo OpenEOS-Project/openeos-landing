@@ -9,6 +9,8 @@
  * - Ein Zitat, das mit einer fetten Zeile beginnt („**Kurz gesagt**“),
  *   wird zum Hinweiskasten mit dieser Zeile als Titel.
  * - Tabellen stehen in einem seitlich scrollbaren Rahmen.
+ * - Aufgabenlisten („- [ ] …“) bekommen die Klasse „ratgeber-tasks“ und
+ *   werden als Abhakliste mit grossen Kaestchen dargestellt.
  * - Der Titel kommt aus dem Kopf und ist die einzige h1 der Seite; eine
  *   „# Ueberschrift“ im Text wird deshalb zur h2. Die h2 bilden das
  *   Inhaltsverzeichnis.
@@ -87,6 +89,11 @@ export function renderArticle(source, labels) {
           `<p class="ratgeber-callout__title">${this.parser.parseInline(first.tokens[0].tokens)}</p>\n` +
           `${this.parser.parse(rest)}</aside>\n`
         );
+      },
+      list(token) {
+        const html = Renderer.prototype.list.call(this, token);
+        if (!token.items.some((item) => item.task)) return html;
+        return html.replace(/^<(ul|ol)/, '<$1 class="ratgeber-tasks"');
       },
       table(token) {
         const html = Renderer.prototype.table.call(this, token);

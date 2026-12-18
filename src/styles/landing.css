@@ -3046,6 +3046,26 @@
 .landing .ratgeber-doc li { margin: 6px 0; padding-left: 2px; }
 .landing .ratgeber-doc li::marker { color: var(--green-ink); }
 .landing .ratgeber-doc ol > li::marker { font-weight: 700; }
+/* Aufgabenlisten („- [ ] …“): kein Punkt, sondern ein grosses Kaestchen
+   zum Abhaken, auch im Ausdruck. */
+.landing .ratgeber-doc ul.ratgeber-tasks,
+.landing .ratgeber-doc ol.ratgeber-tasks { list-style: none; padding-left: 0; }
+.landing .ratgeber-doc .ratgeber-tasks > li { position: relative; padding-left: 34px; margin: 10px 0; }
+.landing .ratgeber-doc .ratgeber-tasks > li > input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  position: absolute; left: 0; top: 0.15em;
+  width: 20px; height: 20px; margin: 0;
+  border: 2px solid color-mix(in oklab, var(--ink) 70%, transparent);
+  border-radius: 5px; background: transparent;
+  opacity: 1; cursor: default;
+}
+.landing .ratgeber-doc .ratgeber-tasks > li > input[type="checkbox"]:checked {
+  background: var(--green-ink); border-color: var(--green-ink);
+  box-shadow: inset 0 0 0 3px var(--paper, #fff);
+}
+@media print {
+  .landing .ratgeber-doc .ratgeber-tasks > li > input[type="checkbox"] { border-color: #000; }
+}
 .landing .ratgeber-doc img { height: auto; border-radius: var(--r); margin: 8px 0 20px; }
 .landing .ratgeber-doc hr {
   border: 0; border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);

@@ -18,6 +18,8 @@ export type Article = {
 export const RATGEBER_CONTENT_DIR: string;
 export const SLUG_RE: RegExp;
 export const SEO_TITLE_MAX: number;
+export const SEO_TITLE_SUFFIX: string;
+export function articleSeoTitle(article: Pick<Article, "title" | "seoTitle">): string;
 export const WORDS_PER_MINUTE: number;
 export function parseFrontmatter(
   raw: string,

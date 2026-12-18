@@ -9,7 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import { after, describe, test } from "node:test";
 
-import { listArticles, parseArticle, parseFrontmatter, readingMinutes } from "./core.mjs";
+import { articleSeoTitle, listArticles, parseArticle, parseFrontmatter, readingMinutes } from "./core.mjs";
 import { extractFaq, renderArticle } from "./render.mjs";
 
 const LABELS = { table: "Tabelle", newTab: "öffnet in neuem Tab" };
@@ -59,6 +59,13 @@ describe("Kopf", () => {
     assert.throws(() => parseArticle("a", head({ ...valid, seoTitle: " " })), /seoTitle/);
   });
 
+  test("Seitentitel: seoTitle, sonst mit Anhang, bei langen Titeln ohne", () => {
+    assert.equal(articleSeoTitle({ title: "Lang", seoTitle: "Kurz" }), "Kurz");
+    assert.equal(articleSeoTitle({ title: "Kassenmeldung" }), "Kassenmeldung — OpenEOS");
+    const long = "x".repeat(55);
+    assert.equal(articleSeoTitle({ title: long }), long);
+  });
+
   test("Lesezeit: 200 Woerter pro Minute, mindestens 1", () => {
     assert.equal(readingMinutes("kurz"), 1);
     assert.equal(readingMinutes(Array(401).fill("wort").join(" ")), 3);
@@ -99,6 +106,12 @@ describe("Renderer", () => {
     const { html } = renderArticle("[a](https://example.org) [b](/faq#tse)", LABELS);
     assert.match(html, /<a href="https:\/\/example.org" target="_blank" rel="noopener noreferrer">a<span class="sr-only"> \(öffnet in neuem Tab\)<\/span><\/a>/);
     assert.match(html, /<a href="\/faq#tse">b<\/a>/);
+  });
+
+  test("Aufgabenliste bekommt eine eigene Klasse, normale Liste nicht", () => {
+    const { html } = renderArticle("- [ ] eins\n- [x] zwei\n\n1. drei\n", LABELS);
+    assert.match(html, /<ul class="ratgeber-tasks">\n<li><input disabled="" type="checkbox"> eins<\/li>/);
+    assert.match(html, /<ol>\n<li>drei<\/li>/);
   });
 
   test("Kurz-gesagt-Kasten, Tabelle, Inhaltsverzeichnis aus h2", () => {
