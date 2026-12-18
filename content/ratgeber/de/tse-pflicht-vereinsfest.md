@@ -193,9 +193,6 @@ Bis zu 25.000 € nach § 379 AO. Das Bußgeld kann verhängt werden, auch wenn 
 
 Ja, jede elektronische Kasse mit TSE muss innerhalb eines Monats nach Anschaffung und nach Außerbetriebnahme über ELSTER gemeldet werden. Eine offene Ladenkasse wird nicht gemeldet. Details stehen im Beitrag zur [Kassenmeldung beim Finanzamt](/ratgeber/kassenmeldung-finanzamt-verein).
 
-> **Hinweis**
-> Dieser Beitrag gibt den Stand vom 18. Dezember 2026 wieder und ist keine Steuer- oder Rechtsberatung. Wie die Regeln auf dein Fest anzuwenden sind, hängt vom Einzelfall ab. Im Zweifel fragst du deine Steuerberatung oder dein Finanzamt.
-
 ## Quellen
 
 - [§ 146 AO](https://www.gesetze-im-internet.de/ao_1977/__146.html) (Einzelaufzeichnung, Ausnahme für offene Ladenkassen), [§ 147 AO](https://www.gesetze-im-internet.de/ao_1977/__147.html) (Aufbewahrung), [§ 146a AO](https://www.gesetze-im-internet.de/ao_1977/__146a.html) (TSE, Belegausgabe, Mitteilungspflicht), [§ 379 AO](https://www.gesetze-im-internet.de/ao_1977/__379.html) (Bußgeld), [§ 64 AO](https://www.gesetze-im-internet.de/ao_1977/__64.html) (Besteuerungsgrenze)
@@ -208,3 +205,6 @@ Ja, jede elektronische Kasse mit TSE muss innerhalb eines Monats nach Anschaffun
 - IWW VereinsBrief: [Bonpflicht gilt auch für Vereine](https://www.iww.de/vb/vereinsmanagement/buchfuehrung-kassenfuehrung-bonpflicht-gilt-auch-fuer-vereine-f126745) (Februar 2020)
 - Haufe: [Gesetz zur Einführung einer Registrierkassenpflicht](https://www.haufe.de/steuern/gesetzgebung-politik/gesetz-zur-einfuehrung-einer-kassenpflicht_168_691756.html) (11. Dezember 2026), IHK Darmstadt: [Registrierkassenpflicht soll kommen](https://www.ihk.de/darmstadt/produktmarken/recht-und-fair-play/steuerinfo/registrierkassenpflicht-soll-kommen-der-papierbon-soll-gehen-7123986)
 - Bundesministerium für Finanzen Österreich: [Fragen zu Vereinen und Registrierkassenpflicht](https://www.bmf.gv.at/themen/steuern/spenden-gemeinnuetzigkeit/haeufig-gestellte-fragen-zu-vereinen-gemeinnuetzigkeit-und-registrierkassenpflicht.html) (nur zum Vergleich, gilt nicht in Deutschland)
+
+> **Hinweis**
+> Dieser Beitrag gibt den Stand vom 18. Dezember 2026 wieder und ist keine Steuer- oder Rechtsberatung. Wie die Regeln auf dein Fest anzuwenden sind, hängt vom Einzelfall ab. Im Zweifel fragst du deine Steuerberatung oder dein Finanzamt.
