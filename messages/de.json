@@ -1235,6 +1235,7 @@
     "readingTime": "{minutes} Min. Lesezeit",
     "tags": "Themen",
     "author": "Von {author}",
+    "updated": "Aktualisiert am <date></date>",
     "toc": "Inhalt",
     "table": "Tabelle (seitlich scrollbar)",
     "newTab": "öffnet in neuem Tab",

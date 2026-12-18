@@ -10,7 +10,7 @@ import path from "node:path";
 import { after, describe, test } from "node:test";
 
 import { listArticles, parseArticle, parseFrontmatter, readingMinutes } from "./core.mjs";
-import { renderArticle } from "./render.mjs";
+import { extractFaq, renderArticle } from "./render.mjs";
 
 const LABELS = { table: "Tabelle", newTab: "öffnet in neuem Tab" };
 
@@ -44,6 +44,19 @@ describe("Kopf", () => {
     assert.throws(() => parseArticle("a", head({ ...valid, date: "19.11.2026" })), /JJJJ-MM-TT/);
     assert.throws(() => parseArticle("a", head({ ...valid, tags: "Steuern" })), /tags/);
     assert.throws(() => parseArticle("Gross_Schrift", head(valid)), /Dateiname/);
+  });
+
+  test("optional: updated (nicht vor date) und seoTitle (hoechstens 60 Zeichen)", () => {
+    const a = parseArticle("a", head({ ...valid, updated: "2026-12-01", seoTitle: "Kurz" }));
+    assert.equal(a.updated, "2026-12-01");
+    assert.equal(a.seoTitle, "Kurz");
+    const b = parseArticle("b", head(valid));
+    assert.equal(b.updated, undefined);
+    assert.equal(b.seoTitle, undefined);
+    assert.throws(() => parseArticle("a", head({ ...valid, updated: "2026-01-01" })), /liegt vor/);
+    assert.throws(() => parseArticle("a", head({ ...valid, updated: "1.12.2026" })), /JJJJ-MM-TT/);
+    assert.throws(() => parseArticle("a", head({ ...valid, seoTitle: "x".repeat(61) })), /61 Zeichen/);
+    assert.throws(() => parseArticle("a", head({ ...valid, seoTitle: " " })), /seoTitle/);
   });
 
   test("Lesezeit: 200 Woerter pro Minute, mindestens 1", () => {
@@ -101,6 +114,41 @@ describe("Renderer", () => {
       { id: "zwei", text: "Zwei" },
       { id: "zwei-2", text: "Zwei" },
     ]);
+  });
+});
+
+describe("Häufige Fragen (FAQPage)", () => {
+  test("nur der Abschnitt Häufige Fragen/FAQ, je ### eine Frage", () => {
+    const md = [
+      "## Einleitung",
+      "### Keine Frage",
+      "Text",
+      "## Häufige Fragen",
+      "### Brauchen wir eine **TSE**?",
+      "Ja, wenn [die Kasse](/tse) Bargeld annimmt.",
+      "",
+      "- Punkt eins",
+      "- Punkt zwei",
+      "### Leer?",
+      "",
+      "| A | B |",
+      "|---|---|",
+      "| 1 | 2 |",
+      "### Zweite Frage",
+      "> **Hinweis**",
+      "> Antwort zwei",
+      "## Quellen",
+      "### Nicht mehr",
+      "Text",
+    ].join("\n");
+    assert.deepEqual(extractFaq(md), [
+      { question: "Brauchen wir eine TSE?", answer: "Ja, wenn die Kasse Bargeld annimmt. Punkt eins. Punkt zwei." },
+      { question: "Zweite Frage", answer: "Hinweis Antwort zwei" },
+    ]);
+  });
+
+  test("ohne Abschnitt: leer", () => {
+    assert.deepEqual(extractFaq("## Eins\n\n### Zwei\n\nText\n"), []);
   });
 });
 

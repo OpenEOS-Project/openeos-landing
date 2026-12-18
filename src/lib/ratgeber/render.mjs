@@ -12,6 +12,10 @@
  * - Der Titel kommt aus dem Kopf und ist die einzige h1 der Seite; eine
  *   „# Ueberschrift“ im Text wird deshalb zur h2. Die h2 bilden das
  *   Inhaltsverzeichnis.
+ *
+ * extractFaq() liest zusaetzlich den Abschnitt „## Häufige Fragen“ bzw.
+ * „## FAQ“ (jede „### …“ eine Frage, der Text darunter die Antwort) fuer
+ * die strukturierten Daten (FAQPage) der Artikelseite.
  */
 import { Marked, Renderer } from "marked";
 import { plainText, slugify } from "../legal/core.mjs";
@@ -93,4 +97,60 @@ export function renderArticle(source, labels) {
 
   const html = marked.parse(source, { async: false });
   return { html, toc };
+}
+
+/** Ueberschrift des Fragen-Abschnitts: „Häufige Fragen …“ oder „FAQ …“. */
+const FAQ_HEADING = /^(?:häufige fragen|haeufige fragen|faq)\b/i;
+
+/** Markdown eines Antwortblocks → schlichter Text (fuer JSON-LD). */
+function markdownText(raw) {
+  return raw
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^\s{0,3}>\s?/gm, "")
+    .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, "")
+    .replace(/[*_`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Fragen und Antworten aus dem Abschnitt „## Häufige Fragen“ (oder
+ * „## FAQ“): jede „### Frage“ bis zur naechsten Frage bzw. Ueberschrift
+ * zweiter Ordnung. Tabellen und Bilder bleiben aussen vor; Fragen ohne
+ * Antworttext fallen weg.
+ *
+ * @param {string} source Markdown ohne Kopf
+ * @returns {{ question: string; answer: string }[]}
+ */
+export function extractFaq(source) {
+  const tokens = new Marked({ gfm: true }).lexer(source);
+  const items = [];
+  let inFaq = false;
+  let current = null;
+  for (const token of tokens) {
+    if (token.type === "heading" && token.depth <= 2) {
+      inFaq = FAQ_HEADING.test(plainText(token.text));
+      current = null;
+      continue;
+    }
+    if (!inFaq) continue;
+    if (token.type === "heading" && token.depth === 3) {
+      current = { question: plainText(token.text), parts: [] };
+      items.push(current);
+      continue;
+    }
+    if (!current || token.type === "space" || token.type === "table" || token.type === "hr") continue;
+    if (token.type === "list") {
+      /* Listenpunkte als eigene Saetze, sonst laufen sie ineinander. */
+      for (const item of token.items) {
+        const text = markdownText(item.text);
+        if (text) current.parts.push(/[.!?:;]$/.test(text) ? text : `${text}.`);
+      }
+      continue;
+    }
+    current.parts.push(markdownText(token.raw));
+  }
+  return items
+    .map(({ question, parts }) => ({ question, answer: parts.filter(Boolean).join(" ") }))
+    .filter(({ question, answer }) => question && answer);
 }
