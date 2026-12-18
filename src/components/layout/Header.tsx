@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { tsePageAvailable } from "@/lib/tse-availability";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
 
@@ -43,6 +44,11 @@ export function Header() {
             <span className="nav__sep" aria-hidden="true" />
 
             <span className="nav__group">
+              {tsePageAvailable && (
+                <Link href="/tse" className="nav__new">
+                  {t("tse")}
+                </Link>
+              )}
               <Link href="/screens">{t("screens")}</Link>
               <Link href="/changelog">{t("changelog")}</Link>
               <Link href="/ratgeber">{t("ratgeber")}</Link>
@@ -113,6 +119,11 @@ export function Header() {
               <Link href="/#features" onClick={close}>{t("features")}</Link>
               <Link href="/#pricing" onClick={close}>{t("pricing")}</Link>
               <Link href="/#open-source" onClick={close}>{t("openSource")}</Link>
+              {tsePageAvailable && (
+                <Link href="/tse" onClick={close} className="nav__new">
+                  {t("tse")}
+                </Link>
+              )}
               <Link href="/screens" onClick={close}>{t("screens")}</Link>
               <Link href="/changelog" onClick={close}>{t("changelog")}</Link>
               <Link href="/ratgeber" onClick={close}>{t("ratgeber")}</Link>
