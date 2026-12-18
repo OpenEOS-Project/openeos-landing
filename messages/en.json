@@ -1347,7 +1347,7 @@
       "notSubscribed": "Not subscribed",
       "unsubscribe": "Unsubscribe",
       "unsubscribeAll": "Unsubscribe from all",
-      "fromLink": "You came here via this link.",
+      "fromLink": "The email came from this topic.",
       "doneTopic": "Done: “{topic}” is unsubscribed.",
       "noneLeft": "You won't get any newsletter emails from us anymore.",
       "noneLeftHint": "Emails that belong to your account (invoices, security, TSE, changes to the legal terms) keep coming – they're not a newsletter.",
