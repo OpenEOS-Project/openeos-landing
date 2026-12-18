@@ -297,7 +297,7 @@
       "tse": "Cloud-TSE für Bargeld in Deutschland inklusive",
       "tseSoonNote": "Die Cloud-TSE für Barzahlungen in Deutschland kommt in Kürze. Bis dahin kannst du „Nur Bons“ oder „Bargeldlos“ nutzen. <faq>Mehr in den FAQ</faq>",
       "cta": "Jetzt starten →",
-      "capNote": "Biergarten oder Weihnachtsmarkt? Ab dem sechsten Event-Tag im Kalendermonat zahlst du nichts mehr dazu: 12 Tage im Dezember kosten 149 € statt 300 €. <faq>So rechnet der Monatsdeckel</faq>",
+      "capNote": "Biergarten oder Weihnachtsmarkt? Ab dem siebten Event-Tag im Kalendermonat zahlst du nichts mehr dazu: 12 Tage im Dezember kosten 149 € statt 300 €. <faq>So rechnet der Monatsdeckel</faq>",
       "tseMore": "So funktioniert's"
     }
   },
@@ -1064,7 +1064,7 @@
           "monatsdeckel": {
             "q": "Was kostet eine lange Veranstaltung wie ein Weihnachtsmarkt oder ein Biergarten?",
             "a": [
-              "25 € pro Event-Tag – höchstens 149 € im Monat. Der Monatsdeckel gilt je Organisation und Kalendermonat für alle Veranstaltungen zusammen. Ab dem sechsten Event-Tag in einem Monat zahlst du also nichts mehr dazu.",
+              "25 € pro Event-Tag – höchstens 149 € im Monat. Der Monatsdeckel gilt je Organisation und Kalendermonat für alle Veranstaltungen zusammen. Ab dem siebten Event-Tag in einem Monat zahlst du also nichts mehr dazu.",
               [
                 "3 Tage Dorffest: 75 €",
                 "5 Tage Kirmes: 125 €",

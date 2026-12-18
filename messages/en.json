@@ -297,7 +297,7 @@
       "tse": "Cloud TSE for cash in Germany included",
       "tseSoonNote": "The cloud TSE for cash payments in Germany is coming soon. Until then you can use “Orders only” or “Cashless”. <faq>More in the FAQ</faq>",
       "cta": "Get started →",
-      "capNote": "Beer garden or Christmas market? From the sixth event day in a calendar month on, you pay nothing extra: 12 days in December cost € 149 instead of € 300. <faq>How the monthly cap works</faq>",
+      "capNote": "Beer garden or Christmas market? From the seventh event day in a calendar month on, you pay nothing extra: 12 days in December cost € 149 instead of € 300. <faq>How the monthly cap works</faq>",
       "tseMore": "How it works"
     }
   },
@@ -1065,7 +1065,7 @@
           "monatsdeckel": {
             "q": "What does a long event such as a Christmas market or a beer garden cost?",
             "a": [
-              "€ 25 per event day – at most € 149 per month. The monthly cap applies per organization and calendar month to all events together. From the sixth event day in a month on, you pay nothing extra.",
+              "€ 25 per event day – at most € 149 per month. The monthly cap applies per organization and calendar month to all events together. From the seventh event day in a month on, you pay nothing extra.",
               [
                 "3-day village fair: € 75",
                 "5-day funfair: € 125",
