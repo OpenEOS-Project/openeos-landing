@@ -699,6 +699,20 @@
   width: 46%;
   max-width: 340px;
 }
+/* Handy als Hauptbild: rechts stehend, das zweite Bild links daneben. */
+.landing .story-chapter__figure[data-frame="phone"] { max-width: 560px; }
+.landing .story-chapter__figure[data-frame="phone"] > .sframe--phone {
+  width: 40%;
+  max-width: 230px;
+  margin-left: auto;
+  margin-right: 4%;
+  z-index: 1;
+}
+.landing .story-chapter__figure[data-frame="phone"] > .sframe.story-chapter__extra {
+  left: 0; right: auto; bottom: 16%;
+  width: 62%;
+  max-width: 340px;
+}
 .landing .story-chapter__title {
   font-family: var(--f-display);
   font-weight: 800;
@@ -809,7 +823,9 @@
 }
 .landing .story-compliance .story-chip svg { color: var(--green); }
 
-/* Geräterahmen (.sframe; .device gehört dem Hero) um die Bildschirmfotos (16:10). */
+/* Geräterahmen (.sframe; .device gehört dem Hero) um die Bildschirmfotos.
+   Das Seitenverhältnis des Bildschirms kommt aus den Bildmaßen (16:10,
+   beim Handy Hochformat). */
 .landing .sframe {
   position: relative;
   width: 100%;
@@ -821,6 +837,30 @@
   background: #fff;
 }
 .landing .sframe__screen img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Handy: schmaler Rahmen, runde Ecken, Kamera oben in der Mitte. Prozente
+   beziehen sich auf die Breite, deshalb getrennt für waagrecht/senkrecht. */
+.landing .sframe--phone {
+  padding: 3.4%;
+  border-radius: 15% / 7%;
+  background: linear-gradient(160deg, #2a302c, var(--ink) 60%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .08),
+    0 40px 70px -40px rgba(12, 15, 13, .6),
+    0 12px 24px -16px rgba(12, 15, 13, .35);
+}
+.landing .sframe--phone::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 2.6%; left: 50%;
+  width: 22%;
+  height: 1.6%;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: var(--ink);
+}
+.landing .sframe--phone .sframe__screen { border-radius: 12% / 5.6%; }
 
 .landing .sframe--tablet {
   padding: 2.6%;
@@ -1017,6 +1057,14 @@
     will-change: transform;
   }
   .landing .stage__slide[data-frame="monitor"] .stage__device { width: 92%; }
+  /* Handy: rechts der Mitte, das Kundendisplay links dahinter. */
+  .landing .stage__slide[data-frame="phone"] { justify-items: end; padding-right: 9%; }
+  .landing .stage__slide[data-frame="phone"] .stage__device { width: 33%; }
+  .landing .stage__slide[data-frame="phone"] .stage__extra {
+    z-index: -1;
+    left: -172%; bottom: 18%;
+    width: 185%;
+  }
   .landing .stage__comic {
     position: absolute;
     top: -16%; right: -5%;

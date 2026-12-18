@@ -744,6 +744,15 @@
         "text": "Deine Gäste sehen live, was du in die Kasse tippst, mit Pfand und Gesamtbetrag.",
         "alt": "Kundendisplay mit laufender Bestellung: Pils, Bratwurst, Pommes und Apfelschorle samt Pfand und Gesamtbetrag"
       },
+      "guest": {
+        "alt": "Handy eines Gastes im Online-Shop nach dem Scan des Tisch-QR-Codes: „Du bestellst für Tisch D5“, die Karte mit Getränken und vier Artikeln im Warenkorb"
+      },
+      "settle": {
+        "alt": "Kasse beim Abrechnen von Anna: bar und mit Karte kassiert, davon Trinkgeld, aufgenommene Bestellungen und das Soll in der Kassenlade"
+      },
+      "audit": {
+        "alt": "Live-Kassensturz an der Kasse: Soll bar, Kartenumsatz und Trinkgeld für jede der vier Bedienungen"
+      },
       "dashboard": {
         "title": "Die Übersicht",
         "text": "Umsatz, Bestellungen, Geräte und die meistverkauften Produkte, laufend aktualisiert.",
