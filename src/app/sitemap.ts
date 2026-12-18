@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
      verweist kanonisch auf die deutsche). */
   const articles: MetadataRoute.Sitemap = listArticles().map((article) => ({
     url: `${SITE_URL}${articlePath(article.slug)}`,
-    lastModified: article.date,
+    lastModified: article.updated ?? article.date,
     changeFrequency: "monthly",
     priority: 0.5,
   }));

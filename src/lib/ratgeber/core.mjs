@@ -13,6 +13,18 @@
  *   tags: ["Steuern", "Kasse"]
  *   ---
  *
+ * Optional:
+ *   updated: "2026-12-20"   letzte inhaltliche Aenderung (nicht vor
+ *                           „date“); landet als dateModified in den
+ *                           strukturierten Daten und in der Sitemap.
+ *   seoTitle: "…"           kuerzerer Titel fuer Suchergebnisse und
+ *                           Browser-Tab (hoechstens 60 Zeichen, ohne
+ *                           „— OpenEOS“). Fehlt er, gilt „title — OpenEOS“,
+ *                           bei langen Titeln nur „title“ (articleSeoTitle).
+ *
+ * Ein Abschnitt „## Häufige Fragen“ (oder „## FAQ“) mit je einer Frage
+ * als „### …“ wird zusaetzlich als FAQPage ausgezeichnet (render.mjs).
+ *
  * Der Dateiname ist die Adresse (/ratgeber/<slug>), das Datum steht nur im
  * Kopf. Fehlt ein Feld oder ist es falsch geschrieben, bricht der Bau ab —
  * lieber dort als mit einer halben Seite online.
@@ -27,6 +39,22 @@ export const RATGEBER_CONTENT_DIR = path.join(process.cwd(), "content", "ratgebe
 /** Adresse eines Artikels: Kleinbuchstaben, Ziffern, einzelne Bindestriche. */
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Hoechstlaenge von „seoTitle“ (Zeichen), damit Google ihn nicht kuerzt. */
+export const SEO_TITLE_MAX = 60;
+
+/** Anhang an den Titel im Browser-Tab, solange er in SEO_TITLE_MAX passt. */
+export const SEO_TITLE_SUFFIX = " — OpenEOS";
+
+/**
+ * Titel fuer <title> und Suchergebnisse: „seoTitle“, sonst
+ * „title — OpenEOS“, und wenn das zu lang wird, nur „title“.
+ */
+export function articleSeoTitle({ title, seoTitle }) {
+  if (seoTitle) return seoTitle;
+  const withSuffix = `${title}${SEO_TITLE_SUFFIX}`;
+  return [...withSuffix].length <= SEO_TITLE_MAX ? withSuffix : title;
+}
 
 /** Woerter pro Minute fuer die Lesezeit (Sachtext, Deutsch). */
 export const WORDS_PER_MINUTE = 200;
@@ -62,6 +90,22 @@ export function parseFrontmatter(raw, file = "Artikel") {
   return { data, body: source.slice(m[0].length) };
 }
 
+function requireDate(value, key, file) {
+  if (!DATE_RE.test(value) || Number.isNaN(Date.parse(`${value}T00:00:00Z`))) {
+    throw new Error(`[ratgeber] ${file}: „${key}“ muss JJJJ-MM-TT sein, ist aber „${value}“.`);
+  }
+  return value;
+}
+
+function optionalText(data, key, file) {
+  const value = data[key];
+  if (value === undefined) return undefined;
+  if (typeof value !== "string" || !value.trim()) {
+    throw new Error(`[ratgeber] ${file}: Feld „${key}“ ist leer; weglassen oder ausfuellen.`);
+  }
+  return value.trim();
+}
+
 function requireText(data, key, file) {
   const value = data[key];
   if (typeof value !== "string" || !value.trim()) {
@@ -93,9 +137,17 @@ export function parseArticle(slug, raw) {
     throw new Error(`[ratgeber] ${file}: Dateiname nur aus Kleinbuchstaben, Ziffern und Bindestrichen.`);
   }
   const { data, body } = parseFrontmatter(raw, file);
-  const date = requireText(data, "date", file);
-  if (!DATE_RE.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
-    throw new Error(`[ratgeber] ${file}: „date“ muss JJJJ-MM-TT sein, ist aber „${date}“.`);
+  const date = requireDate(requireText(data, "date", file), "date", file);
+  const updatedRaw = optionalText(data, "updated", file);
+  const updated = updatedRaw === undefined ? undefined : requireDate(updatedRaw, "updated", file);
+  if (updated && updated < date) {
+    throw new Error(`[ratgeber] ${file}: „updated“ (${updated}) liegt vor „date“ (${date}).`);
+  }
+  const seoTitle = optionalText(data, "seoTitle", file);
+  if (seoTitle && [...seoTitle].length > SEO_TITLE_MAX) {
+    throw new Error(
+      `[ratgeber] ${file}: „seoTitle“ hat ${[...seoTitle].length} Zeichen, erlaubt sind ${SEO_TITLE_MAX}.`,
+    );
   }
   const tags = data.tags ?? [];
   if (!Array.isArray(tags) || tags.some((t) => typeof t !== "string" || !t.trim())) {
@@ -106,6 +158,8 @@ export function parseArticle(slug, raw) {
     title: requireText(data, "title", file),
     description: requireText(data, "description", file),
     date,
+    ...(updated ? { updated } : {}),
+    ...(seoTitle ? { seoTitle } : {}),
     author: requireText(data, "author", file),
     tags: tags.map((t) => t.trim()),
     readingMinutes: readingMinutes(body),
