@@ -3604,7 +3604,14 @@
   font-size: 14px; line-height: 1.55;
   color: var(--mute);
 }
+.landing .tse-compare__note {
+  margin: 18px 0 0;
+  max-width: var(--measure);
+  font-size: 15px; line-height: 1.55;
+  color: var(--ink);
+}
 .landing .tse-modes__note a,
+.landing .tse-compare__note a,
 .landing .tse-faq__more a {
   color: var(--green-ink);
   font-weight: 600;

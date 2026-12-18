@@ -271,6 +271,12 @@ export default async function TsePage({ params }: Props) {
               </tbody>
             </table>
           </div>
+          {/* Monatsdeckel (API: BILLING_MONTHLY_CAP_EUR), wie auf der Preiskarte. */}
+          <p className="tse-compare__note">
+            {t.rich("compare.capNote", {
+              faq: (chunks) => <Link href="/faq#monatsdeckel">{chunks}</Link>,
+            })}
+          </p>
         </section>
 
         {/* ---------- Betriebsarten ---------- */}

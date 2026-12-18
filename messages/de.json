@@ -460,9 +460,10 @@
         "cost": {
           "topic": "Kosten",
           "without": "TSE, Kassensoftware und Meldung getrennt organisieren und bezahlen",
-          "with": "25 € pro Event-Tag – Cloud-TSE und Kassenmeldung inklusive"
+          "with": "25 € pro Event-Tag, höchstens 149 € im Monat – Cloud-TSE und Kassenmeldung inklusive"
         }
-      }
+      },
+      "capNote": "Mehrtägiges Fest oder jedes Wochenende? Mehr als 149 € im Monat zahlst du nie – Cloud-TSE inklusive. <faq>So rechnet der Monatsdeckel</faq>"
     },
     "modes": {
       "titleL1": "Nicht jedes Fest",
@@ -535,7 +536,7 @@
             "with": "Bald automatisch über ELSTER – bis dahin alle Angaben für Mein ELSTER fertig in OpenEOS"
           },
           "cost": {
-            "with": "25 € pro Event-Tag – Cloud-TSE inklusive"
+            "with": "25 € pro Event-Tag, höchstens 149 € im Monat – Cloud-TSE inklusive"
           }
         }
       },
@@ -910,7 +911,7 @@
             "q": "Wie bekomme ich die Cloud-TSE?",
             "a": [
               "OpenEOS bindet eine zertifizierte Cloud-TSE an – du brauchst keine zusätzliche Hardware. Wählst du in Deutschland die Betriebsart „Alle Funktionen“ und schaltest eine Veranstaltung frei, richtet OpenEOS die TSE automatisch ein. Alle Geräte arbeiten dann als eine gemeinsame Kasse.",
-              "Die Cloud-TSE ist im Preis deines Event-Tags inklusive. Du brauchst dafür nur die Anschrift und die Steuernummer deiner Organisation – die USt-IdNr. allein reicht in Deutschland nicht. Die W-IdNr. kannst du optional ergänzen. Mehr zu den Betriebsarten in der <modesdocs>Dokumentation</modesdocs>.",
+              "Die Cloud-TSE ist im Preis deines Event-Tags inklusive. Mehrtägiges Fest oder jedes Wochenende? Mehr als 149 € im Monat zahlst du nie, auch mit Cloud-TSE. Du brauchst dafür nur die Anschrift und die Steuernummer deiner Organisation – die USt-IdNr. allein reicht in Deutschland nicht. Die W-IdNr. kannst du optional ergänzen. Mehr zu den Betriebsarten in der <modesdocs>Dokumentation</modesdocs>.",
               "Wie du deine Kassen beim Finanzamt meldest und was OpenEOS dir dabei abnimmt, steht unter <kassenmeldung>Kassenmeldung ans Finanzamt</kassenmeldung>.",
               "Wie das in drei Schritten abläuft, zeigt die Seite <launch>Cloud-TSE & Kassenmeldung</launch>."
             ],
@@ -1072,6 +1073,18 @@
                 "Biergarten von Mai bis September: höchstens 5 × 149 € = 745 €"
               ],
               "Geht eine Veranstaltung über einen Monatswechsel, zählt jeder Monat für sich. Hast du im selben Monat schon eine andere Veranstaltung gebucht, rechnen wir an, was du dort bezahlt hast – im Kaufdialog siehst du die Aufteilung je Monat. Der Starterbonus kommt auf den gedeckelten Betrag."
+            ]
+          },
+          "monatswechsel": {
+            "q": "Wie wird gerechnet, wenn eine Veranstaltung über den Monatswechsel geht?",
+            "a": [
+              "Jeder Event-Tag zählt in dem Kalendermonat, in dem er liegt. Die Nacht bis 6 Uhr gehört dabei noch zum Vortag – eine Silvesternacht bis 3 Uhr ist also ein Dezember-Tag. Der Monatsdeckel von 149 € gilt für jeden Monat für sich.",
+              [
+                "Beispiel: Ein Fest vom 30. Dezember bis 2. Januar hat 4 Event-Tage – 2 im Dezember und 2 im Januar.",
+                "Dezember: 2 × 25 € = 50 €, Januar: 2 × 25 € = 50 €, zusammen 100 €.",
+                "Hattest du im Dezember schon 5 Tage für 125 € gebucht, kostet der Dezember-Teil nur noch 24 € (bis 149 €) – der Januar bleibt bei 50 €."
+              ],
+              "Im Kaufdialog siehst du die Aufteilung je Monat, bevor du bezahlst. Ist ein Monat schon voll bezahlt, schaltest du weitere Veranstaltungen darin ohne Zahlung frei."
             ]
           },
           "event-tag": {
