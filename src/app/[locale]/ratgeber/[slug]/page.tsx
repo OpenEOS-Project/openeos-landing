@@ -6,6 +6,7 @@ import { ArrowLeft, Info } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ArrowIcon } from "@/components/ArrowIcon";
+import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 import { Link } from "@/i18n/navigation";
 import { SITE_URL, docsUrl, pageMetadata } from "@/lib/site";
 import {
@@ -235,6 +236,8 @@ export default async function ArticlePage({ params }: Props) {
                   </a>
                 </div>
               </aside>
+
+              <NewsletterSignup />
 
               <Link href={articlePath()} className="ratgeber-back">
                 <ArrowLeft aria-hidden="true" />

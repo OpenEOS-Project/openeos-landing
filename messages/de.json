@@ -623,7 +623,8 @@
     "tse": "Cloud-TSE & Kassenmeldung",
     "kmSoon": {
       "tse": "Cloud-TSE"
-    }
+    },
+    "newsletter": "Newsletter"
   },
   "legal": {
     "docs": {
@@ -1285,6 +1286,75 @@
       "text": "Bestellungen, Kasse, Belege und Auswertung in einem System – gemacht für Vereine, Feuerwehren und Veranstaltungen.",
       "try": "OpenEOS ausprobieren",
       "docs": "Zur Dokumentation"
+    }
+  },
+  "newsletter": {
+    "metaTitle": "Newsletter — OpenEOS",
+    "metaDescription": "Neue Funktionen, Ratgeber-Artikel und Saison-Erinnerungen von OpenEOS per E-Mail – du wählst die Themen.",
+    "titleL1": "Neues von OpenEOS",
+    "titleL2": "per E-Mail",
+    "sub": "Du wählst, worüber wir dir schreiben. Meist sind das ein paar Mails im Jahr – kein täglicher Strom.",
+    "topicsLabel": "Welche Themen?",
+    "topics": {
+      "releases": {
+        "title": "Neue Funktionen & Releases",
+        "hint": "Was neu ist in OpenEOS – neue Funktionen und Versionen."
+      },
+      "tips": {
+        "title": "Tipps & Ratgeber",
+        "hint": "Neue Ratgeber-Artikel und Anleitungen rund um Kasse und Vereinsfest."
+      },
+      "seasonal": {
+        "title": "Saison-Erinnerungen",
+        "hint": "Rechtzeitig vor der Festsaison und zum Jahresende: was jetzt zu tun ist."
+      }
+    },
+    "email": "E-Mail-Adresse",
+    "consent": "Ich möchte die ausgewählten Themen per E-Mail erhalten. Du bekommst zuerst eine E-Mail zur Bestätigung. Abbestellen geht jederzeit über den Link in jeder Mail. Mehr in der <privacy>Datenschutzerklärung</privacy>.",
+    "submit": "Kostenlos anmelden",
+    "account": "Du hast ein OpenEOS-Konto? Dann wählst du deine Themen auch in den <app>Kontoeinstellungen</app>.",
+    "successTitle": "Fast geschafft – schau in dein Postfach",
+    "successBody": "Wir haben dir eine E-Mail geschickt. Erst wenn du den Link darin anklickst, bist du angemeldet. Nichts angekommen? Schau im Spam-Ordner nach; der Link gilt sieben Tage.",
+    "compact": {
+      "title": "Keinen Ratgeber mehr verpassen",
+      "text": "Neue Artikel, Funktionen und Saison-Tipps per E-Mail – du wählst die Themen."
+    },
+    "errors": {
+      "emailRequired": "Bitte gib eine E-Mail-Adresse an.",
+      "emailInvalid": "Diese E-Mail-Adresse sieht nicht richtig aus.",
+      "topicsRequired": "Wähle mindestens ein Thema.",
+      "rateLimit": "Gerade kamen zu viele Anmeldungen. Bitte versuche es später erneut.",
+      "generic": "Das hat leider nicht geklappt. Bitte versuche es später erneut."
+    },
+    "confirm": {
+      "metaTitle": "Newsletter bestätigen — OpenEOS",
+      "title": "Anmeldung bestätigen",
+      "loading": "Einen Moment, wir bestätigen deine Anmeldung …",
+      "doneTitle": "Du bist angemeldet",
+      "doneBody": "Danke! Ab jetzt bekommst du diese Themen per E-Mail:",
+      "manage": "Themen ändern oder abbestellen",
+      "invalidTitle": "Dieser Link funktioniert nicht (mehr)",
+      "invalidBody": "Der Bestätigungslink ist abgelaufen, wurde schon benutzt oder ist unvollständig. Melde dich einfach noch einmal an.",
+      "again": "Zur Anmeldung"
+    },
+    "manage": {
+      "metaTitle": "Newsletter abbestellen — OpenEOS",
+      "title": "Deine Newsletter-Themen",
+      "sub": "Bestell einzelne Themen ab oder alle auf einmal.",
+      "loading": "Einen Moment …",
+      "subscribed": "Abonniert",
+      "notSubscribed": "Nicht abonniert",
+      "unsubscribe": "Abbestellen",
+      "unsubscribeAll": "Alle abbestellen",
+      "fromLink": "Aus diesem Thema kam die Mail.",
+      "doneTopic": "Erledigt: „{topic}“ ist abbestellt.",
+      "noneLeft": "Du bekommst keine Newsletter-Mails mehr von uns.",
+      "noneLeftHint": "Mails, die zu deinem Konto gehören (Rechnungen, Sicherheit, TSE, Änderungen der Rechtstexte), bekommst du weiterhin – sie sind kein Newsletter.",
+      "account": "Neue Themen abonnierst du in den <app>Kontoeinstellungen</app>.",
+      "resubscribe": "Doch wieder anmelden",
+      "invalidTitle": "Dieser Abmeldelink funktioniert nicht",
+      "invalidBody": "Der Link ist unvollständig oder ungültig. Nimm den Link aus einer unserer Mails oder schreib uns an hello@openeos.de – wir tragen dich dann von Hand aus.",
+      "back": "Zur Startseite"
     }
   }
 }
