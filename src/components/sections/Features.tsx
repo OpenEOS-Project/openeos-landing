@@ -28,10 +28,16 @@ import {
   UserCheck,
   Webhook,
 } from "lucide-react";
-import { kassenmeldungComingSoon, tseComingSoon } from "@/lib/tse-availability";
+import {
+  kassenmeldungComingSoon,
+  kmKey,
+  tseComingSoon,
+  tsePageAvailable,
+} from "@/lib/tse-availability";
 import { docsUrl } from "@/lib/site";
 import { ComingSoonBadge } from "@/components/ComingSoonBadge";
 import { Link } from "@/i18n/navigation";
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { FeatureStory, type StoryChapter, type StoryShot } from "./FeatureStory";
 
 /*
@@ -46,23 +52,45 @@ import { FeatureStory, type StoryChapter, type StoryShot } from "./FeatureStory"
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
-type ShotKey = "editor" | "shifts" | "pos" | "customer" | "station" | "floor" | "dashboard";
+type ShotKey =
+  | "editor"
+  | "shifts"
+  | "pos"
+  | "guest"
+  | "customer"
+  | "station"
+  | "settle"
+  | "audit"
+  | "dashboard";
 
 const SHOT_FILES: Record<ShotKey, string> = {
   editor: "tables-editor",
   shifts: "shifts",
   pos: "pos-order",
+  guest: "guest-shop",
   customer: "customer",
   station: "station",
-  floor: "pos-floor",
+  settle: "pos-settle",
+  audit: "cash-audit",
   dashboard: "dashboard",
 };
+
+/* Hochformat vom Handy (390x844, dreifach); alle anderen 2400x1500. */
+const SHOT_SIZES: Partial<Record<ShotKey, [number, number]>> = {
+  guest: [1170, 2532],
+};
+
+/* Den Online-Shop gibt es nur auf Deutsch: Auch die englische Seite
+   zeigt ihn so, wie Gäste ihn sehen. */
+const SHOT_GERMAN_ONLY: ShotKey[] = ["guest"];
 
 type ChapterDef = {
   key: "prep" | "open" | "self" | "kitchen" | "close" | "after";
   shot: ShotKey;
   frame: StoryShot["frame"];
   extra?: ShotKey;
+  /** Rahmen des zweiten Bilds, sonst „browser“. */
+  extraFrame?: StoryShot["frame"];
   comic?: number;
   chips: [string, Icon][];
 };
@@ -95,8 +123,10 @@ const CHAPTERS: ChapterDef[] = [
   },
   {
     key: "self",
-    shot: "customer",
-    frame: "monitor",
+    shot: "guest",
+    frame: "phone",
+    extra: "customer",
+    extraFrame: "monitor",
     comic: 3,
     chips: [
       ["qr", QrCode],
@@ -117,8 +147,10 @@ const CHAPTERS: ChapterDef[] = [
   },
   {
     key: "close",
-    shot: "floor",
+    shot: "settle",
     frame: "tablet",
+    extra: "audit",
+    extraFrame: "tablet",
     comic: 5,
     chips: [
       ["waiters", UserCheck],
@@ -157,19 +189,27 @@ export function Features() {
   const locale = useLocale();
   const lang = locale === "en" ? "en" : "de";
 
-  const shot = (key: ShotKey, frame: StoryShot["frame"]): StoryShot => ({
-    src: `/screens/${lang}/${SHOT_FILES[key]}.webp`,
-    alt: tScreens(`items.${key}.alt`),
-    frame,
-  });
+  const shot = (key: ShotKey, frame: StoryShot["frame"]): StoryShot => {
+    const [width, height] = SHOT_SIZES[key] ?? [2400, 1500];
+    const dir = SHOT_GERMAN_ONLY.includes(key) ? "de" : lang;
+    return {
+      src: `/screens/${dir}/${SHOT_FILES[key]}.webp`,
+      alt: tScreens(`items.${key}.alt`),
+      frame,
+      width,
+      height,
+    };
+  };
 
-  const anySoon = tseComingSoon || kassenmeldungComingSoon;
+  // Cloud-TSE noch nicht da: „beides in Kürze“; nur die Kassenmeldung
+  // fehlt: `kmSoon.intro` (TSE jetzt, Meldung folgt).
+  const intro = tseComingSoon ? "compliance.introSoon" : kmKey("compliance.intro", t.has);
 
   const compliance: ReactNode = (
     <div className="story-compliance">
       <h4 className="story-compliance__title">{t("compliance.title")}</h4>
       <p className="story-compliance__intro">
-        {t(anySoon ? "compliance.introSoon" : "compliance.intro")}
+        {t(intro)}
       </p>
       <ul className="story-compliance__list">
         <li>
@@ -212,6 +252,12 @@ export function Features() {
           ["cashbook", BookOpen, t("compliance.chips.cashbook")],
         ]}
       />
+      {tsePageAvailable && (
+        <Link href="/tse" className="btn btn--light story-compliance__more">
+          <span>{t("compliance.more")}</span>
+          <ArrowIcon />
+        </Link>
+      )}
     </div>
   );
 
@@ -219,7 +265,7 @@ export function Features() {
     id: c.key,
     time: t(`chapters.${c.key}.time`),
     shot: shot(c.shot, c.frame),
-    extra: c.extra ? shot(c.extra, "browser") : undefined,
+    extra: c.extra ? shot(c.extra, c.extraFrame ?? "browser") : undefined,
     comic: c.comic ? `/comic/panel-${c.comic}.webp` : undefined,
     body: (
       <>

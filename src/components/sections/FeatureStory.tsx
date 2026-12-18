@@ -25,7 +25,10 @@ import {
 export type StoryShot = {
   src: string;
   alt: string;
-  frame: "tablet" | "monitor" | "browser";
+  frame: "tablet" | "monitor" | "browser" | "phone";
+  /** Pixelmaße der Datei; das Seitenverhältnis bestimmt den Bildschirm. */
+  width: number;
+  height: number;
 };
 
 export type StoryChapter = {
@@ -73,12 +76,12 @@ function Device({
           <span>app.openeos.de</span>
         </div>
       )}
-      <div className="sframe__screen">
+      <div className="sframe__screen" style={{ aspectRatio: `${shot.width} / ${shot.height}` }}>
         <Image
           src={shot.src}
           alt={shot.alt}
-          width={2400}
-          height={1500}
+          width={shot.width}
+          height={shot.height}
           sizes={sizes}
           loading="lazy"
         />
@@ -121,6 +124,7 @@ function StageSlide({
       className="stage__slide"
       style={{ opacity, zIndex: count - index }}
       data-frame={chapter.shot.frame}
+      data-extra={chapter.extra?.frame}
     >
       {chapter.comic && (
         <motion.div className="stage__comic" style={{ y: comicY }}>
@@ -207,7 +211,7 @@ export function FeatureStory({ chapters, label }: { chapters: StoryChapter[]; la
               </span>
               {chapter.time}
             </p>
-            <figure className="story-chapter__figure">
+            <figure className="story-chapter__figure" data-frame={chapter.shot.frame}>
               <Device shot={chapter.shot} sizes={SIZES_INLINE} />
               {chapter.extra && (
                 <Device

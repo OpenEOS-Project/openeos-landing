@@ -11,6 +11,8 @@ import { SITE_URL, docsUrl, pageMetadata } from "@/lib/site";
 import {
   RSS_PATH,
   articlePath,
+  articleSeoTitle,
+  extractFaq,
   formatArticleDate,
   getArticle,
   listArticles,
@@ -45,7 +47,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const meta = await pageMetadata({
     locale: "de",
     path,
-    title: `${article.title} — OpenEOS`,
+    /* Hoechstens 60 Zeichen: seoTitle, sonst Titel mit oder ohne
+       „— OpenEOS“ (lib/ratgeber/core.mjs). */
+    title: articleSeoTitle(article),
     description: article.description,
   });
   meta.alternates = {
@@ -59,6 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: article.title,
     url: path,
     publishedTime: article.date,
+    modifiedTime: article.updated ?? article.date,
     authors: [article.author],
     tags: article.tags,
   };
@@ -78,26 +83,59 @@ export default async function ArticlePage({ params }: Props) {
   const { html, toc } = renderArticle(article.body, { table: t("table"), newTab: t("newTab") });
   const url = `${SITE_URL}${articlePath(slug)}`;
 
+  const modified = article.updated ?? article.date;
+  const faq = extractFaq(article.body);
+
+  /* Strukturierte Daten: Artikel, Brotkrumen und – falls der Text einen
+     Abschnitt „Häufige Fragen“ hat – die Fragen als FAQPage. */
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: article.title,
-    description: article.description,
-    datePublished: article.date,
-    dateModified: article.date,
-    inLanguage: "de",
-    keywords: article.tags.join(", "),
-    url,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    image: `${SITE_URL}/og-image.png`,
-    author: { "@type": "Person", name: article.author },
-    publisher: {
-      "@type": "Organization",
-      name: "LUXCODE by Lukas Lukic-Spitznagel",
-      url: "https://luxcode.io",
-      brand: { "@type": "Brand", name: "OpenEOS", url: SITE_URL },
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo_dark_trans.png` },
-    },
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: article.seoTitle ?? article.title,
+        alternativeHeadline: article.seoTitle ? article.title : undefined,
+        description: article.description,
+        datePublished: article.date,
+        dateModified: modified,
+        inLanguage: "de",
+        keywords: article.tags.join(", "),
+        url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        image: `${SITE_URL}/og-image.png`,
+        author: { "@type": "Person", name: article.author },
+        publisher: {
+          "@type": "Organization",
+          name: "LUXCODE by Lukas Lukic-Spitznagel",
+          url: "https://luxcode.io",
+          brand: { "@type": "Brand", name: "OpenEOS", url: SITE_URL },
+          logo: { "@type": "ImageObject", url: `${SITE_URL}/logo_dark_trans.png` },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "OpenEOS", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Ratgeber", item: `${SITE_URL}${articlePath()}` },
+          { "@type": "ListItem", position: 3, name: article.title, item: url },
+        ],
+      },
+      ...(faq.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              inLanguage: "de",
+              mainEntity: faq.map(({ question, answer }) => ({
+                "@type": "Question",
+                name: question,
+                acceptedAnswer: { "@type": "Answer", text: answer },
+              })),
+            },
+          ]
+        : []),
+    ],
   };
 
   return (
@@ -139,6 +177,20 @@ export default async function ArticlePage({ params }: Props) {
               </p>
               <p className="ratgeber-meta">
                 <time dateTime={article.date}>{formatArticleDate(article.date, locale)}</time>
+                {article.updated && article.updated !== article.date && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {t.rich("updated", {
+                        date: () => (
+                          <time dateTime={article.updated}>
+                            {formatArticleDate(article.updated!, locale)}
+                          </time>
+                        ),
+                      })}
+                    </span>
+                  </>
+                )}
                 <span aria-hidden="true">·</span>
                 <span>{t("author", { author: article.author })}</span>
                 <span aria-hidden="true">·</span>
