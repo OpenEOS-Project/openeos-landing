@@ -2347,6 +2347,176 @@
   color: var(--mute, #5b6159);
 }
 
+/* ---------- Newsletter ----------
+   Seite /newsletter, Bestaetigen, Abmelden und die kompakte Anmeldung
+   unter Ratgeber-Artikeln. Felder, Fehler und Erfolg wie beim Feedback
+   (Klasse .feedback am Rahmen). */
+.landing .newsletter__topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+/* Die ganze Kachel ist das Ziel; das Kaestchen bleibt sichtbar, damit
+   man sieht: nichts ist vorausgewaehlt. */
+.landing .newsletter__topic {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.landing .newsletter__topic input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--green-ink);
+}
+.landing .newsletter__topic:hover {
+  border-color: color-mix(in oklab, var(--green-ink) 40%, transparent);
+}
+.landing .newsletter__topic:has(input:focus-visible) {
+  outline: 2px solid var(--green-ink);
+  outline-offset: 2px;
+}
+.landing .newsletter__topic.is-active {
+  border-color: var(--green-ink);
+  background: color-mix(in oklab, var(--green) 12%, transparent);
+}
+.landing .newsletter__topic-text {
+  display: grid;
+  gap: 3px;
+}
+.landing .newsletter .feedback__kinds .field__error,
+.landing .newsletter-box .feedback__kinds .field__error {
+  display: block;
+  margin-top: 8px;
+}
+.landing .newsletter__consent,
+.landing .newsletter__account {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--mute, #5b6159);
+}
+.landing .newsletter__consent a,
+.landing .newsletter__account a,
+.landing .newsletter__link {
+  color: var(--green-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.landing .newsletter__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.landing .newsletter__status {
+  margin: 40px 0 0;
+  color: var(--mute, #5b6159);
+}
+.landing .newsletter__problem {
+  margin-top: 40px;
+  max-width: var(--measure);
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.landing .newsletter__list {
+  margin: 4px 0 6px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+.landing .newsletter__manage {
+  max-width: var(--measure);
+  margin-top: 32px;
+  display: grid;
+  gap: 22px;
+}
+.landing .newsletter__notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--green) 16%, transparent);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.landing .newsletter__notice p { margin: 0; }
+.landing .newsletter__notice p + p { margin-top: 6px; color: var(--mute, #5b6159); }
+.landing .newsletter__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+}
+.landing .newsletter__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 12px;
+  border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+}
+.landing .newsletter__row.is-highlight {
+  background: color-mix(in oklab, var(--green) 10%, transparent);
+  box-shadow: inset 3px 0 0 var(--green-ink);
+}
+.landing .newsletter__row-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.landing .newsletter__row-flag {
+  font: 500 11px var(--f-mono, ui-monospace, monospace);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--green-ink);
+}
+.landing .newsletter__row-state {
+  flex: none;
+  font-size: 13px;
+  color: var(--mute-2, #8a8f86);
+}
+.landing .newsletter__row-btn { flex: none; }
+@media (max-width: 540px) {
+  .landing .newsletter__row { flex-direction: column; align-items: stretch; }
+  .landing .newsletter__row-state { align-self: flex-start; }
+  .landing .newsletter__actions .btn { width: 100%; }
+}
+
+/* Kompakt unter Ratgeber-Artikeln: heller Kasten nach der dunklen
+   Einladung zur App, ohne den Seitenabstand von .feedback. */
+.landing .feedback.newsletter-box {
+  margin: 0 0 32px;
+  padding: clamp(22px, 3.5vw, 32px);
+  border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  border-radius: var(--r-lg);
+}
+.landing .newsletter-box__title {
+  margin: 0 0 6px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.landing .newsletter-box__text {
+  margin: 0;
+  color: var(--mute, #5b6159);
+}
+.landing .newsletter__form--compact { margin-top: 20px; gap: 16px; }
+.landing .newsletter__form--compact .newsletter__topics {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.landing .newsletter-box .feedback__done { margin-top: 20px; }
+
 /* ===================== BILDSCHIRMFOTOS =====================
    Die Aufnahmen tragen den Abschnitt, der Text ordnet sie nur ein. */
 .landing .screens {

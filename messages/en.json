@@ -623,7 +623,8 @@
     "tse": "Cloud TSE & notification",
     "kmSoon": {
       "tse": "Cloud TSE"
-    }
+    },
+    "newsletter": "Newsletter"
   },
   "legal": {
     "docs": {
@@ -1286,6 +1287,75 @@
       "text": "Orders, checkout, receipts and reports in one system – made for clubs, fire brigades and events.",
       "try": "Try OpenEOS",
       "docs": "Go to the documentation"
+    }
+  },
+  "newsletter": {
+    "metaTitle": "Newsletter — OpenEOS",
+    "metaDescription": "New features, guides and seasonal reminders from OpenEOS by email – you choose the topics.",
+    "titleL1": "News from OpenEOS",
+    "titleL2": "by email",
+    "sub": "You choose what we write to you about. Usually that's a few emails a year – no daily stream.",
+    "topicsLabel": "Which topics?",
+    "topics": {
+      "releases": {
+        "title": "New features & releases",
+        "hint": "What's new in OpenEOS – new features and versions."
+      },
+      "tips": {
+        "title": "Tips & guides",
+        "hint": "New guide articles and how-tos around checkout and club events (mostly in German)."
+      },
+      "seasonal": {
+        "title": "Seasonal reminders",
+        "hint": "Ahead of the festival season and at year-end: what to do now."
+      }
+    },
+    "email": "Email address",
+    "consent": "I'd like to receive the selected topics by email. You'll first get an email to confirm. You can unsubscribe at any time via the link in every email. More in the <privacy>privacy policy</privacy>.",
+    "submit": "Sign up for free",
+    "account": "Have an OpenEOS account? You can also choose your topics in your <app>account settings</app>.",
+    "successTitle": "Almost done – check your inbox",
+    "successBody": "We've sent you an email. You're only signed up once you click the link in it. Nothing arrived? Check your spam folder; the link is valid for seven days.",
+    "compact": {
+      "title": "Never miss a guide",
+      "text": "New articles, features and seasonal tips by email – you choose the topics."
+    },
+    "errors": {
+      "emailRequired": "Please enter an email address.",
+      "emailInvalid": "This email address doesn't look right.",
+      "topicsRequired": "Choose at least one topic.",
+      "rateLimit": "Too many sign-ups right now. Please try again later.",
+      "generic": "Sorry, that didn't work. Please try again later."
+    },
+    "confirm": {
+      "metaTitle": "Confirm newsletter — OpenEOS",
+      "title": "Confirm sign-up",
+      "loading": "One moment, we're confirming your sign-up …",
+      "doneTitle": "You're signed up",
+      "doneBody": "Thanks! From now on you'll get these topics by email:",
+      "manage": "Change topics or unsubscribe",
+      "invalidTitle": "This link doesn't work (anymore)",
+      "invalidBody": "The confirmation link has expired, was already used or is incomplete. Just sign up again.",
+      "again": "Sign up"
+    },
+    "manage": {
+      "metaTitle": "Unsubscribe newsletter — OpenEOS",
+      "title": "Your newsletter topics",
+      "sub": "Unsubscribe from single topics or from all at once.",
+      "loading": "One moment …",
+      "subscribed": "Subscribed",
+      "notSubscribed": "Not subscribed",
+      "unsubscribe": "Unsubscribe",
+      "unsubscribeAll": "Unsubscribe from all",
+      "fromLink": "You came here via this link.",
+      "doneTopic": "Done: “{topic}” is unsubscribed.",
+      "noneLeft": "You won't get any newsletter emails from us anymore.",
+      "noneLeftHint": "Emails that belong to your account (invoices, security, TSE, changes to the legal terms) keep coming – they're not a newsletter.",
+      "account": "Subscribe to new topics in your <app>account settings</app>.",
+      "resubscribe": "Sign up again",
+      "invalidTitle": "This unsubscribe link doesn't work",
+      "invalidBody": "The link is incomplete or invalid. Use the link from one of our emails or write to hello@openeos.de – we'll remove you by hand.",
+      "back": "Back to the homepage"
     }
   }
 }

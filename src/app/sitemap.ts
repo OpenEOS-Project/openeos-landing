@@ -13,6 +13,7 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
   { path: "/ratgeber", priority: 0.6, changeFrequency: "weekly" },
   { path: "/feedback", priority: 0.4, changeFrequency: "yearly" },
+  { path: "/newsletter", priority: 0.4, changeFrequency: "yearly" },
   { path: "/impressum", priority: 0.2, changeFrequency: "yearly" },
   { path: "/datenschutz", priority: 0.2, changeFrequency: "yearly" },
   { path: "/agb", priority: 0.2, changeFrequency: "yearly" },
