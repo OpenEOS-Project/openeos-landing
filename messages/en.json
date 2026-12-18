@@ -1172,7 +1172,7 @@
     "titleL1": "Your data,",
     "titleL2": "your switch",
     "sub": "Information under the EU Data Act (Regulation (EU) 2023/2854) about OpenEOS as a cloud service: locations, protection against third-country access, export formats and switching providers.",
-    "stand": "As of 18 November 2026",
+    "stand": "As of 18 December 2026",
     "note": "This page summarizes the information in plain language. The binding documents are the <agb>terms (AGB)</agb> (clause 10) and the <avv>data processing agreement</avv> (annex 2 with the list of subprocessors), both in German.",
     "toc": "On this page",
     "provider": {
@@ -1188,7 +1188,7 @@
       "colLocation": "Location",
       "rows": {
         "hosting": [
-          "Running the software (servers, database, files)",
+          "Running the software (servers, database, files) and write-protected long-term archive of the tax archive (S3 object storage)",
           "IONOS SE, Montabaur (Germany)",
           "Data centers in Germany"
         ],
@@ -1209,8 +1209,8 @@
         ],
         "tse": [
           "Cloud TSE – only if you use it",
-          "Swissbit AG, Bronschhofen (Switzerland; EU adequacy decision)",
-          "Germany, according to the provider"
+          "Swissbit AG, Bronschhofen (Switzerland; EU adequacy decision), and Swissbit Germany AG, Berlin",
+          "EU/EEA by contract: Google Cloud (web services), data centre in Germany (signing)"
         ],
         "cdn": [
           "DNS and upstream service (routing, caching, protection against overload attacks)",
@@ -1223,7 +1223,7 @@
           "EU data region"
         ]
       },
-      "outro": "Cloudflare and Sentry are based in the USA and are therefore also subject to US law. The European Commission's standard contractual clauses and the EU-US Data Privacy Framework apply to both. All other processing takes place in the EU or EEA. The current list is in the <avv>data processing agreement, annex B</avv>."
+      "outro": "Cloudflare and Sentry are based in the USA and are therefore also subject to US law. Swissbit runs the cloud TSE in the EU at Google Cloud EMEA Limited (Ireland), whose parent company is based in the USA. The European Commission's standard contractual clauses and the EU-US Data Privacy Framework apply to both. All other processing takes place in the EU or EEA. The current list is in the <avv>data processing agreement, annex B</avv>."
     },
     "protection": {
       "title": "Protection against third-country access",
