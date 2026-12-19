@@ -1172,7 +1172,7 @@
     "titleL1": "Deine Daten,",
     "titleL2": "dein Wechsel",
     "sub": "Angaben nach dem EU Data Act (Verordnung (EU) 2023/2854) zu OpenEOS als Cloud-Dienst: Standorte, Schutz vor Zugriffen aus Drittstaaten, Exportformate und Anbieterwechsel.",
-    "stand": "Stand: 18. November 2026",
+    "stand": "Stand: 18. Dezember 2026",
     "note": "Diese Seite fasst die Angaben verständlich zusammen. Verbindlich sind die <agb>AGB</agb> (Ziffer 10) und der <avv>Auftragsverarbeitungsvertrag</avv> (Anlage 2 mit der Liste der Unterauftragsverarbeiter).",
     "toc": "Auf dieser Seite",
     "provider": {
@@ -1188,7 +1188,7 @@
       "colLocation": "Standort",
       "rows": {
         "hosting": [
-          "Betrieb der Software (Server, Datenbank, Dateien)",
+          "Betrieb der Software (Server, Datenbank, Dateien) und unveränderbares Langzeitarchiv des Steuerarchivs (S3 Object Storage)",
           "IONOS SE, Montabaur (Deutschland)",
           "Rechenzentren in Deutschland"
         ],
@@ -1209,8 +1209,8 @@
         ],
         "tse": [
           "Cloud-TSE – nur wenn du sie nutzt",
-          "Swissbit AG, Bronschhofen (Schweiz; Angemessenheitsbeschluss der EU-Kommission)",
-          "nach Angabe des Anbieters Deutschland"
+          "Swissbit AG, Bronschhofen (Schweiz; Angemessenheitsbeschluss der EU-Kommission), und Swissbit Germany AG, Berlin",
+          "EU/EWR laut Vertrag: Google Cloud (Webdienste), Rechenzentrum in Deutschland (Signatur)"
         ],
         "cdn": [
           "DNS und vorgeschalteter Dienst (Weiterleitung, Zwischenspeicher, Schutz vor Überlastungsangriffen)",
@@ -1223,7 +1223,7 @@
           "EU-Datenregion"
         ]
       },
-      "outro": "Cloudflare und Sentry haben ihren Sitz in den USA und unterliegen damit auch dem Recht der USA. Für beide gelten die Standardvertragsklauseln der EU-Kommission und das EU-US Data Privacy Framework. Alle anderen Verarbeitungen finden in der EU bzw. im EWR statt. Die jeweils aktuelle Liste steht im <avv>Auftragsverarbeitungsvertrag, Anhang B</avv>."
+      "outro": "Cloudflare und Sentry haben ihren Sitz in den USA und unterliegen damit auch dem Recht der USA. Swissbit betreibt die Cloud-TSE in der EU bei Google Cloud EMEA Limited (Irland), deren Konzernmutter ihren Sitz in den USA hat. Für beide gelten die Standardvertragsklauseln der EU-Kommission und das EU-US Data Privacy Framework. Alle anderen Verarbeitungen finden in der EU bzw. im EWR statt. Die jeweils aktuelle Liste steht im <avv>Auftragsverarbeitungsvertrag, Anhang B</avv>."
     },
     "protection": {
       "title": "Schutz vor Zugriffen aus Drittstaaten",
