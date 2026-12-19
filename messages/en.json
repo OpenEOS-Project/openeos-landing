@@ -1313,7 +1313,7 @@
     "email": "Email address",
     "consent": "I'd like to receive the selected topics by email. You'll first get an email to confirm. You can unsubscribe at any time via the link in every email. More in the <privacy>privacy policy</privacy>.",
     "submit": "Sign up for free",
-    "account": "Have an OpenEOS account? You can also choose your topics in your <app>account settings</app>.",
+    "account": "Have an OpenEOS account? You can also choose your topics in your <app>notification settings</app>.",
     "successTitle": "Almost done – check your inbox",
     "successBody": "We've sent you an email. You're only signed up once you click the link in it. Nothing arrived? Check your spam folder; the link is valid for seven days.",
     "compact": {
@@ -1351,7 +1351,7 @@
       "doneTopic": "Done: “{topic}” is unsubscribed.",
       "noneLeft": "You won't get any newsletter emails from us anymore.",
       "noneLeftHint": "Emails that belong to your account (invoices, security, TSE, changes to the legal terms) keep coming – they're not a newsletter.",
-      "account": "Subscribe to new topics in your <app>account settings</app>.",
+      "account": "Subscribe to new topics in your <app>notification settings</app>.",
       "resubscribe": "Sign up again",
       "invalidTitle": "This unsubscribe link doesn't work",
       "invalidBody": "The link is incomplete or invalid. Use the link from one of our emails or write to hello@openeos.de – we'll remove you by hand.",
