@@ -134,6 +134,7 @@
     "devicePicker": "Kasse 03",
     "deviceLocation": "Zelt A · openeos",
     "pillVersion": "Version {version} jetzt verfügbar",
+    "pillDate": "Neu seit {date}",
     "receiptPaid": "✓ BEZAHLT · SumUp",
     "receiptPending": "— SumUp · Kontaktlos —",
     "receiptThanks": "openeos.de · danke! 🍻",

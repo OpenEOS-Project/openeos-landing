@@ -1,9 +1,10 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { HeroDemo } from "./HeroDemo";
 import { ContactTrigger } from "@/components/ContactTrigger";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Link } from "@/i18n/navigation";
 import { kmKey, tseLaunchSpotlight } from "@/lib/tse-availability";
+import { formatDay, type Release } from "@/lib/release.mjs";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
 
@@ -12,8 +13,16 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
  * Badge steht im serverseitig gerenderten Kopf, und ein zweiter Abruf an
  * derselben Stelle waere nur eine zweite Gelegenheit zu scheitern.
  */
-export function Hero({ version }: { version: string | null }) {
+export function Hero({ release }: { release: Release | null }) {
   const t = useTranslations("hero");
+  const locale = useLocale();
+  /* Seit 2.0 gibt es keine Nummern mehr, sondern fortlaufende
+     Veröffentlichungen mit Datum: „Neu seit 19. Dezember“. */
+  const pill = !release
+    ? t("pill")
+    : release.art === "date"
+      ? t("pillDate", { date: formatDay(release.datum, locale, { jahr: false }) })
+      : t("pillVersion", { version: release.version });
 
   return (
     <section className="hero" id="top">
@@ -29,12 +38,13 @@ export function Hero({ version }: { version: string | null }) {
               <ArrowIcon />
             </Link>
           ) : (
-            <div className="pill">
+            <Link href="/changelog" className="pill pill--link">
               <span className="pill__dot" />
-              {/* Ohne erreichbare API lieber der Satz ohne Nummer als eine
-                  veraltete Nummer. */}
-              <span>{version ? t("pillVersion", { version }) : t("pill")}</span>
-            </div>
+              {/* Ohne erreichbare API lieber der Satz ohne Datum als ein
+                  veraltetes. */}
+              <span>{pill}</span>
+              <ArrowIcon />
+            </Link>
           )}
 
           <h1 className="hero__title">
