@@ -1312,7 +1312,7 @@
     "email": "E-Mail-Adresse",
     "consent": "Ich möchte die ausgewählten Themen per E-Mail erhalten. Du bekommst zuerst eine E-Mail zur Bestätigung. Abbestellen geht jederzeit über den Link in jeder Mail. Mehr in der <privacy>Datenschutzerklärung</privacy>.",
     "submit": "Kostenlos anmelden",
-    "account": "Du hast ein OpenEOS-Konto? Dann wählst du deine Themen auch in den <app>Kontoeinstellungen</app>.",
+    "account": "Du hast ein OpenEOS-Konto? Dann wählst du deine Themen auch in den <app>Benachrichtigungs-Einstellungen</app> deines Kontos.",
     "successTitle": "Fast geschafft – schau in dein Postfach",
     "successBody": "Wir haben dir eine E-Mail geschickt. Erst wenn du den Link darin anklickst, bist du angemeldet. Nichts angekommen? Schau im Spam-Ordner nach; der Link gilt sieben Tage.",
     "compact": {
@@ -1350,7 +1350,7 @@
       "doneTopic": "Erledigt: „{topic}“ ist abbestellt.",
       "noneLeft": "Du bekommst keine Newsletter-Mails mehr von uns.",
       "noneLeftHint": "Mails, die zu deinem Konto gehören (Rechnungen, Sicherheit, TSE, Änderungen der Rechtstexte), bekommst du weiterhin – sie sind kein Newsletter.",
-      "account": "Neue Themen abonnierst du in den <app>Kontoeinstellungen</app>.",
+      "account": "Neue Themen abonnierst du in den <app>Benachrichtigungs-Einstellungen</app> deines Kontos.",
       "resubscribe": "Doch wieder anmelden",
       "invalidTitle": "Dieser Abmeldelink funktioniert nicht",
       "invalidBody": "Der Link ist unvollständig oder ungültig. Nimm den Link aus einer unserer Mails oder schreib uns an hello@openeos.de – wir tragen dich dann von Hand aus.",
