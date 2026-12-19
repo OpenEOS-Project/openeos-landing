@@ -1,3 +1,5 @@
+import { latestRelease, type Release, type ReleaseArt } from './release.mjs';
+
 export type ChangelogArt = 'neu' | 'verbessert' | 'behoben';
 
 export interface ChangelogEintrag {
@@ -5,8 +7,15 @@ export interface ChangelogEintrag {
   art: ChangelogArt;
   titel: { de: string; en: string };
   text: { de: string; en: string };
-  /** Veroeffentlichung, in der dieser Eintrag erschienen ist. */
+  /**
+   * Veroeffentlichung, in der dieser Eintrag erschienen ist: '2.0' bis zur
+   * Umstellung auf fortlaufende Veroeffentlichungen, danach das Datum
+   * ('2026.12.19'). Aeltere APIs liefern dort noch null — siehe
+   * releaseOf in release.mjs.
+   */
   version: string | null;
+  /** 'legacy' oder 'date'; fehlt bei aelteren APIs. */
+  versionType?: ReleaseArt | null;
 }
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -48,7 +57,7 @@ export async function holeChangelog(): Promise<ChangelogEintrag[]> {
 
 /**
  * Die zuletzt veroeffentlichte Version — fuer das Badge im Kopf der
- * Startseite.
+ * Startseite: bis 2.0 eine Nummer, seither der Tag der Veroeffentlichung.
  *
  * Anders als die Liste selbst darf dieser Wert zwischengespeichert
  * werden: er aendert sich nur bei einer Veroeffentlichung, und die
@@ -58,7 +67,7 @@ export async function holeChangelog(): Promise<ChangelogEintrag[]> {
  * Ohne Antwort bleibt der Rueckgabewert leer und das Badge faellt auf
  * seinen Text ohne Nummer zurueck — lieber keine Zahl als eine falsche.
  */
-export async function holeAktuelleVersion(): Promise<string | null> {
+export async function holeAktuelleVersion(): Promise<Release | null> {
   if (!API_URL) {
     console.error('NEXT_PUBLIC_API_URL fehlt — Badge bleibt ohne Version.');
     return null;
@@ -74,7 +83,7 @@ export async function holeAktuelleVersion(): Promise<string | null> {
     }
 
     const json = await res.json();
-    return json?.data?.latestVersion ?? null;
+    return latestRelease(json?.data);
   } catch (fehler) {
     console.error('Version nicht abrufbar:', (fehler as Error).message);
     return null;

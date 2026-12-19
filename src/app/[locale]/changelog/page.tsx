@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { holeChangelog, type ChangelogArt, type ChangelogEintrag } from '@/lib/changelog-api';
+import { formatDay, releaseOf } from '@/lib/release.mjs';
 
 /* Bei jedem Aufruf frisch holen statt einmal beim Bauen.
    Statisch erzeugt fror die Seite den Stand des Build-Zeitpunkts ein —
@@ -52,11 +53,6 @@ export default async function ChangelogPage({
   const eintraege = await holeChangelog();
 
   const sprache = locale === 'en' ? 'en' : 'de';
-  const datumFormat = new Intl.DateTimeFormat(sprache === 'en' ? 'en-GB' : 'de-DE', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
 
   return (
     <>
@@ -71,28 +67,34 @@ export default async function ChangelogPage({
           </header>
 
           <div className="changelog__list">
-            {nachDatum(eintraege).map(([datum, eintraege]) => (
-              <section key={datum} className="changelog__group">
-                <h2 className="changelog__date">
-                  <time dateTime={datum}>{datumFormat.format(new Date(datum))}</time>
-                  {eintraege[0]?.version && (
-                    <span className="changelog__version">
-                      {t('version', { version: eintraege[0].version })}
-                    </span>
-                  )}
-                </h2>
+            {nachDatum(eintraege).map(([datum, eintraege]) => {
+              /* Bis 2.0 steht die alte Nummer neben dem Tag. Seitdem ist
+                 der Tag selbst die Version (fortlaufende Veröffentlichung),
+                 eine zweite Angabe daneben wäre doppelt. */
+              const release = releaseOf(eintraege[0]);
+              return (
+                <section key={datum} className="changelog__group">
+                  <h2 className="changelog__date">
+                    <time dateTime={datum}>{formatDay(datum, sprache)}</time>
+                    {release?.art === 'legacy' && (
+                      <span className="changelog__version">
+                        {t('version', { version: release.version })}
+                      </span>
+                    )}
+                  </h2>
 
-                <div className="changelog__entries">
-                  {eintraege.map((eintrag) => (
-                    <article key={eintrag.titel.de} className="changelog__entry">
-                      <span className={ART_KLASSE[eintrag.art]}>{t(`kinds.${eintrag.art}`)}</span>
-                      <h3 className="changelog__title">{eintrag.titel[sprache]}</h3>
-                      <p className="changelog__text">{eintrag.text[sprache]}</p>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            ))}
+                  <div className="changelog__entries">
+                    {eintraege.map((eintrag) => (
+                      <article key={eintrag.titel.de} className="changelog__entry">
+                        <span className={ART_KLASSE[eintrag.art]}>{t(`kinds.${eintrag.art}`)}</span>
+                        <h3 className="changelog__title">{eintrag.titel[sprache]}</h3>
+                        <p className="changelog__text">{eintrag.text[sprache]}</p>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
           </div>
 
           <p className="changelog__foot">

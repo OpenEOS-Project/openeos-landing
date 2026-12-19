@@ -134,6 +134,7 @@
     "devicePicker": "POS 03",
     "deviceLocation": "Tent A · openeos",
     "pillVersion": "Version {version} out now",
+    "pillDate": "New since {date}",
     "receiptPaid": "✓ PAID · SumUp",
     "receiptPending": "— SumUp · Contactless —",
     "receiptThanks": "openeos.de · thank you! 🍻",

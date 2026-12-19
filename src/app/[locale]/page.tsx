@@ -48,7 +48,7 @@ export default async function HomePage({
 
   /* Beides nebeneinander statt nacheinander — zwei Abrufe an dieselbe
      API, die nichts voneinander wissen. */
-  const [pricingData, version] = await Promise.all([
+  const [pricingData, release] = await Promise.all([
     fetchPricingData(),
     holeAktuelleVersion(),
   ]);
@@ -57,7 +57,7 @@ export default async function HomePage({
     <>
       <Header />
       <main>
-        <Hero version={version} />
+        <Hero release={release} />
         {tseLaunchSpotlight && <TseSpotlight />}
         <Features />
         <Pricing pricingData={pricingData} />
