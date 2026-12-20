@@ -3,7 +3,22 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+// Security headers for every page. X-Frame-Options SAMEORIGIN blocks
+// framing by other sites but keeps same-origin framing possible. No
+// Content-Security-Policy yet (would need a Report-Only phase first).
+const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   /* Die Rechtstexte stehen unter ihren deutschen Adressen (/agb, /avv,
      /datenschutz, /impressum) — andere Teile von OpenEOS verlinken
      darauf. Die frueheren englischen Routen leiten dauerhaft weiter,
