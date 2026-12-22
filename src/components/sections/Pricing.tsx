@@ -8,36 +8,9 @@ import { NewBadge } from "@/components/NewBadge";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
 
-export interface PricingPackage {
-  slug: string;
-  name: string;
-  credits: number;
-  price: number;
-  savingsPercent: number;
-}
-
-export interface PricingSubscription {
-  name: string;
-  description: string | null;
-  priceMonthly: number;
-}
-
-export interface PricingData {
-  packages: PricingPackage[];
-  subscription: PricingSubscription | null;
-}
-
-function formatEuro(value: number) {
-  return `${value.toLocaleString("de-DE")} €`;
-}
-
-export function Pricing({ pricingData }: { pricingData?: PricingData | null }) {
+export function Pricing() {
   const t = useTranslations("pricing");
   const locale = useLocale();
-
-  // Optional override from API: if a "1-day" package is available, use its price.
-  const oneDayPkg = pricingData?.packages?.find((p) => p.slug === "1-day");
-  const saasPrice = oneDayPkg ? formatEuro(oneDayPkg.price) : t("saas.price");
 
   return (
     <section className="pricing" id="pricing">
@@ -85,7 +58,7 @@ export function Pricing({ pricingData }: { pricingData?: PricingData | null }) {
             <span className="plan__tag plan__tag--hot">{t("saas.tag")}</span>
           </header>
           <div className="plan__price plan__price--capped">
-            <b>{saasPrice}</b>
+            <b>{t("saas.price")}</b>
             <span>{t("saas.unit")}</span>
             {/* Monatsdeckel (API: BILLING_MONTHLY_CAP_EUR) — gleich beim Preis. */}
             <span className="plan__cap">{t("saas.cap")}</span>
